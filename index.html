@@ -51,12 +51,12 @@ textarea{min-height:72px;resize:vertical}
 .item .t{font-weight:800}.item .s{font-size:13px;color:var(--mut)}
 .thread{border-right:3px solid var(--line);margin:8px 0 0;padding-right:10px}.thread div{font-size:13px;margin-bottom:4px}.thread small{color:var(--mut)}
 pre.msg{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:13.5px;margin:8px 0;direction:rtl}
-table.tb{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;border-radius:12px;overflow:hidden}
+table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;background:#fff}
 table.tb th,table.tb td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap;font-weight:700}table.tb th{background:#EEF2F5;font-weight:800;position:sticky;top:0;z-index:2}
 table.tb th:first-child,table.tb td:first-child{position:sticky;right:0;background:#fff;z-index:1;box-shadow:-1px 0 0 var(--line) inset}table.tb th:first-child{z-index:3;background:#EEF2F5}table.tb tr.med td:first-child{background:var(--teal-bg)}table.tb tr.gray td:first-child{background:#FAFBFC}
 table.tb td.r{text-align:right}table.tb tr.med td{background:var(--teal-bg);font-weight:800}
 td.d1{background:var(--yel-bg)!important;color:var(--yel)}td.d2{background:var(--org-bg)!important;color:var(--org);font-weight:800}
-.tscroll{overflow:auto;max-height:70vh;border-radius:12px;border:1px solid var(--line)}
+.tscroll{overflow:auto;max-height:70vh;border-radius:12px;border:1px solid var(--line);position:relative}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px 10px;z-index:9}
 .nav button{border:0;background:transparent;font-size:11.5px;font-weight:800;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;cursor:pointer}
 .nav button.on{color:var(--teal)}.nav button i{font-style:normal;font-size:19px}
@@ -639,7 +639,7 @@ var CORE = (function(){
         Object.keys(cl.ratios).forEach(function(k){ var m=med['ratio.'+k]; if(m==null) return; var bad=act.filter(function(x){ return x.ratios[k]!=null && Math.abs(x.ratios[k]-m)/m*100>settings.ratio_dev; }); if(act.length>=3 && bad.length>=3) push({ code:cfg.code, station:cfg.name, region:cfg.region, comp:c.key, kind:'ratio_'+k, level:'high', dept:'mech', title:'نسبة ضغط '+k+' فى '+c.key+' تبعد عن مثيلاتها', detail:'×'+cl.ratios[k]+' مقابل وسيط ×'+r2(m)+' ثلاثة أيام', value:cl.ratios[k], ref:r2(m), since:last[0].date, days:3 }); else if(act.length>=1 && Math.abs(cl.ratios[k]-m)/m*100>settings.ratio_dev && bad.length<3) push({ code:cfg.code, station:cfg.name, region:cfg.region, comp:c.key, kind:'ratio_'+k, level:'watch', dept:'mech', title:'مراقبة: نسبة ضغط '+k+' فى '+c.key, detail:'يوم '+bad.length+' من 3 · ×'+cl.ratios[k]+' مقابل ×'+r2(m), value:cl.ratios[k], ref:r2(m), since:lastRow.date, days:bad.length }); });
         Object.keys(cl.tdiff).forEach(function(k){ var m=med['tdiff.'+k]; if(m==null||cl.tdiff[k]==null) return; var bad=act.filter(function(x){ return x.tdiff[k]!=null && (x.tdiff[k]-m)>settings.temp_dev; }); if(act.length>=3 && bad.length>=3) push({ code:cfg.code, station:cfg.name, region:cfg.region, comp:c.key, kind:'temp_'+k, level:'high', dept:'mech', title:'حرارة مرحلة '+k+' فى '+c.key+' أعلى من مثيلاتها', detail:'+'+cl.tdiff[k]+'° عن الجو مقابل +'+r1(m)+'° ثلاثة أيام', value:cl.tdiff[k], ref:r1(m), since:last[0].date, days:3 }); });
         // trips
-        if(cl.trips>settings.trips_day) push({ code:cfg.code, station:cfg.name, region:cfg.region, comp:c.key, kind:'trips', level:'high', dept:'elec', title:c.key+' فصل '+cl.trips+' مرات', detail:'أكثر من '+settings.trips_day+' فى اليوم', value:cl.trips, ref:settings.trips_day, since:lastRow.date, days:1 });
+        if(cl.trips>settings.trips_day) push({ code:cfg.code, station:cfg.name, region:cfg.region, comp:c.key, kind:'trips', level:'high', dept:'elec', title:c.key+' اشتغل/فصل '+cl.trips+' مرات', detail:'Start/Stop أكثر من '+settings.trips_day+' فى اليوم', value:cl.trips, ref:settings.trips_day, since:lastRow.date, days:1 });
         // زيت
         var orate=oilRate(rows,c.key,settings.oil_window_days); var om=med['ind.oil_rate']; if(orate.rate!=null && om && orate.rate>om*(1+settings.oil_dev/100)) push({ code:cfg.code, station:cfg.name, region:cfg.region, comp:c.key, kind:'oil', level:'high', dept:'mech', title:'زيت '+c.key+' '+orate.rate+' لتر/100س', detail:'+'+Math.round((orate.rate/om-1)*100)+'% عن مثيلاته على 30 يوم', value:orate.rate, ref:om, since:lastRow.date, days:1 });
         // KWH/م³ (محطة بضاغط واحد شغال)
@@ -728,7 +728,7 @@ if(typeof module!=='undefined') module.exports=CORE;
 </script>
 <script>
 // ═══════════════════ app1.js — البنية، الدخول، شاشات المشرف ═══════════════════
-var APP_BUILD = 6;
+var APP_BUILD = 8;
 var API_URL = (function(){ try{ return localStorage.getItem('maint_api') || window.MAINT_API_URL || ''; }catch(e){ return window.MAINT_API_URL||''; } })();
 var LS_SESSION = 'maint_session_v1', LS_DRAFT = 'maint_draft_v1';
 var S = { dailyDate:null, session:null, screen:'login', tab:'main', boot:null, sup:null, maint:null, busy:false, draft:{}, filters:{dept:'all',region:'all',status:'open'}, compareSys:'', lastOpenCount:null };
@@ -772,14 +772,14 @@ function logout(){ S.session=null; try{ localStorage.removeItem(LS_SESSION); }ca
 
 // ── التوجيه ──
 var NAV_ROOT={station:'hub', maint:'faults'};
-function isRoot(){ if(!S.session) return true; return S.session.role==='station' ? S.screen==='hub' : (S.screen==='maint' && S.tab==='faults'); }
+function isRoot(){ if(!S.session) return true; return S.session.role==='station' ? (S.screen==='daily'||S.screen==='hub') : (S.screen==='maint' && S.tab==='faults'); }
 function go(screen, tab, noPush){ S.screen=screen; if(tab) S.tab=tab; if(!noPush && !isRoot()){ try{ history.pushState({screen:screen, tab:S.tab}, ''); }catch(e){} } render(); window.scrollTo(0,0); }
 window.addEventListener('popstate', function(ev){
   if(!S.session) return;
   var st=ev.state;
   if(st && st.screen && !(st.root)){ S.screen=st.screen; if(st.tab) S.tab=st.tab; render(); window.scrollTo(0,0); return; }
   // وصلنا للجذر
-  if(!isRoot()){ if(S.session.role==='station'){ S.screen='hub'; } else { S.screen='maint'; S.tab='faults'; } render(); window.scrollTo(0,0); try{ history.pushState({root:true}, ''); }catch(e){} return; }
+  if(!isRoot()){ if(S.session.role==='station'){ S.screen='daily'; S.tab='main'; } else { S.screen='maint'; S.tab='faults'; } render(); window.scrollTo(0,0); try{ history.pushState({root:true}, ''); }catch(e){} return; }
   if(confirm('الخروج من البرنامج؟')){ try{ history.back(); }catch(e){} } else { try{ history.pushState({root:true}, ''); }catch(e){} }
 });
 function initHistory(){ try{ history.replaceState({base:true}, ''); history.pushState({root:true}, ''); }catch(e){} }
@@ -818,7 +818,7 @@ function doLogin(){
   if(loginMode==='station'){
     if(!STATIONS[code]){ err.innerHTML='<div class="err">كود المحطة غير صحيح</div>'; return; }
     if(!name){ err.innerHTML='<div class="err">اكتب اسم المشرف</div>'; return; }
-    S.session={ role:'station', code:code, name:name, station:STATIONS[code].name, region:STATIONS[code].region }; saveSession(); S.screen='hub'; initHistory(); render(); loadSup();
+    S.session={ role:'station', code:code, name:name, station:STATIONS[code].name, region:STATIONS[code].region }; saveSession(); S.screen='daily'; S.tab='main'; initHistory(); render(); loadSup();
   } else {
     var nc=N(code); var role=null, sub=false, personal=null;
     if(nc===N(codes.manager)) role='manager'; else if(nc===N(codes.maint)) role='maint'; else if(codes.submgr&&nc===N(codes.submgr)){ role='manager'; sub=true; }
@@ -868,7 +868,7 @@ function hubHTML(sp){
   var cal=sp.calib||[]; var bad=cal.filter(function(x){return x.status==='expired'||x.status==='soon'||x.status==='missing';});
   h+='<div class="card"><h2>المعايرات <small>'+(bad.length?bad.length+' بند يحتاج انتباه':'كلها سارية')+'</small></h2>'+cal.map(function(x){ return '<div class="kv"><span>'+esc(x.label)+'</span><span class="pill '+lvlPill(x.status)+'">'+calibStatusText(x)+'</span></div>'; }).join('')+'<button class="btn sec blk" style="margin-top:8px" onclick="go(\'calib\')">الشهادات والصور</button></div>';
   // آخر بيان
-  if(sp.last) h+='<div class="card"><h2>آخر بيان <small>'+CORE.dmy(sp.last.date)+'</small></h2><div class="kv"><span>المبيعات</span><b>'+esc(sp.last.d.sales||0)+' م³</b></div>'+cfg.comps.map(function(c){ var hh=sp.last.d.hours&&sp.last.d.hours[c.key]||{}; return '<div class="kv"><span>'+c.key+' ساعات</span><b>'+esc(hh.th||'—')+' / '+esc(hh.tf||'—')+'</b></div>'; }).join('')+'</div>';
+  if(sp.last) h+='<div class="card"><h2>آخر بيان <small>'+CORE.dmy(sp.last.date)+'</small></h2><div class="kv"><span>المبيعات</span><b>'+esc(sp.last.d.sales||0)+' م³</b></div>'+cfg.comps.map(function(c){ var hh=sp.last.d.hours&&sp.last.d.hours[c.key]||{}; return '<div class="kv"><span>'+c.key+' ساعات كلية / فعلية</span><b>'+fmtH(hh.th)+' / '+fmtH(hh.tf)+'</b></div>'; }).join('')+'</div>';
   // جهات الاتصال
   if(sp.contacts&&sp.contacts.length) h+='<div class="card"><h2>مهندسو الصيانة — '+esc(cfg.region)+'</h2>'+sp.contacts.map(function(c){ return '<div class="kv"><span>'+esc(c.name)+' <span class="note">'+esc(deptName(c.dept))+' · '+esc(roleName(c.role))+'</span></span>'+(c.phone?'<a class="btn sm sec" href="tel:'+esc(c.phone)+'">📞 اتصال</a>':'')+'</div>'; }).join('')+'</div>';
   return h;
@@ -889,7 +889,7 @@ function dailyHTML(sp){
   h+='<div class="dtab" id="tab-main" style="display:'+(S.tab==='main'?'block':'none')+'">';
   h+='<div class="card"><h2>الضواغط الشغالة اليوم</h2><div class="chips">'+cfg.comps.map(function(c){ var on=(d.active||[]).indexOf(c.key)>=0; return '<button type="button" class="chip '+(on?'on':'')+'" data-k="'+c.key+'" onclick="this.classList.toggle(\'on\');toggleComp()">'+c.key+' '+esc(c.name)+'</button>'; }).join('')+'</div><div class="note" style="margin-top:6px">لو كل الضواغط متوقفة ما تختارش حاجة — وابعت بلاغ عطل.</div></div>';
   h+='<div class="card"><h2>المبيعات والساعات</h2><div class="grid2"><label class="f"><span>إجمالى مبيعات اليوم (م³)</span><input type="number" id="f-sales" step="1" min="0" value="'+esc(d.sales||'')+'"></label><label class="f"><span>Network ضغط الشبكة (بار)</span><input type="number" id="f-net-pres" step="0.1" min="0" value="'+esc(d.net_pres==null?'':d.net_pres)+'"></label></div>';
-  cfg.comps.forEach(function(c){ var hh=(d.hours&&d.hours[c.key])||{}; h+='<div id="hrs-'+c.key+'"><div class="note" style="font-weight:800;color:var(--ink)">'+c.key+' '+esc(c.model)+'</div><div class="grid3"><label class="f"><span>ساعات كلية</span><input type="number" id="f-th-'+c.key+'" step="0.1" min="0" max="24" value="'+esc(hh.th==null?'':hh.th)+'"></label><label class="f"><span>ساعات فعلية</span><input type="number" id="f-tf-'+c.key+'" step="0.1" min="0" max="24" value="'+esc(hh.tf==null?'':hh.tf)+'"></label><label class="f"><span>Trips مرات الفصل</span><input type="number" id="f-trip-'+c.key+'" step="1" min="0" value="'+esc(d.trips&&d.trips[c.key]!=null?d.trips[c.key]:'')+'"></label></div><label class="f"><span>Hour Meter عداد الساعات (اختيارى — لو الضاغط له عداد)</span><input type="number" id="f-meter-'+c.key+'" step="1" min="0" value="'+esc(hh.meter==null?'':hh.meter)+'"></label></div>'; });
+  cfg.comps.forEach(function(c){ var hh=(d.hours&&d.hours[c.key])||{}; var mode=hh.mode||'hm'; h+='<div id="hrs-'+c.key+'"><div class="note" style="font-weight:800;color:var(--ink)">ضاغط '+c.key.replace('c','')+' '+esc(c.name)+' '+esc(c.model)+'</div><div class="row" style="margin-bottom:6px"><span class="note">طريقة إدخال الساعات</span><div class="seg" style="flex:1"><button type="button" class="'+(mode==='hm'?'on':'')+'" onclick="setHoursMode(\''+c.key+'\',\'hm\')">ساعات : دقائق</button><button type="button" class="'+(mode==='dec'?'on':'')+'" onclick="setHoursMode(\''+c.key+'\',\'dec\')">كسر عشرى</button></div></div><input type="hidden" id="f-hmode-'+c.key+'" value="'+mode+'">'+hoursInputsHTML(c.key, hh, mode)+'<label class="f"><span>Start/Stop عدد مرات التشغيل</span><input type="number" id="f-trip-'+c.key+'" step="1" min="0" inputmode="numeric" value="'+esc(d.trips&&d.trips[c.key]!=null?d.trips[c.key]:'')+'"></label></div>'; });
   h+='</div>';
   if(cfg.meter_inner) h+='<div class="card"><h2>الكهرباء</h2><div class="note">العداد داخل غرفة المحول — لا تتوفر قراءات يومية لهذه المحطة.</div></div>';
   else { var ea=d.elec&&d.elec.a||{}, eb=d.elec&&d.elec.b||{}; var meter=function(k,m,lbl){ return '<div class="note" style="font-weight:800;color:var(--ink)">'+lbl+'</div><div class="grid3"><label class="f"><span>KWH صناعى</span><input type="number" id="f-kwh-ind-'+k+'" step="1" min="0" value="'+esc(m.kwh_ind==null?'':m.kwh_ind)+'"></label><label class="f"><span>KWH تجارى</span><input type="number" id="f-kwh-com-'+k+'" step="1" min="0" value="'+esc(m.kwh_com==null?'':m.kwh_com)+'"></label><label class="f"><span>KVARH</span><input type="number" id="f-kv-'+k+'" step="1" min="0" value="'+esc(m.kvarh==null?'':m.kvarh)+'"></label></div>'; };
@@ -901,6 +901,8 @@ function dailyHTML(sp){
   // الزيوت
   h+='<div class="dtab" id="tab-oil" style="display:'+(S.tab==='oil'?'block':'none')+'">'+oilsCardHTML(cfg, d, sp.prevOils||[])+'</div>';
   // الهوزات
+  // الصيانة (نفس خانات الأوفلاين)
+  h+='<div class="dtab" id="tab-mnt" style="display:'+(S.tab==='mnt'?'block':'none')+'">'+maintTabHTML(sp, d)+'</div>';
   // أعطال الضواغط (من البلاغات + إضافة توقف لم يُبلَّغ)
   h+='<div class="dtab" id="tab-cstop" style="display:'+(S.tab==='cstop'?'block':'none')+'">'+compStopsTabHTML(sp)+'</div>';
   // أعطال الهوزات
@@ -915,13 +917,14 @@ function dailyHTML(sp){
   h+='<div id="derr"></div><div class="card" id="dnext">'+(ti<DAILY_TABS.length-1 ? '<button class="btn blk" onclick="dailyTab(\''+DAILY_TABS[ti+1][0]+'\')">التالى ← '+DAILY_TABS[ti+1][1]+'</button>' : '<button class="btn blk" onclick="submitDaily()">💾 حفظ وإرسال البيان</button>')+'</div>';
   return h;
 }
-var DAILY_TABS=[['main','الأساسى'],['read','القراءات'],['oil','الزيوت'],['cstop','أعطال الضواغط'],['hose','أعطال الهوزات']];
+var DAILY_TABS=[['main','الأساسى'],['read','القراءات'],['oil','الزيوت'],['mnt','الصيانة'],['cstop','أعطال الضواغط'],['hose','أعطال الهوزات']];
+var GRAF_MODELS=['GRF 115-3-4-160-2B','GRF 115-3-4-200-2B','GRF 115-6-4-132-2B'];
 function changeDailyDate(val){ if(!val) return; S.dailyDate=val; S.tab='main'; busy(true); api({action:'sup', code:S.session.code, date:val}).then(function(p){ S.sup=p; busy(false); render(); }).catch(function(e){ busy(false); toast(e.message,4000); }); }
 function dailyTab(t){ S.tab=t; document.querySelectorAll('.dtab').forEach(function(el){ el.style.display='none'; }); $('tab-'+t).style.display='block'; document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-t')===t); }); var idx=DAILY_TABS.map(function(x){return x[0];}).indexOf(t); var nb=$('dnext'); if(nb) nb.innerHTML = idx<DAILY_TABS.length-1 ? '<button class="btn blk" onclick="dailyTab(\''+DAILY_TABS[idx+1][0]+'\')">التالى ← '+DAILY_TABS[idx+1][1]+'</button>' : '<button class="btn blk" onclick="submitDaily()">💾 حفظ وإرسال البيان</button>'; window.scrollTo(0,0); }
 function toggleComp(){ saveDraft(); }
 function readingsCardHTML(c, rd){
   rd=rd||{}; var R=READINGS_CFG(c.model); var psi=R.punit==='psi', f=R.tunit==='f';
-  function fld(group, x, unitLbl, val){ var id='r-'+c.key+'-'+group+'-'+x.k; return '<label class="f"><span>'+esc(x.il||x.l)+(unitLbl?' <i class="note">'+unitLbl+'</i>':'')+'</span><input type="number" step="0.1" id="'+id+'" value="'+esc(val==null?'':val)+'"></label>'; }
+  function fld(group, x, unitLbl, val){ var id='r-'+c.key+'-'+group+'-'+x.k; var lbl=(group==='pres'&&x.k==='in')?'Inlet — ضغط PLC':(x.il||x.l); return '<label class="f"><span>'+esc(lbl)+(unitLbl?' <i class="note">'+unitLbl+'</i>':'')+'</span><input type="number" step="0.1" id="'+id+'" value="'+esc(val==null?'':val)+'"></label>'; }
   var h='<div class="card"><h2>قراءات '+c.key+' <small>'+esc(c.model)+(psi?' · الإدخال PSI/°F ويُحفظ بار/°م':'')+'</small></h2>';
   h+='<div class="note" style="font-weight:800;color:var(--ink);margin:4px 0">الضغوط ('+(psi?'PSI':'بار')+')</div><div class="grid3">'+R.pres.map(function(x){ var val=rd.pres&&rd.pres[x.k]; if(val!=null&&psi) val=CORE.r1(val*14.5038); return fld('pres',x,'',val); }).join('')+'</div>';
   h+='<div class="note" style="font-weight:800;color:var(--ink);margin:4px 0">الحرارات ('+(f?'°F':'°م')+')</div><div class="grid3">'+R.temp.map(function(x){ var val=rd.temp&&rd.temp[x.k]; if(val!=null&&f) val=CORE.r1(val*9/5+32); return fld('temp',x,'',val); }).join('')+'</div>';
@@ -940,31 +943,34 @@ function collectReadings(c){
   (R.other||[]).forEach(function(x){ var val=get('other',x); if(val!=null){ any=true; out.other[x.k]= x.mul? CORE.r2(val*x.mul) : val; } });
   return any?out:null;
 }
-function oilUnits(cfg){ var u=[]; cfg.comps.forEach(function(c){ u.push({unit:c.key, kind:'comp', l:'زيت ضاغط '+c.key+' ('+c.model+')'}); if(c.motor==='gas') u.push({unit:c.key, kind:'engine', l:'زيت محرك '+c.key+' ('+(c.motor_name||'غازى')+')'}); }); return u; }
+function oilUnits(cfg){ var u=[]; cfg.comps.forEach(function(c){ var cn='ضاغط '+c.key.replace('c',''); u.push({unit:c.key, kind:'comp', l:'زيت '+cn+' ('+c.model+')'+(GRAF_MODELS.indexOf(c.model)>=0?' — الزيت الأول':'')}); if(GRAF_MODELS.indexOf(c.model)>=0) u.push({unit:c.key, kind:'comp2', l:'زيت '+cn+' — الزيت الثانى'}); if(c.motor==='gas') u.push({unit:c.key, kind:'engine', l:'زيت المحرك الغازى Gas Engine — '+cn+' ('+(c.motor_name||'')+')'}); }); return u; }
 function oilsCardHTML(cfg, d, prevOils){
   var units=oilUnits(cfg); var cur=d.oils||[];
   return '<div class="card"><h2>الزيوت <small>الاستهلاك والرصيد يومياً</small></h2>'+units.map(function(u,i){ var o=cur.filter(function(x){return x.unit===u.unit&&x.kind===u.kind;})[0]||{}; var p=prevOils.filter(function(x){return x.unit===u.unit&&x.kind===u.kind;})[0]; var opts=ALL_OILS.map(function(t){ return '<option '+((o.type||(p&&p.type))===t?'selected':'')+'>'+esc(t)+'</option>'; }).join('');
-    return '<div style="margin-bottom:10px"><div class="note" style="font-weight:800;color:var(--ink)">'+esc(u.l)+(p&&p.balance!=null?' <span class="pill gray">رصيد أمس '+esc(p.balance)+' ل</span>':'')+'</div><label class="f"><span>النوع</span><select id="o-type-'+i+'"><option value="">—</option>'+opts+'</select></label><div class="grid3"><label class="f"><span>كمية مضافة (لتر)</span><input type="number" step="0.5" min="0" id="o-cons-'+i+'" value="'+esc(o.cons==null?'':o.cons)+'"></label><label class="f"><span>النوع</span><select id="o-mode-'+i+'"><option value="top" '+(o.mode!=='change'?'selected':'')+'>Top-up تزويد</option><option value="change" '+(o.mode==='change'?'selected':'')+'>Oil Change تغيير كامل</option></select></label><label class="f"><span>الرصيد بالمحطة (لتر)</span><input type="number" step="0.5" min="0" id="o-bal-'+i+'" value="'+esc(o.balance==null?(p&&p.balance!=null?p.balance:''):o.balance)+'"></label></div></div>'; }).join('')+'<div class="note">لو مفيش Top-up تزويد اكتب 0 وسيب الرصيد زى أمس.</div></div>';
+    return '<div style="margin-bottom:10px"><div class="note" style="font-weight:800;color:var(--ink)">'+esc(u.l)+(p&&p.balance!=null?' <span class="pill gray">رصيد أمس '+esc(p.balance)+' ل</span>':'')+'</div><label class="f"><span>النوع</span><select id="o-type-'+i+'"><option value="">—</option>'+opts+'</select></label><div class="grid3"><label class="f"><span>الاستهلاك (لتر)</span><input type="number" step="0.5" min="0" id="o-cons-'+i+'" value="'+esc(o.cons==null?'':o.cons)+'"></label><label class="f"><span>نوع الاستهلاك</span><select id="o-mode-'+i+'"><option value="top" '+(!o.mode||o.mode==='top'?'selected':'')+'>تعويض</option><option value="fault" '+(o.mode==='fault'?'selected':'')+'>عطل</option><option value="change" '+(o.mode==='change'?'selected':'')+'>صيانة دورية</option></select></label><label class="f"><span>الرصيد بالمحطة (لتر)</span><input type="number" step="0.5" min="0" id="o-bal-'+i+'" value="'+esc(o.balance==null?(p&&p.balance!=null?p.balance:''):o.balance)+'"></label></div></div>'; }).join('')+'<div class="note">نفس خانات الأوفلاين: النوع · الاستهلاك · نوع الاستهلاك (تعويض / عطل / صيانة دورية) · الرصيد. لو مفيش استهلاك اكتب 0.</div></div>';
 }
 function collectDaily(soft){
   var cfg=S.sup.cfg; var d={ active:[], sales:n('f-sales'), net_pres:n('f-net-pres'), hours:{}, elec:{a:{kwh_ind:n('f-kwh-ind-a'),kwh_com:n('f-kwh-com-a'),kvarh:n('f-kv-a')}}, oils:[], trips:{}, readings:{}, hoses:{total:n('f-hose-total')||cfg.hoses, stopped:[]}, notes:{} };
   document.querySelectorAll('#tab-main .chip.on').forEach(function(b){ d.active.push(b.getAttribute('data-k')); });
-  cfg.comps.forEach(function(c){ d.hours[c.key]={ th:n('f-th-'+c.key), tf:n('f-tf-'+c.key), meter:n('f-meter-'+c.key) }; d.trips[c.key]=n('f-trip-'+c.key)||0; var r=collectReadings(c); if(r) d.readings[c.key]=r; });
+  cfg.comps.forEach(function(c){ d.hours[c.key]={ th:readHours('th',c.key), tf:readHours('tf',c.key), meter:n('f-meter-'+c.key), mode:v('f-hmode-'+c.key)||'hm' }; d.trips[c.key]=n('f-trip-'+c.key)||0; var r=collectReadings(c); if(r) d.readings[c.key]=r; });
   if(cfg.meters2) d.elec.b={kwh_ind:n('f-kwh-ind-b'),kwh_com:n('f-kwh-com-b'),kvarh:n('f-kv-b')};
   oilUnits(cfg).forEach(function(u,i){ var cons=n('o-cons-'+i), bal=n('o-bal-'+i), type=v('o-type-'+i); if(cons==null&&bal==null&&!type) return; d.oils.push({ unit:u.unit, kind:u.kind, type:type, cons:cons==null?0:cons, mode:v('o-mode-'+i)||'top', balance:bal }); });
   d.hoses.desc={}; d.hoses.since={}; d.hoses.new_rows=[]; document.querySelectorAll('#hose-rows .hose-row').forEach(function(r){ var nn=+CORE.normCode(r.querySelector('.hr-num').value); var ds=r.querySelector('.hr-desc').value.trim(); var since=readTime(r.id+'-t'); if(nn>0 && d.hoses.stopped.indexOf(nn)<0){ d.hoses.stopped.push(nn); d.hoses.desc[nn]=ds; d.hoses.since[nn]=since; d.hoses.new_rows.push({n:nn, desc:ds, since:since}); } });
   // الهوزات اللى عليها بلاغ مفتوح (ولم يعلَّم عليها رجع للخدمة) تبقى متوقفة
   var returned=[]; (S.sup.stopsDay||[]).filter(function(x){ return x.equip==='hose' && x.status!=='closed'; }).forEach(function(x){ var el=$('oh-'+x.id); var back=el&&el.querySelector('.chip.on'); if(back){ returned.push({ id:x.id, return_at:readTime('oh-ret-'+x.id), found:v('oh-found-'+x.id)||'رجع للخدمة' }); return; } var nn=+x.equip_no; if(nn>0 && d.hoses.stopped.indexOf(nn)<0){ d.hoses.stopped.push(nn); d.hoses.desc[nn]=x.desc||''; d.hoses.since[nn]=x.stop_at; } }); d.hoses.returned=returned; d.hoses.stopped.sort(function(a,b){return a-b;});
   var notes=v('f-notes'); if(notes) d.notes.station=notes.split('\n').filter(Boolean);
+  d.maint=collectMaintTab();
   return d;
 }
 function validateDaily(d){
   var cfg=S.sup.cfg; var errs=[]; var warns=[];
   if(d.sales==null) errs.push('اكتب إجمالى المبيعات');
+  cfg.comps.forEach(function(c){ var k=c.key; ['th','tf'].forEach(function(pf){ var m=CORE.num(v('f-'+pf+'-m-'+k)); if(m!=null&&m>59) errs.push('الدقائق فى '+k+' أكبر من 59'); var f=CORE.num(v('f-'+pf+'-f-'+k)); if(f!=null&&f>99) errs.push('الكسر فى '+k+' أكبر من 99'); }); });
   d.active.forEach(function(k){ var h=d.hours[k]; if(h.th==null||h.tf==null) errs.push('ساعات '+k+' ناقصة'); else { if(h.th>24||h.tf>24) errs.push('ساعات '+k+' أكبر من 24'); if(h.tf>h.th) errs.push('الفعلية أكبر من الكلية فى '+k); } });
   if(d.active.length && (d.sales||0)<=0) warns.push('مبيعات صفر مع ضاغط شغال؟');
   (d.hoses.returned||[]).forEach(function(r){ if(!r.return_at) errs.push('حدد وقت رجوع الهوز للخدمة'); else if(CORE.minutesBetween(nowLocalIso(), r.return_at)>5) errs.push('وقت رجوع الهوز فى المستقبل'); });
   (d.hoses.new_rows||[]).forEach(function(r){ if(!r.since) errs.push('حدد وقت توقف الهوز رقم '+r.n); else if(CORE.minutesBetween(nowLocalIso(), r.since)>5) errs.push('وقت توقف الهوز '+r.n+' فى المستقبل'); });
+  cfg.comps.forEach(function(c){ var mp=d.maint&&d.maint[c.key]&&d.maint[c.key].periodic; if(mp && mp.label_idx==null && (c.sys&&MAINT_SYS[c.sys]||[]).length) errs.push('اختر نوع الصيانة الأخيرة لضاغط '+c.key.replace('c','')); });
   d.hoses.stopped.forEach(function(nn){ if(!d.hoses.desc[nn]) errs.push('اكتب وصف عطل الهوز رقم '+nn); if(d.hoses.total && nn>d.hoses.total) errs.push('رقم الهوز '+nn+' أكبر من عدد الهوزات'); });
   if(!d.active.length && (d.sales||0)>0) errs.push('مبيعات بدون ضاغط شغال — اختر الضاغط');
   cfg.comps.forEach(function(c){ var r=d.readings[c.key]; if(!r) { if(d.active.indexOf(c.key)>=0) warns.push('قراءات '+c.key+' فاضية'); return; } Object.keys(r.pres).forEach(function(k){ if(r.pres[k]>300) errs.push('ضغط '+k+' فى '+c.key+' غير منطقى ('+r.pres[k]+' بار)'); else if(k!=='in'&&r.pres[k]>230) warns.push('ضغط '+k+' فى '+c.key+' عالى: '+r.pres[k]+' بار'); }); if(r.other.ss>500) errs.push('عدد S/S فى '+c.key+' غير منطقى'); Object.keys(r.temp).forEach(function(k){ if(r.temp[k]>200) errs.push('حرارة '+k+' فى '+c.key+' غير منطقية'); }); });
@@ -1059,10 +1065,10 @@ var BRIDGE_KEY='maint_bridge_v1';
 function writeBridge(sm){
   var cfg=sm.cfg, d=sm.row.d; var ind=sm.ind;
   var payload={ v:1, code:cfg.code, date:sm.date, saved_at:nowLocalIso(), by:S.session.name, active:(d.active||[]).map(function(k){ return +k.replace('c','')-1; }), sales:d.sales, net_pres:d.net_pres,
-    comps:cfg.comps.map(function(c){ var h=d.hours&&d.hours[c.key]||{}; var rd=d.readings&&d.readings[c.key]||{}; var m=sm.maint&&sm.maint[c.key]||{}; var oc=(d.oils||[]).filter(function(o){return o.unit===c.key&&o.kind==='comp';})[0]; var oe=(d.oils||[]).filter(function(o){return o.unit===c.key&&o.kind==='engine';})[0];
-      return { key:c.key, model:c.model, motor:c.motor, th:h.th, tf:h.tf, starts:rd.other&&rd.other.ss!=null?rd.other.ss:(d.trips&&d.trips[c.key]), plc_pres:rd.pres&&rd.pres['in'], oil:oc?{type:oc.type,cons:oc.cons,balance:oc.balance,mode:oc.mode}:null, engine_oil:oe?{type:oe.type,cons:oe.cons,balance:oe.balance}:null,
-        maint:{ next:m.periodic&&!m.periodic.unknown?m.periodic.next:'', remaining:m.periodic&&m.periodic.remaining!=null?m.periodic.remaining:null, lube_remaining:m.lube&&m.lube.remaining!=null?m.lube.remaining:null, engine_next:m.engine&&!m.engine.unknown?'صيانة '+(m.engine.interval||700)+' ساعة':'', engine_remaining:m.engine&&m.engine.remaining!=null?m.engine.remaining:null } }; }),
-    elec:d.elec||{}, safety:{ last_date:sm.safety&&sm.safety.last_date||null, remaining_days:sm.safety&&sm.safety.remaining_days!=null?sm.safety.remaining_days:null },
+    comps:cfg.comps.map(function(c){ var h=d.hours&&d.hours[c.key]||{}; var rd=d.readings&&d.readings[c.key]||{}; var m=sm.maint&&sm.maint[c.key]||{}; var oc=(d.oils||[]).filter(function(o){return o.unit===c.key&&o.kind==='comp';})[0]; var oe=(d.oils||[]).filter(function(o){return o.unit===c.key&&o.kind==='engine';})[0]; var o2=(d.oils||[]).filter(function(o){return o.unit===c.key&&o.kind==='comp2';})[0];
+      return { key:c.key, model:c.model, motor:c.motor, th:h.th, tf:h.tf, starts:(d.trips&&d.trips[c.key]!=null)?d.trips[c.key]:(rd.other&&rd.other.ss), plc_pres:rd.pres&&rd.pres['in'], oil:oc?{type:oc.type,cons:oc.cons,balance:oc.balance,mode:oc.mode}:null, oil2:o2?{type:o2.type,cons:o2.cons,balance:o2.balance,mode:o2.mode}:null, engine_oil:oe?{type:oe.type,cons:oe.cons,balance:oe.balance,mode:oe.mode}:null,
+        maint:(function(){ var dm=(d.maint&&d.maint[c.key])||{}; var mp=dm.periodic||{}, ml=dm.lube||{}, me=dm.engine||{}; return { next:m.periodic&&!m.periodic.unknown?m.periodic.next:'', remaining:m.periodic&&m.periodic.remaining!=null?m.periodic.remaining:null, lube_remaining:m.lube&&m.lube.remaining!=null?m.lube.remaining:null, engine_next:m.engine&&!m.engine.unknown?'صيانة '+(m.engine.interval||700)+' ساعة':'', engine_remaining:m.engine&&m.engine.remaining!=null?m.engine.remaining:null, last_date:mp.date||null, last_hours:mp.hours_at, cur:h.meter, lube_date:ml.date||null, lube_hours:ml.hours_at, engine_date:me.date||null, engine_hours:me.hours_at, engine_cur:me.cur }; })() }; }),
+    elec:d.elec||{}, safety:{ last_date:(d.maint&&d.maint.safety&&d.maint.safety.date)||(sm.safety&&sm.safety.last_date)||null, remaining_days:sm.safety&&sm.safety.remaining_days!=null?sm.safety.remaining_days:null },
     stops:(sm.stopsDay||[]).map(function(x){ return { id:x.id, equip:x.equip, equip_no:x.equip_no, equip_label:x.equip_label, reason:x.reason, desc:x.desc, stop_at:x.stop_at, return_at:x.return_at, status:x.status, found:x.found, parts:x.parts, external:!!x.external, closed_by:x.closed_by, waiting_reason:x.waiting_reason }; }),
     hoses:Object.assign({}, d.hoses||{}, { since:(function(){ var m={}; (sm.stopsDay||[]).forEach(function(x){ if(x.equip==='hose'&&x.status!=='closed') m[x.equip_no]=x.stop_at; }); Object.keys((d.hoses&&d.hoses.since)||{}).forEach(function(k){ if(!m[k]) m[k]=d.hoses.since[k]; }); return m; })() }) };
   var all={}; try{ all=JSON.parse(localStorage.getItem(BRIDGE_KEY)||'{}'); }catch(e){ all={}; }
@@ -1084,7 +1090,8 @@ function calibUnitField(item){
 }
 
 // ── المشرف يسجّل نقطة البداية (آخر صيانة/تشحيم/محرك/فحص أمان فعلى) ──
-function supBaseForm(comp, kind){
+function supBaseForm(comp, kind){ S.tab='mnt'; go('daily'); return;
+  // (النموذج القديم لم يعد مستخدماً)
   var cfg=S.sup.cfg; var c=cfg.comps.filter(function(x){return x.key===comp;})[0]; var list=c&&c.sys&&MAINT_SYS[c.sys]||[];
   var title={periodic:'آخر صيانة دورية اتعملت', lube:'آخر تشحيم للموتور', engine:'آخر صيانة للمحرك الغازى Gas Engine', safety:'آخر فحص لمعدات الأمان'}[kind];
   var h='<div class="card" style="border:2px solid var(--teal)"><h2>'+title+(c?' — ضاغط '+comp.replace('c','')+' '+esc(c.model):'')+'</h2>';
@@ -1122,6 +1129,50 @@ function sendCompStop(){
   var p={ type:'stop_open', code:S.session.code, equip:v('cs-equip'), equip_no:'', reason:'', desc:desc, stop_at:from, return_at:ret, found:v('cs-found'), station_stopped:false, external:$('cs-ext').classList.contains('on'), source:'daily' };
   busy(true); post(p).then(function(){ busy(false); toast('تم التسجيل ✓'); saveDraft(); return api({action:'sup', code:S.session.code, date:dailyDate()}); }).then(function(sp){ S.sup=sp; S.tab='cstop'; render(); }).catch(function(e){ busy(false); box.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
 }
+
+// ── الساعات: ساعات:دقائق أو كسر عشرى (زى الأوفلاين) — تُحفظ دايماً كساعات عشرية ──
+function splitHM(x){ if(x==null||x==='') return {h:'',m:''}; var h=Math.floor(x), m=Math.round((x-h)*60); if(m>=60){h++;m-=60;} return {h:h, m:m}; }
+function splitDec(x){ if(x==null||x==='') return {i:'',f:''}; var i=Math.floor(x), f=Math.round((x-i)*100); return {i:i, f:f}; }
+function hoursInputsHTML(k, hh, mode){
+  function one(prefix, label, val){ if(mode==='hm'){ var a=splitHM(val); return '<label class="f"><span>'+label+'</span><div class="row"><input type="number" id="f-'+prefix+'-h-'+k+'" min="0" max="24" inputmode="numeric" placeholder="س" value="'+a.h+'"><span style="font-weight:900">:</span><input type="number" id="f-'+prefix+'-m-'+k+'" min="0" max="59" inputmode="numeric" placeholder="د" value="'+a.m+'"></div><div class="note" style="display:flex;justify-content:space-around"><span>ساعة</span><span>دقيقة</span></div></label>'; } var b=splitDec(val); return '<label class="f"><span>'+label+'</span><div class="row"><input type="number" id="f-'+prefix+'-i-'+k+'" min="0" max="24" inputmode="numeric" placeholder="5" value="'+b.i+'"><span style="font-weight:900">.</span><input type="number" id="f-'+prefix+'-f-'+k+'" min="0" max="99" inputmode="numeric" placeholder="25" value="'+b.f+'"></div><div class="note" style="display:flex;justify-content:space-around"><span>ساعات</span><span>كسر (من 100)</span></div></label>'; }
+  return '<div id="hin-'+k+'" class="grid2">'+one('th','ساعات كلية',hh.th)+one('tf','ساعات فعلية',hh.tf)+'</div>';
+}
+function readHours(prefix, k){ var mode=v('f-hmode-'+k)||'hm'; if(mode==='hm'){ var h=v('f-'+prefix+'-h-'+k), m=v('f-'+prefix+'-m-'+k); if(h===''&&m==='') return null; return CORE.r3((+h||0)+(+m||0)/60); } var i=v('f-'+prefix+'-i-'+k), f=v('f-'+prefix+'-f-'+k); if(i===''&&f==='') return null; return CORE.r3((+i||0)+(+f||0)/100); }
+function setHoursMode(k, mode){ var th=readHours('th',k), tf=readHours('tf',k); $('f-hmode-'+k).value=mode; var seg=$('hrs-'+k).querySelector('.seg'); var bs=seg.querySelectorAll('button'); bs[0].className=mode==='hm'?'on':''; bs[1].className=mode==='dec'?'on':''; var wrap=$('hin-'+k); var tmp=document.createElement('div'); tmp.innerHTML=hoursInputsHTML(k,{th:th,tf:tf},mode); wrap.parentNode.replaceChild(tmp.firstChild, wrap); saveDraft(); }
+function fmtH(x){ if(x==null||x==='') return '—'; var a=splitHM(+x); return a.h+' س '+a.m+' د'; }
+
+// ── تبويب الصيانة فى البيان — نفس خانات الأوفلاين (آخر صيانة/تشحيم/محرك/فحص أمان + الحساب الأوتوماتيك) ──
+function maintTabHTML(sp, d){
+  var cfg=sp.cfg; var base=sp.baseline||{}; var dm=(d.maint)||{}; var h='';
+  cfg.comps.forEach(function(c){ var k=c.key; var b=base[k]||{}; var m=dm[k]||{}; var list=c.sys&&MAINT_SYS[c.sys]||[]; var hh=(d.hours&&d.hours[k])||{};
+    var bp=m.periodic||b.periodic||{}; var bl=m.lube||b.lube||{}; var be=m.engine||b.engine||{};
+    h+='<div class="card"><h2>الصيانة الدورية — ضاغط '+k.replace('c','')+' <small>'+esc(c.model)+'</small></h2>';
+    if(!list.length) h+='<div class="note">لا جدول صيانة لهذا الموديل</div>';
+    h+='<label class="f"><span>نوع الصيانة الأخيرة</span><select id="m-last-'+k+'" onchange="calcMaintTab(\''+k+'\')"><option value="">— اختر —</option>'+list.map(function(l,i){ return '<option value="'+i+'" '+(bp.label_idx!=null&&+bp.label_idx===i?'selected':'')+'>'+esc(l.l)+'</option>'; }).join('')+'</select></label>';
+    h+='<div class="grid2"><label class="f"><span>تاريخ الصيانة الأخيرة</span><input type="date" id="m-date-'+k+'" max="'+todayLocal()+'" value="'+esc(bp.date||'')+'" onchange="calcMaintTab(\''+k+'\')"></label><label class="f"><span>الساعات الكلية عند آخر صيانة</span><input type="number" id="m-hrs-'+k+'" inputmode="numeric" value="'+esc(bp.hours_at==null?'':bp.hours_at)+'" oninput="calcMaintTab(\''+k+'\')"></label></div>';
+    h+='<div class="grid2"><label class="f"><span>الساعات الكلية الحالية Hour Meter</span><input type="number" id="f-meter-'+k+'" inputmode="numeric" value="'+esc(hh.meter==null?'':hh.meter)+'" oninput="calcMaintTab(\''+k+'\')"></label><label class="f"><span>فرق الساعات (أوتوماتيك)</span><input type="text" id="m-diff-'+k+'" readonly style="background:var(--teal-bg)"></label></div>';
+    h+='<div class="grid2"><label class="f"><span>نوع الصيانة القادمة (أوتوماتيك)</span><input type="text" id="m-next-'+k+'" readonly style="background:var(--teal-bg)"></label><label class="f"><span>الساعات المتبقية للقادمة (أوتوماتيك)</span><input type="text" id="m-rem-'+k+'" readonly style="background:var(--teal-bg);font-weight:900"></label></div>';
+    if(c.motor==='elec'){ h+='<div class="hr"></div><div class="note" style="font-weight:800;color:var(--ink)">تشحيم الموتور الرئيسى (كل '+esc(c.lube_hours||'—')+' ساعة)</div><div class="grid3"><label class="f"><span>تاريخ آخر تشحيم</span><input type="date" id="m-ldate-'+k+'" max="'+todayLocal()+'" value="'+esc(bl.date||'')+'" onchange="calcMaintTab(\''+k+'\')"></label><label class="f"><span>الساعات الكلية عند آخر تشحيم</span><input type="number" id="m-lhrs-'+k+'" inputmode="numeric" value="'+esc(bl.hours_at==null?'':bl.hours_at)+'" oninput="calcMaintTab(\''+k+'\')"></label><label class="f"><span>الباقى للتشحيم (أوتوماتيك)</span><input type="text" id="m-lrem-'+k+'" readonly style="background:var(--teal-bg)"></label></div>'; }
+    if(c.motor==='gas'){ h+='<div class="hr"></div><div class="note" style="font-weight:800;color:var(--ink)">المحرك الغازى Gas Engine '+esc(c.motor_name||'')+' (صيانة كل '+((sp.settings&&sp.settings.engine_interval)||700)+' ساعة)</div><div class="grid3"><label class="f"><span>تاريخ آخر صيانة للمحرك</span><input type="date" id="m-edate-'+k+'" max="'+todayLocal()+'" value="'+esc(be.date||'')+'" onchange="calcMaintTab(\''+k+'\')"></label><label class="f"><span>ساعات المحرك عند آخر صيانة</span><input type="number" id="m-ehrs-'+k+'" inputmode="numeric" value="'+esc(be.hours_at==null?'':be.hours_at)+'" oninput="calcMaintTab(\''+k+'\')"></label><label class="f"><span>الساعات الكلية الحالية للمحرك</span><input type="number" id="m-ecur-'+k+'" inputmode="numeric" value="'+esc(m.engine&&m.engine.cur!=null?m.engine.cur:'')+'" oninput="calcMaintTab(\''+k+'\')"></label></div><label class="f"><span>المتبقى لصيانة المحرك (أوتوماتيك)</span><input type="text" id="m-erem-'+k+'" readonly style="background:var(--teal-bg)"></label>'; }
+    h+='</div>';
+  });
+  var sf=(dm.safety&&dm.safety.date)||(base.safety&&base.safety.date)||'';
+  h+='<div class="card"><h2>فحص معدات الأمان</h2><div class="grid2"><label class="f"><span>تاريخ آخر فحص</span><input type="date" id="m-sdate" max="'+todayLocal()+'" value="'+esc(sf)+'" onchange="calcSafetyTab()"></label><label class="f"><span>المتبقى على الفحص القادم (يوم)</span><input type="text" id="m-srem" readonly style="background:var(--teal-bg)"></label></div><div class="note">كل '+((sp.settings&&sp.settings.safety_days)||90)+' يوم. التواريخ والأرقام هنا بتتحفظ مع البيان وبتبقى هى نقطة بداية العد — نفس اللى بتكتبه فى الأوفلاين.</div></div>';
+  setTimeout(function(){ cfg.comps.forEach(function(c){ calcMaintTab(c.key); }); calcSafetyTab(); }, 0);
+  return h;
+}
+function calcMaintTab(k){
+  var cfg=S.sup.cfg; var c=cfg.comps.filter(function(x){return x.key===k;})[0]; if(!c) return; var list=c.sys&&MAINT_SYS[c.sys]||[]; var srv=S.sup.maint&&S.sup.maint[k]||{};
+  var li=v('m-last-'+k); var hrs=CORE.num(v('m-hrs-'+k)); var cur=CORE.num(v('f-meter-'+k)); var diff= hrs!=null&&cur!=null? Math.max(0,cur-hrs) : null;
+  var sd=$('m-diff-'+k); if(sd) sd.value= diff!=null? diff : (srv.periodic&&srv.periodic.elapsed!=null? srv.periodic.elapsed+' (من الساعات اليومية)':'—');
+  var nx=$('m-next-'+k), rm=$('m-rem-'+k);
+  if(li!=='' && list.length){ var ni=(+li+1)%list.length; var interval=CORE.firstNum(list[ni].l); nx.value=list[ni].l; var el= diff!=null? diff : (srv.periodic&&srv.periodic.last_date===v('m-date-'+k)? srv.periodic.elapsed : null); rm.value= el!=null? (interval-el<0? 'متأخرة '+Math.abs(interval-el)+' ساعة' : (interval-el)+' ساعة') : '— (اكتب الساعات)'; rm.style.color= el!=null&&interval-el<0?'var(--red)':''; }
+  else { nx.value= srv.periodic&&srv.periodic.next&&!srv.periodic.unknown? srv.periodic.next:'—'; rm.value= srv.periodic&&srv.periodic.remaining!=null? srv.periodic.remaining+' ساعة':'—'; }
+  if(c.motor==='elec'){ var lh=CORE.num(v('m-lhrs-'+k)); var lr=$('m-lrem-'+k); if(lr){ var el2= lh!=null&&cur!=null? Math.max(0,cur-lh) : (srv.lube&&srv.lube.last_date===v('m-ldate-'+k)? srv.lube.elapsed:null); lr.value= c.lube_hours&&el2!=null? (c.lube_hours-el2<0?'متأخر '+Math.abs(c.lube_hours-el2)+' ساعة':(c.lube_hours-el2)+' ساعة') : (srv.lube&&srv.lube.remaining!=null? srv.lube.remaining+' ساعة':'—'); } }
+  if(c.motor==='gas'){ var eh=CORE.num(v('m-ehrs-'+k)), ec=CORE.num(v('m-ecur-'+k)); var er=$('m-erem-'+k); var iv=(S.sup.settings&&S.sup.settings.engine_interval)||700; if(er){ var el3= eh!=null&&ec!=null? Math.max(0,ec-eh) : (srv.engine&&srv.engine.elapsed!=null? srv.engine.elapsed:null); er.value= el3!=null? (iv-el3<0?'متأخرة '+Math.abs(iv-el3)+' ساعة':(iv-el3)+' ساعة'):'—'; } }
+}
+function calcSafetyTab(){ var dte=v('m-sdate'); var el=$('m-srem'); if(!el) return; if(!dte){ el.value='—'; return; } var days=(S.sup.settings&&S.sup.settings.safety_days)||90; var rem=days-CORE.daysBetween(dte, todayLocal()); el.value= rem<0? 'متأخر '+Math.abs(rem)+' يوم' : rem; el.style.color= rem<0?'var(--red)':''; }
+function collectMaintTab(){ var cfg=S.sup.cfg; var m={}; cfg.comps.forEach(function(c){ var k=c.key; var o={}; var li=v('m-last-'+k), dt=v('m-date-'+k); if(dt) o.periodic={ label_idx: li===''?null:+li, date:dt, hours_at:n('m-hrs-'+k) }; if(c.motor==='elec' && v('m-ldate-'+k)) o.lube={ date:v('m-ldate-'+k), hours_at:n('m-lhrs-'+k) }; if(c.motor==='gas' && v('m-edate-'+k)) o.engine={ date:v('m-edate-'+k), hours_at:n('m-ehrs-'+k), cur:n('m-ecur-'+k) }; m[k]=o; }); if(v('m-sdate')) m.safety={ date:v('m-sdate') }; return m; }
 
 </script>
 <script>
@@ -1349,7 +1400,7 @@ function boot(){
   loadSession(); render(); if(S.session&&S.session.role!=='station') askNotif();
   if(!S.session) renderLoginForm(); else initHistory();
   api({action:'boot'}).then(function(b){ S.boot=b; if(!S.session) renderLoginForm(); }).catch(function(){ S.boot={names:[], codes:CORE.DEFAULT_SETTINGS.codes, regions:[]}; if(!S.session) renderLoginForm(); });
-  if(S.session){ if(S.session.role==='station'){ S.screen='hub'; loadSup(); } else { S.screen='maint'; S.tab=S.tab||'faults'; loadMaint(); } }
+  if(S.session){ if(S.session.role==='station'){ S.screen='daily'; S.tab='main'; loadSup(); } else { S.screen='maint'; S.tab=S.tab||'faults'; loadMaint(); } }
 }
 document.addEventListener('DOMContentLoaded', boot);
 
