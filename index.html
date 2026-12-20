@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#0F766E">
+<meta name="theme-color" content="#0369A1">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="صيانة الضواغط">
 <title>بيان الصيانة اليومى للضواغط</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -732,7 +738,7 @@ if(typeof module!=='undefined') module.exports=CORE;
 </script>
 <script>
 // ═══════════════════ app1.js — البنية، الدخول، شاشات المشرف ═══════════════════
-var APP_BUILD = 11;
+var APP_BUILD = 12;
 var API_URL = (function(){ try{ return localStorage.getItem('maint_api') || window.MAINT_API_URL || ''; }catch(e){ return window.MAINT_API_URL||''; } })();
 var LS_SESSION = 'maint_session_v1', LS_DRAFT = 'maint_draft_v1';
 var S = { dailyDate:null, session:null, screen:'login', tab:'main', boot:null, sup:null, maint:null, busy:false, draft:{}, filters:{dept:'all',region:'all',status:'open'}, compareSys:'', lastOpenCount:null };
@@ -1428,6 +1434,8 @@ function boot(){
   if(S.session){ if(S.session.role==='station'){ S.screen='daily'; S.tab='main'; loadSup(); } else { S.screen='maint'; S.tab=S.tab||'faults'; loadMaint(); } }
 }
 document.addEventListener('DOMContentLoaded', boot);
+// تثبيت كتطبيق (PWA)
+if('serviceWorker' in navigator && location.protocol==='https:'){ window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); }); }
 
 // ── المزيد ──
 function moreTab(isMgr){
