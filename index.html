@@ -66,7 +66,7 @@ td.d1{background:var(--yel-bg)!important;color:var(--yel)}td.d2{background:var(-
 .tscroll{overflow:auto;max-height:70vh;border-radius:12px;border:1px solid var(--line);position:relative}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2.5px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px 10px;z-index:9}
 .nav button{border:0;background:transparent;font-size:12.5px;font-weight:900;color:#334155;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;cursor:pointer}
-.nav button.on{color:var(--teal)}.nav button i{font-style:normal;font-size:21px}
+.nav button.on{color:#fff;background:var(--teal);border-radius:12px;box-shadow:0 3px 0 #075985}.nav button i{font-style:normal;font-size:21px}
 .nav button .bdg{position:absolute;margin-right:-26px;margin-top:-2px;background:var(--red);color:#fff;border-radius:999px;font-size:10px;padding:0 5px}
 .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:50;max-width:90%;text-align:center}
 .spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--teal);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}
@@ -102,6 +102,22 @@ table.tb tr.gray td{color:var(--mut);background:#FAFBFC}
 .home a:active{transform:translateY(3px);box-shadow:none}
 .pw{position:relative}.pw input{padding-left:92px}.pw .eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:10px;padding:4px 8px;font-weight:900;font-size:12.5px;cursor:pointer}
 .kv{font-size:15px}.note{font-size:13.5px}.pill{font-size:13px;border:1.5px solid transparent}.pill.red{border-color:#FCA5A5}.pill.org{border-color:#FDBA74}.pill.grn{border-color:#86EFAC}.pill.yel{border-color:#FDE68A}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}@media(min-width:700px){.kpis{grid-template-columns:repeat(7,1fr)}}
+.kt{border:2.5px solid;border-radius:14px;padding:8px 4px;text-align:center;background:#fff;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,.14);transition:transform .05s}
+.kt .v{font-size:24px;font-weight:900;line-height:1.1}.kt .l{font-size:12px;font-weight:900}
+.kt.red{border-color:#FCA5A5;color:var(--red)}.kt.org{border-color:#FDBA74;color:var(--org)}.kt.yel{border-color:#FDE68A;color:var(--yel)}
+.kt.zero{opacity:.5}
+.kt.on{transform:translateY(3px);box-shadow:0 0 0 4px rgba(11,31,42,.2);color:#fff}.kt.red.on{background:var(--red);border-color:#7F1D1D}.kt.org.on{background:var(--org);border-color:#7C2D12}.kt.yel.on{background:#A16207;border-color:#713F12}
+.kfilter{background:#0B1F2A;color:#fff;border-radius:12px;padding:8px 12px;font-size:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kfilter button{background:#fff;color:#0B1F2A;border:0;border-radius:10px;padding:4px 10px;font-weight:900;font-family:inherit;cursor:pointer}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.pick button{border:2.5px solid var(--teal);border-radius:16px;padding:14px 6px;text-align:center;font-size:15px;font-weight:900;color:var(--teal);background:#fff;box-shadow:0 4px 0 #BAE6FD;font-family:inherit;cursor:pointer}.pick button i{font-style:normal;font-size:32px;display:block}
+.prev{min-height:110px;border-radius:12px;border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#334155;font-size:14px;margin-bottom:8px;padding:8px;text-align:center}
+.prev.ok{border:2.5px solid var(--grn);color:var(--grn)}
+.btn:disabled{background:#CBD5E1!important;border-color:#94A3B8!important;box-shadow:none!important;color:#64748B!important}
+.grid2>*,.grid3>*,.grid4>*{min-width:0}
+input[type=date],input[type=month]{min-width:0;max-width:100%;padding-left:6px;padding-right:6px}
 
 </style>
 </head>
@@ -744,7 +760,7 @@ if(typeof module!=='undefined') module.exports=CORE;
 </script>
 <script>
 // ═══════════════════ app1.js — البنية، الدخول، شاشات المشرف ═══════════════════
-var APP_BUILD = 14;
+var APP_BUILD = 15;
 var API_URL = (function(){ try{ return localStorage.getItem('maint_api') || window.MAINT_API_URL || ''; }catch(e){ return window.MAINT_API_URL||''; } })();
 var LS_SESSION = 'maint_session_v1', LS_DRAFT = 'maint_draft_v1';
 var S = { dailyDate:null, session:null, screen:'login', tab:'main', boot:null, sup:null, maint:null, busy:false, draft:{}, filters:{dept:'all',region:'all',status:'open'}, compareSys:'', lastOpenCount:null };
@@ -1074,7 +1090,9 @@ function calibHTML(sp){
   setTimeout(function(){ var cu=$('c-unit'); if(cu&&cu.tagName==='SELECT') cu.onchange=function(){ $('c-unit-other').innerHTML= cu.value==='__other' ? '<label class="f"><span>اكتب الوحدة</span><input type="text" id="c-unit2"></label>' : ''; }; }, 0);
   return h;
 }
-function calibFormInner(item){ return calibUnitField(item)+'<label class="f"><span>الرقم المسلسل</span><input type="text" id="c-serial"></label><div class="grid2"><label class="f"><span>تاريخ الإصدار</span><input type="date" id="c-issued" value="'+todayLocal()+'"></label><label class="f"><span>تاريخ الانتهاء (اختيارى)</span><input type="date" id="c-expires"></label></div><div class="grid2"><label class="f"><span>الجهة</span><input type="text" id="c-auth"></label><label class="f"><span>رقم الشهادة</span><input type="text" id="c-no"></label></div><label class="f"><span>صورة الشهادة (واضحة)</span><input type="file" id="c-photo" accept="image/*" capture="environment"></label><div id="cerr"></div><button class="btn blk" onclick="submitCalib(\''+item+'\')">رفع الشهادة</button>'; }
+function calibFormInner(item){ return calibUnitField(item)+'<label class="f"><span>الرقم المسلسل</span><input type="text" id="c-serial"></label><div class="grid2"><label class="f"><span>تاريخ الإصدار</span><input type="date" id="c-issued" value="'+todayLocal()+'"></label><label class="f"><span>تاريخ الانتهاء (اختيارى)</span><input type="date" id="c-expires"></label></div><div class="grid2"><label class="f"><span>الجهة</span><input type="text" id="c-auth"></label><label class="f"><span>رقم الشهادة</span><input type="text" id="c-no"></label></div><div style="font-weight:900;font-size:14px;margin:4px 0">صورة الشهادة (إلزامى)</div><input type="file" id="c-cam" accept="image/*" capture="environment" style="display:none" onchange="certPicked(this)"><input type="file" id="c-gal" accept="image/*" style="display:none" onchange="certPicked(this)"><div class="pick"><button type="button" onclick="$(\'c-cam\').click()"><i>📷</i>تصوير الشهادة</button><button type="button" onclick="$(\'c-gal\').click()"><i>🖼️</i>من المعرض</button></div><div id="c-prev" class="prev">لسه ما اخترتش صورة</div><div id="cerr"></div><button class="btn blk" id="c-up" disabled onclick="submitCalib(\''+item+'\')">رفع الشهادة</button><div class="note" id="c-up-note" style="text-align:center;margin-top:4px">الزرار بيتفتح بعد ما تختار الصورة</div>'; }
+var certFile=null;
+function certPicked(inp){ var f=inp.files&&inp.files[0]; if(!f) return; certFile=f; var url=URL.createObjectURL(f); $('c-prev').className='prev ok'; $('c-prev').innerHTML='<img src="'+url+'" style="max-width:100%;max-height:220px;border-radius:10px"><div style="margin-top:6px">✓ اتختارت — <a href="javascript:void 0" onclick="$(\'c-gal\').click()">تغيير الصورة</a></div>'; $('c-up').disabled=false; $('c-up-note').textContent=''; inp.value=''; }
 function calibForm(item, label){
   $('calib-form').innerHTML='<div class="card" style="border:2px solid var(--teal)"><h2>شهادة جديدة — '+esc(label)+'</h2>'+calibUnitField(item)+'<label class="f"><span>الرقم المسلسل</span><input type="text" id="c-serial"></label><div class="grid2"><label class="f"><span>تاريخ الإصدار</span><input type="date" id="c-issued" value="'+todayLocal()+'"></label><label class="f"><span>تاريخ الانتهاء (اختيارى)</span><input type="date" id="c-expires"></label></div><div class="grid2"><label class="f"><span>الجهة</span><input type="text" id="c-auth"></label><label class="f"><span>رقم الشهادة</span><input type="text" id="c-no"></label></div><label class="f"><span>صورة الشهادة</span><input type="file" id="c-photo" accept="image/*" capture="environment"></label><div id="cerr"></div><div class="row"><button class="btn grow" onclick="submitCalib(\''+item+'\')">رفع</button><button class="btn ghost" onclick="$(\'calib-form\').innerHTML=\'\'">إلغاء</button></div></div>';
   var cu=$('c-unit'); if(cu&&cu.tagName==='SELECT') cu.onchange=function(){ $('c-unit-other').innerHTML= cu.value==='__other' ? '<label class="f"><span>اكتب الوحدة</span><input type="text" id="c-unit2"></label>' : ''; };
@@ -1083,8 +1101,10 @@ function calibForm(item, label){
 function compressImage(file, maxW){ return new Promise(function(res,rej){ var img=new Image(); var url=URL.createObjectURL(file); img.onload=function(){ var sc=Math.min(1, maxW/img.width); var cv=document.createElement('canvas'); cv.width=Math.round(img.width*sc); cv.height=Math.round(img.height*sc); cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); URL.revokeObjectURL(url); res(cv.toDataURL('image/jpeg',0.82)); }; img.onerror=rej; img.src=url; }); }
 function submitCalib(item){
   var box=$('cerr'); var unit=v('c-unit'); if(unit==='__other') unit=v('c-unit2'); if(!unit){ box.innerHTML='<div class="err">اكتب اسم الوحدة</div>'; return; }
-  var f=$('c-photo').files[0]; var p={ type:'calib_add', code:S.session.code, item:item, unit_label:unit, serial:v('c-serial'), issued:v('c-issued'), expires:v('c-expires'), authority:v('c-auth'), cert_no:v('c-no') };
-  busy(true); (f?compressImage(f,1400):Promise.resolve(null)).then(function(b64){ if(b64){ p.photo_b64=b64; p.photo_name='cert_'+S.session.code+'_'+item+'_'+Date.now()+'.jpg'; } return post(p); }).then(function(){ busy(false); toast('تم رفع الشهادة ✓'); loadSup(); }).catch(function(e){ busy(false); box.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
+  if(!certFile){ box.innerHTML='<div class="err">اختار صورة الشهادة الأول (تصوير أو من المعرض)</div>'; return; }
+  var p={ type:'calib_add', code:S.session.code, item:item, unit_label:unit, serial:v('c-serial'), issued:v('c-issued'), expires:v('c-expires'), authority:v('c-auth'), cert_no:v('c-no') };
+  var btn=$('c-up'); btn.disabled=true; btn.textContent='⏳ جارى الرفع…'; busy(true);
+  compressImage(certFile,1400).then(function(b64){ p.photo_b64=b64; p.photo_name='cert_'+S.session.code+'_'+item+'_'+Date.now()+'.jpg'; return post(p); }).then(function(r){ busy(false); if(!r||!r.cert||!r.cert.photo_url) throw new Error('الصورة ما وصلتش للسيرفر — جرّب تانى'); certFile=null; toast('✓ اترفعت الشهادة بصورتها'); loadSup(); }).catch(function(e){ busy(false); btn.disabled=false; btn.textContent='رفع الشهادة'; box.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
 }
 
 // ── الجسر إلى الأوفلاين: نسخة من بيان اليوم على نفس الموبايل (نفس موقع GitHub = نفس التخزين) ──
@@ -1263,26 +1283,31 @@ function fDept(x){ return true; }
 function fRegion(x){ return S.filters.region==='all'||x.region===S.filters.region; }
 
 // ── البلاغات ──
-function kpiStrip(m){
-  var open=m.openStops.filter(fRegion); var stopped={}; open.forEach(function(x){ if(x.station_stopped) stopped[x.code]=x.station; });
+function kpiData(m){
+  var open=m.openStops.filter(fRegion); var stoppedOpen=open.filter(function(x){ return x.station_stopped; }); var stCodes={}; stoppedOpen.forEach(function(x){ stCodes[x.code]=1; });
   var hoses=(m.hoses||[]).filter(fRegion); var hoseN=hoses.reduce(function(a,x){ return a+x.nums.length; },0);
   var late=m.due.filter(fRegion).filter(function(x){ return x.level==='late'; }); var soon=m.due.filter(fRegion).filter(function(x){ return x.level==='soon'; });
   var calEx=m.calibDue.filter(fRegion).filter(function(x){ return x.status==='expired'; }); var ns=(m.notSent||[]).filter(fRegion);
-  var tiles=[
-    { k:'stopped', v:Object.keys(stopped).length, l:'محطة متوقفة', cls:Object.keys(stopped).length?'red':'grn', list:Object.keys(stopped).map(function(c){ return stopped[c]; }) },
-    { k:'open', v:open.length, l:'بلاغ مفتوح', cls:open.length?'org':'grn', list:open.map(function(x){ return x.station+' — '+x.equip_label+' ('+CORE.fmtDur(x.open_min)+')'; }) },
-    { k:'hoses', v:hoseN, l:'هوز متوقف', cls:hoseN?'org':'grn', list:hoses.map(function(x){ return x.station+': '+x.nums.map(function(nn){ var m=x.mins&&x.mins[nn]; return 'هوز '+nn+(m!=null?' ('+CORE.fmtDur(m)+')':''); }).join(' · '); }) },
-    { k:'late', v:late.length, l:'صيانة متأخرة', cls:late.length?'red':'grn', list:late.map(function(x){ return x.station+' '+x.comp+' — '+x.kind_l+' ('+Math.abs(x.remaining)+' '+x.unit+')'; }) },
-    { k:'soon', v:soon.length, l:'صيانة قريبة', cls:soon.length?'yel':'grn', list:soon.map(function(x){ return x.station+' '+x.comp+' — '+x.kind_l+' (بعد '+x.remaining+' '+x.unit+')'; }) },
-    { k:'calib', v:calEx.length, l:'معايرة منتهية', cls:calEx.length?'red':'grn', list:calEx.map(function(x){ return x.station+' — '+x.label+' ('+x.unit+')'; }) },
-    { k:'ns', v:ns.length, l:'بيان أمس ناقص', cls:ns.length?'yel':'grn', list:ns.map(function(x){ return x.station; }) }
+  return [
+    { k:'stopped', v:Object.keys(stCodes).length, l:'محطة متوقفة', c:'red', title:'المحطات المتوقفة بالكامل', html:function(){ return stoppedOpen.map(function(x){ return stopItemHTML(x,true); }).join(''); } },
+    { k:'open', v:open.length, l:'بلاغ مفتوح', c:'org', title:'البلاغات المفتوحة', html:function(){ return open.map(function(x){ return stopItemHTML(x,true); }).join(''); } },
+    { k:'hoses', v:hoseN, l:'هوز متوقف', c:'org', title:'الهوزات المتوقفة', html:function(){ return hoses.map(function(x){ return '<div class="item org"><div class="t">'+esc(x.station)+'</div>'+x.nums.map(function(nn){ var mm=x.mins&&x.mins[nn]; return '<div class="s">هوز '+nn+(mm!=null?' — متوقف منذ '+CORE.fmtDur(mm):'')+'</div>'; }).join('')+'</div>'; }).join(''); } },
+    { k:'late', v:late.length, l:'صيانة متأخرة', c:'red', title:'الصيانات المتأخرة', html:function(){ return late.map(dueItemHTML).join(''); } },
+    { k:'soon', v:soon.length, l:'صيانة قريبة', c:'yel', title:'الصيانات القريبة', html:function(){ return soon.map(dueItemHTML).join(''); } },
+    { k:'calib', v:calEx.length, l:'معايرة منتهية', c:'red', title:'المعايرات المنتهية', html:function(){ return calEx.map(function(x){ return '<div class="item red"><div class="t">'+esc(x.station)+' — '+esc(x.label)+'</div><div class="s">'+esc(x.unit)+(x.expires?' · انتهت '+CORE.dmy(x.expires):'')+'</div></div>'; }).join(''); } },
+    { k:'ns', v:ns.length, l:'بيان أمس ناقص', c:'yel', title:'محطات ما بعتتش بيان أمس', html:function(){ return '<div class="card" style="padding:8px 12px">'+ns.map(function(x){ return '<div class="kv"><span>'+esc(x.station)+'</span><span class="pill red">ما بعتش</span></div>'; }).join('')+'</div>'; } }
   ];
-  S.kpiLists={}; tiles.forEach(function(t){ S.kpiLists[t.k]=t.list; });
-  return '<div class="card" style="padding:10px 12px"><div class="kpis">'+tiles.map(function(t){ return '<div class="stat '+t.cls+' kpi" tabindex="0" onclick="kpiToggle(\''+t.k+'\')" title="'+esc(t.list.slice(0,12).join('\n'))+'"><div class="v">'+t.v+'</div><div class="l">'+t.l+'</div></div>'; }).join('')+'</div><div id="kpi-detail"></div></div>';
 }
-function kpiToggle(k){ var el=$('kpi-detail'); if(!el) return; if(el.getAttribute('data-k')===k){ el.innerHTML=''; el.removeAttribute('data-k'); return; } var list=(S.kpiLists||{})[k]||[]; el.setAttribute('data-k',k); el.innerHTML= list.length? '<div class="kpi-list">'+list.map(function(x){ return '<div>• '+esc(x)+'</div>'; }).join('')+'</div>' : '<div class="ok" style="margin-top:8px">لا شىء 👌</div>'; }
+function kpiStrip(m){
+  var tiles=kpiData(m); var sel=S.kpiSel||'';
+  var h='<div class="kpis">'+tiles.map(function(t){ return '<button type="button" class="kt '+t.c+(t.v?'':' zero')+(sel===t.k?' on':'')+'" onclick="kpiSelect(\''+t.k+'\')"><span class="v">'+t.v+'</span><span class="l">'+t.l+'</span></button>'; }).join('')+'</div>';
+  var cur=tiles.filter(function(t){ return t.k===sel; })[0];
+  if(cur){ var body=cur.v? cur.html() : '<div class="ok">لا شىء 👌</div>'; h+='<div class="kfilter"><span>معروض: '+esc(cur.title)+' ('+cur.v+')</span><button type="button" onclick="kpiSelect(\'\')">✕ إلغاء</button></div><div id="kpi-detail">'+body+'</div>'; }
+  return h;
+}
+function kpiSelect(k){ S.kpiSel = (S.kpiSel===k)? '' : k; render(); if(S.kpiSel){ var el=$('kpi-detail'); if(el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); }, 50); } }
 function faultsTab(m){
-  var open=m.openStops.filter(fRegion); var h=kpiStrip(m);
+  var open=m.openStops.filter(fRegion); var h='';
   h+='<div class="card"><h2>البلاغات المفتوحة <small>'+open.length+'</small></h2>'+(open.length?open.map(function(x){ return stopItemHTML(x,true); }).join(''):'<div class="ok">لا بلاغات مفتوحة 👌</div>')+'</div>';
   var closed=(m.closedRecent||[]).filter(fRegion).slice().reverse();
   if(closed.length) h+='<div class="card"><details><summary>آخر الإغلاقات (14 يوم) <span class="pill gray">'+closed.length+'</span></summary>'+closed.map(function(x){ return stopItemHTML(x,false); }).join('')+'</details></div>';
@@ -1451,7 +1476,7 @@ function boot(){
   loadSession(); render(); if(S.session&&S.session.role!=='station') askNotif();
   if(!S.session) renderLoginForm(); else initHistory();
   api({action:'boot'}).then(function(b){ S.boot=b; if(!S.session) renderLoginForm(); }).catch(function(){ S.boot={names:[], codes:CORE.DEFAULT_SETTINGS.codes, regions:[]}; if(!S.session) renderLoginForm(); });
-  if(S.session){ if(S.session.role==='station'){ S.screen='daily'; S.tab='main'; loadSup(); } else { S.screen='maint'; S.tab='home'; loadMaint(); } }
+  if(S.session){ if(S.session.role==='station'){ S.screen='hub'; loadSup(); } else { S.screen='maint'; S.tab='home'; loadMaint(); } }
 }
 document.addEventListener('DOMContentLoaded', boot);
 // تثبيت كتطبيق (PWA)
