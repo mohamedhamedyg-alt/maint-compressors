@@ -14,47 +14,47 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F1F4F7;--ink:#0B1F2A;--mut:#5B6B75;--teal:#0369A1;--teal-bg:#E0F2FE;--org:#C2410C;--org-bg:#FFF1EA;--red:#B91C1C;--red-bg:#FEE2E2;--yel:#A16207;--yel-bg:#FEF9C3;--grn:#15803D;--grn-bg:#DCFCE7;--line:#CBD5E1;--inb:#64748B;--card:#fff;--r:18px}
+:root{--bg:#F1F4F7;--ink:#0B1F2A;--mut:#5B6B75;--teal:#0369A1;--teal-bg:#E0F2FE;--org:#C2410C;--org-bg:#FFF1EA;--red:#B91C1C;--red-bg:#FEE2E2;--yel:#A16207;--yel-bg:#FEF9C3;--grn:#15803D;--grn-bg:#DCFCE7;--line:#94A3B8;--inb:#475569;--card:#fff;--r:18px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;font-size:15px;line-height:1.55;direction:rtl;font-weight:800}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;font-size:16px;line-height:1.55;direction:rtl;font-weight:800}
 button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{margin:0;line-height:1.3}
 .app{max-width:560px;margin:0 auto;padding:12px 14px 90px}
 .app.wide{max-width:1280px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 12px}
 .top .ttl{font-weight:800;font-size:18px}.top .sub{color:var(--mut);font-size:12.5px}
-.card{background:var(--card);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(11,31,42,.05)}
-.card h2{font-size:15.5px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.card{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px;border:2px solid var(--line);box-shadow:0 2px 0 #CBD5E1}
+.card h2{font-size:17px;font-weight:900;color:var(--teal);margin-bottom:8px;display:flex;align-items:center;gap:8px;justify-content:space-between}
 .card h2 small{color:var(--mut);font-weight:600;font-size:12px}
 .row{display:flex;gap:10px;align-items:center}.row.wrap{flex-wrap:wrap}.grow{flex:1}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-label.f{display:block;font-size:12.5px;color:#334155;margin-bottom:5px;font-weight:800}
+label.f{display:block;font-size:14px;color:#1E293B;margin-bottom:6px;font-weight:900}
 label.f span{display:block;margin-bottom:3px;font-weight:700}
-input[type=text],input[type=number],input[type=date],input[type=datetime-local],input[type=time],input[type=password],input[type=month],select,textarea{width:100%;border:2px solid var(--inb);border-radius:12px;padding:9px 11px;background:#fff;outline:none;direction:rtl;font-weight:800;color:var(--ink)}
+input[type=text],input[type=number],input[type=date],input[type=datetime-local],input[type=time],input[type=password],input[type=month],select,textarea{width:100%;border:2.5px solid var(--inb);border-radius:12px;padding:9px 11px;background:#fff;outline:none;direction:rtl;font-weight:900;color:var(--ink);font-size:16px}
 input[type=number]{direction:ltr;text-align:center}
 input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(3,105,161,.14)}
 input.bad{border-color:var(--red);background:#FFF7F7}
 textarea{min-height:72px;resize:vertical}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:11px 16px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,#0284C7,#0369A1);color:#fff;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 #075985,0 4px 10px rgba(3,105,161,.25);transition:transform .05s,box-shadow .05s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:11px 16px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,#0284C7,#0369A1);color:#fff;text-decoration:none;white-space:nowrap;box-shadow:0 4px 0 #075985,0 6px 12px rgba(3,105,161,.3);border:2px solid #075985;font-size:16px;transition:transform .05s,box-shadow .05s}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #075985,0 2px 4px rgba(3,105,161,.2)}
 .btn:disabled{opacity:.5;cursor:default}
-.btn.sec{background:linear-gradient(180deg,#F0F9FF,#DBEAFE);color:var(--teal);box-shadow:0 3px 0 #93C5FD,0 3px 8px rgba(0,0,0,.08);border:1.5px solid #93C5FD}.btn.org{background:linear-gradient(180deg,#EA580C,#C2410C);box-shadow:0 3px 0 #9A3412,0 4px 10px rgba(194,65,12,.25)}.btn.red{background:linear-gradient(180deg,#DC2626,#B91C1C);box-shadow:0 3px 0 #7F1D1D}.btn.ghost{background:transparent;color:var(--teal);padding:8px 10px;box-shadow:none;border:1.5px solid var(--line)}
+.btn.sec{background:linear-gradient(180deg,#fff,#E0F2FE);color:var(--teal);box-shadow:0 4px 0 #7DD3FC;border:2.5px solid var(--teal)}.btn.org{background:linear-gradient(180deg,#EA580C,#C2410C);box-shadow:0 3px 0 #9A3412,0 4px 10px rgba(194,65,12,.25)}.btn.red{background:linear-gradient(180deg,#DC2626,#B91C1C);box-shadow:0 3px 0 #7F1D1D}.btn.ghost{background:transparent;color:var(--teal);padding:8px 10px;box-shadow:none;border:1.5px solid var(--line)}
 .btn.wa{background:linear-gradient(180deg,#34D399,#25D366);box-shadow:0 3px 0 #128C7E,0 4px 10px rgba(37,211,102,.3)}.btn.sm{padding:7px 12px;font-size:13px;border-radius:11px}.btn.blk{width:100%}
 .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--teal-bg);color:var(--teal)}
 .pill.red{background:var(--red-bg);color:var(--red)}.pill.org{background:var(--org-bg);color:var(--org)}.pill.yel{background:var(--yel-bg);color:var(--yel)}.pill.grn{background:var(--grn-bg);color:var(--grn)}.pill.gray{background:#EEF1F3;color:var(--mut)}
-.tabs{display:flex;gap:6px;background:#E8EDF1;border-radius:14px;padding:4px;margin-bottom:12px;overflow:auto}
-.tabs button{flex:1;border:0;background:transparent;border-radius:11px;padding:8px 6px;font-weight:900;color:#475569;cursor:pointer;white-space:nowrap}
-.tabs button.on{background:#fff;color:var(--teal);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tabs{display:flex;gap:6px;margin-bottom:12px;overflow:auto;flex-wrap:wrap}
+.tabs button{flex:1 1 30%;border:2.5px solid var(--teal);background:#fff;border-radius:12px;padding:9px 4px;font-weight:900;color:var(--teal);cursor:pointer;white-space:nowrap;font-size:14px;box-shadow:0 3px 0 #BAE6FD}
+.tabs button.on{background:var(--teal);color:#fff;box-shadow:0 3px 0 #075985}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:2px solid var(--inb);background:#fff;border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 2px 0 #CBD5E1}
 .chip.on{border-color:var(--teal);background:var(--teal-bg);color:var(--teal)}.chip.red.on{border-color:var(--red);background:var(--red-bg);color:var(--red)}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.kv:last-child{border-bottom:0}.kv b{font-weight:800}.kv .mut{color:var(--mut)}
-.stat{background:var(--bg);border-radius:14px;padding:10px 12px;text-align:center}.stat .v{font-size:22px;font-weight:900;line-height:1.1}.stat .l{font-size:12px;color:var(--mut)}
-.stat.red{background:var(--red-bg);color:var(--red)}.stat.org{background:var(--org-bg);color:var(--org)}.stat.yel{background:var(--yel-bg);color:var(--yel)}.stat.grn{background:var(--grn-bg);color:var(--grn)}
+.stat{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}.stat .v{font-size:24px;font-weight:900;line-height:1.1}.stat .l{font-size:12.5px;color:#334155}
+.stat.red{background:#FEF2F2;color:var(--red);border-color:#FCA5A5}.stat.org{background:#FFF7ED;color:var(--org);border-color:#FDBA74}.stat.yel{background:#FEFCE8;color:var(--yel);border-color:#FDE68A}.stat.grn{background:#F0FDF4;color:var(--grn);border-color:#86EFAC}
 .banner{background:var(--red);color:#fff;border-radius:var(--r);padding:12px 16px;margin-bottom:12px;font-weight:800}.banner .sub{font-weight:600;opacity:.9;font-size:13px}
 .note{font-size:12.5px;color:var(--mut);font-weight:700}.warn{background:var(--org-bg);color:var(--org);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;margin:8px 0}
 .err{background:var(--red-bg);color:var(--red);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;margin:8px 0}
 .ok{background:var(--grn-bg);color:var(--grn);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;margin:8px 0}
-.item{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:#fff}.item.red{border-color:#FCA5A5;background:#FFF8F8}.item.org{border-color:#FDBA74;background:#FFFBF7}.item.yel{border-color:#FDE68A}.item.gray{opacity:.8}
+.item{border:2px solid var(--line);font-size:15px;border-radius:14px;padding:10px 12px;margin-bottom:8px;background:#fff}.item.red{border-color:#FCA5A5;background:#FFF8F8}.item.org{border-color:#FDBA74;background:#FFFBF7}.item.yel{border-color:#FDE68A}.item.gray{opacity:.8}
 .item .t{font-weight:800}.item .s{font-size:13px;color:var(--mut)}
 .thread{border-right:3px solid var(--line);margin:8px 0 0;padding-right:10px}.thread div{font-size:13px;margin-bottom:4px}.thread small{color:var(--mut)}
 pre.msg{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:13.5px;margin:8px 0;direction:rtl}
@@ -64,9 +64,9 @@ table.tb th:first-child,table.tb td:first-child{position:sticky;right:0;backgrou
 table.tb td.r{text-align:right}table.tb tr.med td{background:var(--teal-bg);font-weight:800}
 td.d1{background:var(--yel-bg)!important;color:var(--yel)}td.d2{background:var(--org-bg)!important;color:var(--org);font-weight:800}
 .tscroll{overflow:auto;max-height:70vh;border-radius:12px;border:1px solid var(--line);position:relative}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px 10px;z-index:9}
-.nav button{border:0;background:transparent;font-size:11.5px;font-weight:900;color:#475569;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;cursor:pointer}
-.nav button.on{color:var(--teal)}.nav button i{font-style:normal;font-size:19px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2.5px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px 10px;z-index:9}
+.nav button{border:0;background:transparent;font-size:12.5px;font-weight:900;color:#334155;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;cursor:pointer}
+.nav button.on{color:var(--teal)}.nav button i{font-style:normal;font-size:21px}
 .nav button .bdg{position:absolute;margin-right:-26px;margin-top:-2px;background:var(--red);color:#fff;border-radius:999px;font-size:10px;padding:0 5px}
 .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:50;max-width:90%;text-align:center}
 .spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--teal);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}
@@ -74,9 +74,9 @@ td.d1{background:var(--yel-bg)!important;color:var(--yel)}td.d2{background:var(-
 .photo{width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#000}
 .thumb{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.login .box{width:100%;max-width:400px}
-.logo{width:56px;height:56px;border-radius:16px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 10px}
-.seg{display:flex;border:2px solid var(--inb);border-radius:12px;overflow:hidden}.seg button{flex:1;border:0;background:#fff;padding:8px;font-weight:800;color:var(--mut);cursor:pointer}.seg button.on{background:var(--teal);color:#fff}
+.login .box{width:100%;max-width:420px}
+.logo{width:56px;height:56px;border-radius:16px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 10px}.logo.big{width:96px;height:96px;border-radius:26px;font-size:46px;background:#0D2B4E;border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.seg{display:flex;border:2.5px solid var(--teal);border-radius:12px;overflow:hidden;box-shadow:0 3px 0 #BAE6FD}.seg button{flex:1;border:0;background:#fff;padding:9px;font-weight:900;color:var(--teal);cursor:pointer;font-size:15px}.seg button.on{background:var(--teal);color:#fff}
 .desk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:900px){.desk{grid-template-columns:1fr}}
 .sticky-sum{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
@@ -93,9 +93,15 @@ table.tb tr.gray td{color:var(--mut);background:#FAFBFC}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}@media(min-width:700px){.kpis{grid-template-columns:repeat(7,1fr)}}
 .stat.kpi{cursor:pointer;padding:8px 6px}.stat.kpi .v{font-size:20px}.stat.kpi .l{font-size:11px}.stat.kpi:hover{outline:2px solid var(--teal)}
 .kpi-list{margin-top:8px;background:var(--bg);border-radius:12px;padding:8px 12px;font-size:13px;max-height:220px;overflow:auto}
-.tabs button.special{color:var(--org);background:var(--org-bg)}.tabs button.special.on{background:var(--org);color:#fff}
-.tabs.wrap3{flex-wrap:wrap}.tabs.wrap3 button{flex:1 1 30%;padding:8px 4px;font-size:13px}
+.tabs button.special{color:var(--org);border-color:var(--org);box-shadow:0 3px 0 #FED7AA}.tabs button.special.on{background:var(--org);color:#fff;box-shadow:0 3px 0 #7C2D12}
+.tabs.wrap3 button{flex:1 1 30%}
 .card h2{font-weight:900}.kv{font-weight:800}.stat .l{font-weight:800;color:#475569}.note{color:#475569}
+.home{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.home a{background:#fff;border:2.5px solid var(--teal);border-radius:18px;padding:16px 10px;text-align:center;box-shadow:0 4px 0 #BAE6FD;color:var(--ink);font-weight:900;font-size:15px;cursor:pointer;display:block}
+.home a i{font-style:normal;font-size:34px;display:block;margin-bottom:4px}.home a.o{border-color:var(--org);box-shadow:0 4px 0 #FED7AA}.home a.r{border-color:var(--red);box-shadow:0 4px 0 #FECACA}.home a.g{border-color:var(--grn);box-shadow:0 4px 0 #BBF7D0}
+.home a:active{transform:translateY(3px);box-shadow:none}
+.pw{position:relative}.pw input{padding-left:92px}.pw .eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:10px;padding:4px 8px;font-weight:900;font-size:12.5px;cursor:pointer}
+.kv{font-size:15px}.note{font-size:13.5px}.pill{font-size:13px;border:1.5px solid transparent}.pill.red{border-color:#FCA5A5}.pill.org{border-color:#FDBA74}.pill.grn{border-color:#86EFAC}.pill.yel{border-color:#FDE68A}
 
 </style>
 </head>
@@ -738,7 +744,7 @@ if(typeof module!=='undefined') module.exports=CORE;
 </script>
 <script>
 // ═══════════════════ app1.js — البنية، الدخول، شاشات المشرف ═══════════════════
-var APP_BUILD = 12;
+var APP_BUILD = 14;
 var API_URL = (function(){ try{ return localStorage.getItem('maint_api') || window.MAINT_API_URL || ''; }catch(e){ return window.MAINT_API_URL||''; } })();
 var LS_SESSION = 'maint_session_v1', LS_DRAFT = 'maint_draft_v1';
 var S = { dailyDate:null, session:null, screen:'login', tab:'main', boot:null, sup:null, maint:null, busy:false, draft:{}, filters:{dept:'all',region:'all',status:'open'}, compareSys:'', lastOpenCount:null };
@@ -758,6 +764,17 @@ function lvlName(level){ return {critical:'حرج',high:'عالى',normal:'عا�
 function deptName(d){ return {elec:'كهرباء',inst:'آلات دقيقة',mech:'ميكانيكا',both:'الإدارة',all:'الإدارة',manager:'المدير',supervisor:'المشرف'}[d]||d; }
 function roleName(r){ return {tech:'فنى',eng:'مهندس',supervisor:'مشرف صيانة فرعية',manager:'مدير صيانة فرعية',regional:'مدير صيانة المنطقة',submgr:'مدير/مشرف صيانة فرعية'}[r]||r; }
 var FOOTER='<div class="footer">تصميم وتنفيذ : مهندس / محمد أبو النجا</div>';
+// ── تثبيت البرنامج على الشاشة الرئيسية ──
+var deferredInstall=null;
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredInstall=e; document.querySelectorAll('.install-btn').forEach(function(b){ b.style.display=''; }); });
+function isStandalone(){ return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone===true; }
+function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent); }
+function installBtnHTML(){ if(isStandalone()) return ''; return '<button class="btn sec blk install-btn" style="margin-top:8px" onclick="installApp()">📲 تثبيت البرنامج على الشاشة الرئيسية</button>'; }
+function installApp(){
+  if(deferredInstall){ deferredInstall.prompt(); deferredInstall.userChoice.then(function(){ deferredInstall=null; }); return; }
+  if(isIOS()) alert('على الآيفون:\n1) افتح البرنامج فى Safari\n2) اضغط زر المشاركة (المربع والسهم لفوق)\n3) اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة»');
+  else alert('من كروم: اضغط الثلاث نقط ⋮ فوق على اليمين ← «إضافة إلى الشاشة الرئيسية» (أو «تثبيت التطبيق»).\nلو مش ظاهرة: اعمل Refresh للصفحة وجرّب تانى.');
+}
 function waLink(text){ return 'https://wa.me/?text='+encodeURIComponent(text); }
 function copyText(t){ try{ navigator.clipboard.writeText(t).then(function(){ toast('تم النسخ ✓'); }); }catch(e){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('تم النسخ ✓'); } }
 function waBlock(text, id){ id=id||('wa'+Math.random().toString(36).slice(2,7)); return '<pre class="msg" id="'+id+'">'+esc(text)+'</pre><div class="row"><a class="btn wa grow" target="_blank" rel="noopener" href="'+waLink(text)+'">📲 إرسال على واتساب</a><button class="btn sec" onclick="copyText(document.getElementById(\''+id+'\').textContent)">نسخ</button></div>'; }
@@ -782,14 +799,14 @@ function logout(){ S.session=null; try{ localStorage.removeItem(LS_SESSION); }ca
 
 // ── التوجيه ──
 var NAV_ROOT={station:'hub', maint:'faults'};
-function isRoot(){ if(!S.session) return true; return S.session.role==='station' ? (S.screen==='daily'||S.screen==='hub') : (S.screen==='maint' && S.tab==='faults'); }
+function isRoot(){ if(!S.session) return true; return S.session.role==='station' ? S.screen==='hub' : (S.screen==='maint' && S.tab==='home'); }
 function go(screen, tab, noPush){ S.screen=screen; if(tab) S.tab=tab; if(!noPush && !isRoot()){ try{ history.pushState({screen:screen, tab:S.tab}, ''); }catch(e){} } render(); window.scrollTo(0,0); }
 window.addEventListener('popstate', function(ev){
   if(!S.session) return;
   var st=ev.state;
   if(st && st.screen && !(st.root)){ S.screen=st.screen; if(st.tab) S.tab=st.tab; render(); window.scrollTo(0,0); return; }
   // وصلنا للجذر
-  if(!isRoot()){ if(S.session.role==='station'){ S.screen='daily'; S.tab='main'; } else { S.screen='maint'; S.tab='faults'; } render(); window.scrollTo(0,0); try{ history.pushState({root:true}, ''); }catch(e){} return; }
+  if(!isRoot()){ if(S.session.role==='station'){ S.screen='hub'; } else { S.screen='maint'; S.tab='home'; } render(); window.scrollTo(0,0); try{ history.pushState({root:true}, ''); }catch(e){} return; }
   if(confirm('الخروج من البرنامج؟')){ try{ history.back(); }catch(e){} } else { try{ history.pushState({root:true}, ''); }catch(e){} }
 });
 function initHistory(){ try{ history.replaceState({base:true}, ''); history.pushState({root:true}, ''); }catch(e){} }
@@ -802,20 +819,20 @@ function render(){
 
 // ── شاشة الدخول ──
 function loginHTML(){
-  return '<div class="login"><div class="box card"><div class="logo">🔧</div><h1 style="text-align:center;font-size:19px">بيان الصيانة اليومى للضواغط</h1><div class="note" style="text-align:center;margin-bottom:14px">محطات المنطقة · الإصدار '+APP_BUILD+'</div>'+
+  return '<div class="login"><div class="box"><div class="logo big">🛠️</div><h1 style="text-align:center;font-size:22px;font-weight:900">برنامج الصيانة</h1><div class="note" style="text-align:center;margin-bottom:12px">صيانة ضواغط محطات المنطقة · الإصدار '+APP_BUILD+'</div><div class="card">'+
   '<div class="seg" id="lmode"><button class="on" onclick="setLoginMode(\'station\')">مشرف محطة</button><button onclick="setLoginMode(\'maint\')">فريق الصيانة</button></div>'+
-  '<div id="lform" style="margin-top:12px"></div><div id="lerr"></div>'+FOOTER+'</div></div>';
+  '<div id="lform" style="margin-top:12px"></div><div id="lerr"></div></div>'+installBtnHTML()+FOOTER+'</div></div>';
 }
 var loginMode='station';
 function setLoginMode(m){ loginMode=m; var bs=$('lmode').querySelectorAll('button'); bs[0].className=m==='station'?'on':''; bs[1].className=m==='maint'?'on':''; renderLoginForm(); }
 function renderLoginForm(){
   var f=$('lform'); if(!f) return;
   if(loginMode==='station'){
-    f.innerHTML='<label class="f"><span>كود المحطة</span><input type="text" id="l-code" inputmode="numeric" placeholder="مثال: 62" autocomplete="off"></label><label class="f"><span>اسم المشرف</span><input type="text" id="l-name" placeholder="الاسم كما سيظهر فى البلاغات"></label><button class="btn blk" onclick="doLogin()">دخول</button>';
+    f.innerHTML='<label class="f"><span>كود المحطة</span><input type="text" id="l-code" inputmode="numeric" autocomplete="off"></label><label class="f"><span>اسم المشرف</span><input type="text" id="l-name"></label><button class="btn blk" onclick="doLogin()">دخول</button>';
   } else {
     var names=(S.boot&&S.boot.names)||[];
     var opts=names.map(function(x){ return '<option value="'+esc(x.name)+'">'+esc(x.name)+' — '+esc(x.region)+' · '+esc(deptName(x.dept))+' · '+esc(roleName(x.role))+'</option>'; }).join('');
-    f.innerHTML='<label class="f"><span>الكود</span><input type="password" id="l-code" placeholder="كود الصيانة / المدير / كودك الشخصى" autocomplete="off" oninput="loginCodeHint()"></label><div id="l-hint" class="note"></div><label class="f"><span>الاسم</span>'+(names.length?'<select id="l-name"><option value="">— اختر اسمك —</option>'+opts+'<option value="__other">اسم غير موجود فى القائمة</option></select>':'<input type="text" id="l-name" placeholder="اسمك">')+'</label><div id="l-other"></div><button class="btn blk" onclick="doLogin()">دخول</button>';
+    f.innerHTML='<label class="f"><span>الكود</span><div class="pw"><input type="password" id="l-code" autocomplete="off" oninput="loginCodeHint()"><button type="button" class="eye" onclick="togglePw(\'l-code\',this)">👁 إظهار</button></div></label><div id="l-hint" class="note"></div><label class="f"><span>الاسم</span>'+(names.length?'<select id="l-name"><option value="">— اختر اسمك —</option>'+opts+'<option value="__other">اسم غير موجود فى القائمة</option></select>':'<input type="text" id="l-name">')+'</label><div id="l-other"></div><button class="btn blk" onclick="doLogin()">دخول</button>';
     var sel=$('l-name'); if(sel&&sel.tagName==='SELECT') sel.onchange=function(){ $('l-other').innerHTML= sel.value==='__other' ? '<label class="f"><span>اكتب اسمك</span><input type="text" id="l-name2"></label>' : ''; };
   }
   var inp=$('l-code'); if(inp) inp.addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
@@ -828,7 +845,7 @@ function doLogin(){
   if(loginMode==='station'){
     if(!STATIONS[code]){ err.innerHTML='<div class="err">كود المحطة غير صحيح</div>'; return; }
     if(!name){ err.innerHTML='<div class="err">اكتب اسم المشرف</div>'; return; }
-    S.session={ role:'station', code:code, name:name, station:STATIONS[code].name, region:STATIONS[code].region }; saveSession(); S.screen='daily'; S.tab='main'; initHistory(); render(); loadSup();
+    S.session={ role:'station', code:code, name:name, station:STATIONS[code].name, region:STATIONS[code].region }; saveSession(); S.screen='hub'; initHistory(); render(); loadSup();
   } else {
     var nc=N(code); var role=null, sub=false, personal=null;
     if(nc===N(codes.manager)) role='manager'; else if(nc===N(codes.maint)) role='maint'; else if(codes.submgr&&nc===N(codes.submgr)){ role='manager'; sub=true; }
@@ -836,14 +853,14 @@ function doLogin(){
     if(!role){ err.innerHTML='<div class="err">الكود غير صحيح</div>'; return; }
     if(!name){ err.innerHTML='<div class="err">اختر اسمك</div>'; return; }
     var info=((S.boot&&S.boot.names)||[]).filter(function(x){return x.name===name;})[0]||{};
-    S.session={ role:role, sub:sub, name:name, dept:info.dept||'', region:info.region||'', prole:info.role||(sub?'submgr':'') }; saveSession(); S.screen='maint'; S.tab='faults'; initHistory(); render(); loadMaint();
+    S.session={ role:role, sub:sub, name:name, dept:info.dept||'', region:info.region||'', prole:info.role||(sub?'submgr':'') }; saveSession(); S.screen='maint'; S.tab='home'; initHistory(); render(); loadMaint();
   }
 }
 
 // ═══════════════════ المشرف ═══════════════════
 function supShell(){
   var s=S.session; var sp=S.sup;
-  var head='<div class="top"><div><div class="ttl">'+esc(s.station)+' <span class="note">('+esc(s.code)+')</span></div><div class="sub">'+esc(s.name)+' · '+esc(s.region)+'</div></div><div class="row"><span id="busy" class="spin" style="display:none"></span><button class="btn ghost sm" onclick="loadSup()">↻</button><button class="btn ghost sm" onclick="logout()">خروج</button></div></div>';
+  var head='<div class="top"><div><div class="ttl">'+esc(s.station)+' <span class="note">('+esc(s.code)+')</span></div><div class="sub">'+esc(s.name)+'</div></div><div class="row"><span id="busy" class="spin" style="display:none"></span><button class="btn ghost sm" onclick="loadSup()">↻</button><button class="btn ghost sm" onclick="logout()">خروج</button></div></div>';
   var body='';
   if(!sp) body='<div class="loading"><span class="spin"></span><br>جارى التحميل…</div>';
   else if(S.screen==='hub') body=hubHTML(sp);
@@ -867,8 +884,8 @@ function hubHTML(sp){
   var h='';
   if(sp.offline) h+='<div class="warn">لا اتصال بالسيرفر — المعروض بيانات أساسية فقط</div>';
   if(open.length) h+='<div class="banner"><span class="red-dot"></span> '+open.length+' بلاغ مفتوح'+(open.some(function(x){return x.station_stopped;})?' — المحطة متوقفة':'')+'<div class="sub">'+open.map(function(x){return '#'+x.id+' '+esc(x.equip_label)+' منذ '+CORE.fmtDur(CORE.minutesBetween(x.stop_at, nowLocalIso()));}).join(' · ')+'</div></div>';
-  h+='<div class="card"><h2>بيان '+(sp.date===sp.today?'اليوم ':'')+CORE.dmy(sp.date)+' '+(sent?'<span class="pill grn">تم الإرسال '+esc((sp.row.sent_at||'').slice(11,16))+'</span>':'<span class="pill org">لم يُرسل</span>')+'</h2>';
-  h+='<div class="row"><button class="btn grow" onclick="go(\'daily\')">'+(sent?'تعديل البيان اليومى':'إدخال البيان اليومى')+'</button><button class="btn org" onclick="go(\'fault\')">🚨 بلاغ عطل</button></div></div>';
+  h+='<div class="card" style="padding:10px 12px"><div class="row"><b class="grow" style="font-size:16px">بيان '+(sp.date===sp.today?'اليوم ':'')+CORE.dmy(sp.date)+'</b>'+(sent?'<span class="pill grn">تم الإرسال '+esc((sp.row.sent_at||'').slice(11,16))+'</span>':'<span class="pill org">لم يُرسل</span>')+'</div></div>';
+  h+='<div class="home"><a onclick="go(\'daily\')"><i>📝</i>'+(sent?'تعديل البيان اليومى':'إدخال البيان اليومى')+'</a><a class="r" onclick="go(\'fault\')"><i>🚨</i>بلاغ عطل</a><a class="o" onclick="go(\'stops\')"><i>⏱</i>التوقفات'+(open.length?' <span class="pill red">'+open.length+' مفتوح</span>':'')+'</a><a class="g" onclick="go(\'calib\')"><i>📜</i>المعايرات</a></div>';
   // حالة الضواغط والصيانة
   h+='<div class="card"><h2>الضواغط <small>الصيانة القادمة</small></h2>';
   cfg.comps.forEach(function(c){ var m=sp.maint&&sp.maint[c.key]; h+='<div class="kv"><span><b>ضاغط '+c.key.replace('c','')+'</b> '+esc(c.name)+' '+esc(c.model)+'</span><span>'+maintChip(m&&m.periodic,'دورية',c.key,'periodic')+(m&&m.lube?' '+maintChip(m.lube,'تشحيم',c.key,'lube'):'')+(m&&m.engine?' '+maintChip(m.engine,'محرك',c.key,'engine'):'')+'</span></div>'; });
@@ -879,6 +896,7 @@ function hubHTML(sp){
   h+='<div class="card"><h2>المعايرات <small>'+(bad.length?bad.length+' بند يحتاج انتباه':'كلها سارية')+'</small></h2>'+cal.map(function(x){ return '<div class="kv"><span>'+esc(x.label)+'</span><span class="pill '+lvlPill(x.status)+'">'+calibStatusText(x)+'</span></div>'; }).join('')+'<button class="btn sec blk" style="margin-top:8px" onclick="go(\'calib\')">الشهادات والصور</button></div>';
   // آخر بيان
   if(sp.last) h+='<div class="card"><h2>آخر بيان <small>'+CORE.dmy(sp.last.date)+'</small></h2><div class="kv"><span>المبيعات</span><b>'+esc(sp.last.d.sales||0)+' م³</b></div>'+cfg.comps.map(function(c){ var hh=sp.last.d.hours&&sp.last.d.hours[c.key]||{}; return '<div class="kv"><span>'+c.key+' ساعات كلية / فعلية</span><b>'+fmtH(hh.th)+' / '+fmtH(hh.tf)+'</b></div>'; }).join('')+'</div>';
+  h+=installBtnHTML();
   // جهات الاتصال
   if(sp.contacts&&sp.contacts.length) h+='<div class="card"><h2>مهندسو الصيانة — '+esc(cfg.region)+'</h2>'+sp.contacts.map(function(c){ return '<div class="kv"><span>'+esc(c.name)+' <span class="note">'+esc(deptName(c.dept))+' · '+esc(roleName(c.role))+'</span></span>'+(c.phone?'<a class="btn sm sec" href="tel:'+esc(c.phone)+'">📞 اتصال</a>':'')+'</div>'; }).join('')+'</div>';
   return h;
@@ -1017,15 +1035,15 @@ function faultHTML(sp){
   var h='<div class="card"><h2>🚨 بلاغ عطل</h2><div class="note">سجّل العطل هنا أولاً (يثبت وقت التوقف ووقت البلاغ) ثم ابعت الرسالة الجاهزة للجروب.</div></div>';
   h+='<div class="card"><label class="f"><span>المعدة</span><select id="x-equip" onchange="faultEquipChange()">'+kinds.map(function(k){ var c=cfg.comps.filter(function(x){return x.key===k.k;})[0]; return '<option value="'+k.k+'">'+esc(k.l)+(c?' — '+esc(c.name+' '+c.model):'')+'</option>'; }).join('')+'</select></label>';
   h+='<div id="x-no-wrap" style="display:none"><label class="f"><span>رقم الهوز</span><input type="number" id="x-no" min="1" max="24" inputmode="numeric"></label></div>';
-  h+='<label class="f"><span>وصف العطل (اللى حصل بالظبط)</span><textarea id="x-desc" placeholder="مثال: الضاغط فصل على حرارة المرحلة الثالثة وطلع إنذار High Temp"></textarea></label>';
+  h+='<label class="f"><span>تفصيل العطل</span><textarea id="x-desc"></textarea></label>';
   h+='<label class="f"><span>وقت التوقف الفعلى</span>'+timeFields('x-stop')+'</label>';
   h+='<div class="chips" style="margin-bottom:10px"><button type="button" class="chip red" id="x-stopped" onclick="this.classList.toggle(\'on\')">المحطة متوقفة بالكامل</button><button type="button" class="chip" id="x-ext" onclick="this.classList.toggle(\'on\')">خارج الإرادة (انقطاع كهرباء / غاز)</button></div>';
-  if(cfg.comps.length>1) h+='<label class="f"><span>شغالة على (لو المحطة شغالة)</span><input type="text" id="x-run" placeholder="مثال: ضاغط 2"></label>';
+  if(cfg.comps.length>1) h+='<label class="f"><span>شغالة على (لو المحطة شغالة)</span><input type="text" id="x-run"></label>';
   h+='<div id="xerr"></div><button class="btn org blk" onclick="submitFault()">تسجيل البلاغ وتجهيز الرسالة</button></div>';
   if(sp.contacts&&sp.contacts.length) h+='<div class="card"><h2>لو مفيش رد — اتصل</h2>'+sp.contacts.map(function(c){ return '<div class="kv"><span>'+esc(c.name)+' <span class="note">'+esc(deptName(c.dept))+'</span></span>'+(c.phone?'<a class="btn sm sec" href="tel:'+esc(c.phone)+'">📞</a>':'')+'</div>'; }).join('')+'</div>';
   return h;
 }
-function faultEquipChange(){ var k=v('x-equip'); $('x-no-wrap').style.display=(k==='hose')?'block':'none'; }
+function faultEquipChange(){ var k=v('x-equip'); $('x-no-wrap').style.display=(k==='hose')?'block':'none'; var ext=$('x-ext'); if(ext){ ext.style.display=(k==='hose')?'none':''; if(k==='hose') ext.classList.remove('on'); } var st=$('x-stopped'); if(st){ st.style.display=(k==='hose')?'none':''; } }
 function submitFault(){
   var equip=v('x-equip'); var p={ type:'stop_open', code:S.session.code, equip:equip, equip_no:v('x-no'), reason:'', desc:v('x-desc'), stop_at:readTime('x-stop'), station_stopped:$('x-stopped').classList.contains('on'), external:$('x-ext').classList.contains('on'), running_on:v('x-run') };
   if(equip==='hose' && !p.equip_no){ $('xerr').innerHTML='<div class="err">اكتب رقم الهوز</div>'; return; }
@@ -1040,7 +1058,7 @@ function stopsHTML(sp){
   var all=(sp.recentStops||[]).slice().reverse(); if(!all.length) return '<div class="card">لا توقفات مسجلة</div>';
   return '<div class="card"><h2>آخر التوقفات</h2>'+all.map(function(x){ var dur=CORE.minutesBetween(x.stop_at, x.return_at||nowLocalIso()); return '<div class="item '+(x.status==='closed'?'':x.station_stopped?'red':'org')+'"><div class="row"><div class="t grow">#'+x.id+' '+esc(x.equip_label)+'</div><span class="pill '+(x.status==='closed'?'grn':x.status==='waiting'?'yel':'red')+'">'+(x.status==='closed'?'مغلق':x.status==='waiting'?'مستمر':'مفتوح')+'</span></div><div class="s">'+(x.external?'خارج الإرادة · ':'')+esc(x.desc)+'</div><div class="s">توقف '+CORE.fmtDT(x.stop_at)+' · بلاغ '+CORE.fmtDT(x.report_at)+(x.return_at?' · رجع '+CORE.fmtDT(x.return_at):'')+' · <b>المدة '+CORE.fmtDur(dur)+'</b>'+(x.status!=='closed'?' ⏱':'')+'</div>'+(x.found?'<div class="s">الإجراء: '+esc(x.found)+(x.parts?' · القطع: '+esc(x.parts):'')+' · '+esc(x.closed_by)+'</div>':'')+(x.status!=='closed'&&x.equip==='hose'?'<button class="btn sm sec" style="margin-top:6px" onclick="supClose('+x.id+')">✓ رجع للخدمة — امتى؟</button><div id="sc-'+x.id+'"></div>':'')+'</div>'; }).join('')+'</div>';
 }
-function supClose(id){ var box=$('sc-'+id); if(!box) return; box.innerHTML='<div style="margin-top:8px;border-top:1px dashed var(--line);padding-top:8px"><label class="f"><span>وقت الرجوع للخدمة</span>'+timeFields('sc-ret-'+id)+'</label><input type="text" id="sc-found-'+id+'" placeholder="اللى اتعمل (اختيارى)"><div class="row" style="margin-top:6px"><button class="btn sm grow" onclick="sendSupClose('+id+')">تأكيد</button><button class="btn sm ghost" onclick="$(\'sc-'+id+'\').innerHTML=\'\'">إلغاء</button></div></div>'; }
+function supClose(id){ var box=$('sc-'+id); if(!box) return; box.innerHTML='<div style="margin-top:8px;border-top:1px dashed var(--line);padding-top:8px"><label class="f"><span>وقت الرجوع للخدمة</span>'+timeFields('sc-ret-'+id)+'</label><input type="text" id="sc-found-'+id+'"><div class="row" style="margin-top:6px"><button class="btn sm grow" onclick="sendSupClose('+id+')">تأكيد</button><button class="btn sm ghost" onclick="$(\'sc-'+id+'\').innerHTML=\'\'">إلغاء</button></div></div>'; }
 function sendSupClose(id){ var ret=readTime('sc-ret-'+id); if(!ret||CORE.minutesBetween(nowLocalIso(), ret)>5){ toast('حدد وقت رجوع صحيح'); return; } busy(true); post({type:'stop_close', id:id, found:v('sc-found-'+id)||'رجع للخدمة', parts:'', return_at:ret}).then(function(){ busy(false); toast('تم الإغلاق ✓'); loadSup(); }).catch(function(e){ busy(false); toast(e.message,4000); }); }
 
 // ── المعايرات ──
@@ -1118,7 +1136,7 @@ function sendSupBase(comp, kind){
 }
 
 var hoseRowSeq=0;
-function hoseRowHTML(nn, desc, since){ var id='hr'+(++hoseRowSeq); return '<div class="hose-row" id="'+id+'" style="border:1.5px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px"><div class="row" style="margin-bottom:6px"><input type="number" class="hr-num" min="1" max="30" inputmode="numeric" placeholder="رقم" value="'+esc(nn==null?'':nn)+'" style="width:76px;flex:none"><input type="text" class="hr-desc grow" placeholder="وصف العطل (مثال: مقطوع من عند الكوبلن)" value="'+esc(desc||'')+'"><button type="button" class="btn ghost sm" onclick="this.closest(\'.hose-row\').remove();saveDraft()">✕</button></div><div class="note">وقت التوقف</div>'+timeFields(id+'-t', since||nowLocalIso())+'</div>'; }
+function hoseRowHTML(nn, desc, since){ var id='hr'+(++hoseRowSeq); return '<div class="hose-row" id="'+id+'" style="border:1.5px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px"><div class="row" style="margin-bottom:6px"><input type="number" class="hr-num" min="1" max="30" inputmode="numeric" value="'+esc(nn==null?'':nn)+'" style="width:76px;flex:none"><input type="text" class="hr-desc grow" value="'+esc(desc||'')+'"><button type="button" class="btn ghost sm" onclick="this.closest(\'.hose-row\').remove();saveDraft()">✕</button></div><div class="note">وقت التوقف</div>'+timeFields(id+'-t', since||nowLocalIso())+'</div>'; }
 function addHoseRow(){ var w=document.createElement('div'); w.innerHTML=hoseRowHTML('', '', null); $('hose-rows').appendChild(w.firstChild); }
 function compStopsTabHTML(sp){
   var cfg=sp.cfg; var list=(sp.stopsDay||[]).filter(function(x){ return x.equip!=='hose'; });
@@ -1129,7 +1147,7 @@ function compStopsTabHTML(sp){
 }
 function compStopForm(){
   var cfg=S.sup.cfg; var base=dailyDate()+'T08:00';
-  $('cs-form').innerHTML='<div style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px"><label class="f"><span>الضاغط</span><select id="cs-equip">'+cfg.comps.map(function(c){ return '<option value="'+c.key+'">ضاغط '+c.key.replace('c','')+' — '+esc(c.name+' '+c.model)+'</option>'; }).join('')+'</select></label><label class="f"><span>وصف العطل</span><textarea id="cs-desc"></textarea></label><label class="f"><span>وقت التوقف</span>'+timeFields('cs-from', base)+'</label><div class="chips" style="margin-bottom:8px"><button type="button" class="chip on" id="cs-back" onclick="this.classList.toggle(\'on\');$(\'cs-ret-wrap\').style.display=this.classList.contains(\'on\')?\'block\':\'none\'">رجع للخدمة</button><button type="button" class="chip" id="cs-ext" onclick="this.classList.toggle(\'on\')">خارج الإرادة (كهرباء/غاز)</button></div><div id="cs-ret-wrap"><label class="f"><span>وقت الرجوع للخدمة</span>'+timeFields('cs-ret', dailyDate()+'T10:00')+'</label><label class="f"><span>الإجراء اللى اتعمل (اختيارى)</span><input type="text" id="cs-found"></label></div><div id="cs-err"></div><div class="row"><button type="button" class="btn grow" onclick="sendCompStop()">تسجيل</button><button type="button" class="btn ghost" onclick="$(\'cs-form\').innerHTML=\'\'">إلغاء</button></div></div>';
+  $('cs-form').innerHTML='<div style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px"><label class="f"><span>الضاغط</span><select id="cs-equip">'+cfg.comps.map(function(c){ return '<option value="'+c.key+'">ضاغط '+c.key.replace('c','')+' — '+esc(c.name+' '+c.model)+'</option>'; }).join('')+'</select></label><label class="f"><span>تفصيل العطل</span><textarea id="cs-desc"></textarea></label><label class="f"><span>وقت التوقف</span>'+timeFields('cs-from', base)+'</label><div class="chips" style="margin-bottom:8px"><button type="button" class="chip on" id="cs-back" onclick="this.classList.toggle(\'on\');$(\'cs-ret-wrap\').style.display=this.classList.contains(\'on\')?\'block\':\'none\'">رجع للخدمة</button><button type="button" class="chip" id="cs-ext" onclick="this.classList.toggle(\'on\')">خارج الإرادة (كهرباء/غاز)</button></div><div id="cs-ret-wrap"><label class="f"><span>وقت الرجوع للخدمة</span>'+timeFields('cs-ret', dailyDate()+'T10:00')+'</label><label class="f"><span>الإجراء اللى اتعمل (اختيارى)</span><input type="text" id="cs-found"></label></div><div id="cs-err"></div><div class="row"><button type="button" class="btn grow" onclick="sendCompStop()">تسجيل</button><button type="button" class="btn ghost" onclick="$(\'cs-form\').innerHTML=\'\'">إلغاء</button></div></div>';
 }
 function sendCompStop(){
   var desc=v('cs-desc'); var box=$('cs-err'); if(!desc){ box.innerHTML='<div class="err">اكتب وصف العطل</div>'; return; }
@@ -1143,7 +1161,7 @@ function sendCompStop(){
 function splitHM(x){ if(x==null||x==='') return {h:'',m:''}; var h=Math.floor(x), m=Math.round((x-h)*60); if(m>=60){h++;m-=60;} return {h:h, m:m}; }
 function splitDec(x){ if(x==null||x==='') return {i:'',f:''}; var i=Math.floor(x), f=Math.round((x-i)*100); return {i:i, f:f}; }
 function hoursInputsHTML(k, hh, mode){
-  function one(prefix, label, val){ if(mode==='hm'){ var a=splitHM(val); return '<label class="f"><span>'+label+'</span><div class="row"><input type="number" id="f-'+prefix+'-h-'+k+'" min="0" max="24" inputmode="numeric" placeholder="س" value="'+a.h+'"><span style="font-weight:900">:</span><input type="number" id="f-'+prefix+'-m-'+k+'" min="0" max="59" inputmode="numeric" placeholder="د" value="'+a.m+'"></div><div class="note" style="display:flex;justify-content:space-around"><span>ساعة</span><span>دقيقة</span></div></label>'; } var b=splitDec(val); return '<label class="f"><span>'+label+'</span><div class="row"><input type="number" id="f-'+prefix+'-i-'+k+'" min="0" max="24" inputmode="numeric" placeholder="5" value="'+b.i+'"><span style="font-weight:900">.</span><input type="number" id="f-'+prefix+'-f-'+k+'" min="0" max="99" inputmode="numeric" placeholder="25" value="'+b.f+'"></div><div class="note" style="display:flex;justify-content:space-around"><span>ساعات</span><span>كسر (من 100)</span></div></label>'; }
+  function one(prefix, label, val){ if(mode==='hm'){ var a=splitHM(val); return '<label class="f"><span>'+label+'</span><div class="row"><input type="number" id="f-'+prefix+'-h-'+k+'" min="0" max="24" inputmode="numeric" value="'+a.h+'"><span style="font-weight:900">:</span><input type="number" id="f-'+prefix+'-m-'+k+'" min="0" max="59" inputmode="numeric" value="'+a.m+'"></div><div class="note" style="display:flex;justify-content:space-around"><span>ساعة</span><span>دقيقة</span></div></label>'; } var b=splitDec(val); return '<label class="f"><span>'+label+'</span><div class="row"><input type="number" id="f-'+prefix+'-i-'+k+'" min="0" max="24" inputmode="numeric" value="'+b.i+'"><span style="font-weight:900">.</span><input type="number" id="f-'+prefix+'-f-'+k+'" min="0" max="99" inputmode="numeric" value="'+b.f+'"></div><div class="note" style="display:flex;justify-content:space-around"><span>ساعات</span><span>كسر (من 100)</span></div></label>'; }
   return '<div id="hin-'+k+'" class="grid2">'+one('th','ساعات كلية',hh.th)+one('tf','ساعات فعلية',hh.tf)+'</div>';
 }
 function readHours(prefix, k){ var mode=v('f-hmode-'+k)||'hm'; if(mode==='hm'){ var h=v('f-'+prefix+'-h-'+k), m=v('f-'+prefix+'-m-'+k); if(h===''&&m==='') return null; return CORE.r3((+h||0)+(+m||0)/60); } var i=v('f-'+prefix+'-i-'+k), f=v('f-'+prefix+'-f-'+k); if(i===''&&f==='') return null; return CORE.r3((+i||0)+(+f||0)/100); }
@@ -1188,12 +1206,12 @@ function hoseStopsTabHTML(sp, d){
   var cfg=sp.cfg; var total=(d.hoses&&d.hoses.total)||cfg.hoses||6;
   var list=(sp.stopsDay||[]).filter(function(x){ return x.equip==='hose'; });
   var h='<div class="card"><h2>الهوزات <small>يوم '+CORE.dmy(dailyDate())+'</small></h2><label class="f"><span>عدد الهوزات بالمحطة</span><input type="number" id="f-hose-total" min="1" max="30" inputmode="numeric" value="'+total+'"></label>';
-  h+= list.length ? list.map(function(x){ var dur=CORE.minutesBetween(x.stop_at, x.return_at||nowLocalIso()); var open=x.status!=='closed'; return '<div class="item '+(open?'org':'')+'" id="oh-'+x.id+'"><div class="row"><div class="t grow">هوز '+esc(x.equip_no)+' <span class="note">#'+x.id+'</span></div><span class="pill '+(open?'red':'grn')+'">'+(open?'متوقف منذ '+CORE.fmtDur(dur):'رجع للخدمة')+'</span></div><div class="s">سبب التوقف: '+esc(x.desc)+'</div><div class="s">متوقف من '+CORE.fmtDT(x.stop_at)+(x.return_at?' إلى '+CORE.fmtDT(x.return_at)+' · المدة '+CORE.fmtDur(dur):'')+(x.found?' · الإجراء: '+esc(x.found):'')+'</div>'+(open?'<div class="chips" style="margin-top:6px"><button type="button" class="chip" onclick="this.classList.toggle(\'on\');$(\'ohr-'+x.id+'\').style.display=this.classList.contains(\'on\')?\'block\':\'none\'">✓ رجع للخدمة</button></div><div id="ohr-'+x.id+'" style="display:none;margin-top:6px"><label class="f"><span>وقت الرجوع</span>'+timeFields('oh-ret-'+x.id)+'</label><input type="text" id="oh-found-'+x.id+'" placeholder="الإجراء اللى اتعمل"></div>':'')+'</div>'; }).join('') : '<div class="ok">كل الهوزات شغالة ✅</div>';
+  h+= list.length ? list.map(function(x){ var dur=CORE.minutesBetween(x.stop_at, x.return_at||nowLocalIso()); var open=x.status!=='closed'; return '<div class="item '+(open?'org':'')+'" id="oh-'+x.id+'"><div class="row"><div class="t grow">هوز '+esc(x.equip_no)+' <span class="note">#'+x.id+'</span></div><span class="pill '+(open?'red':'grn')+'">'+(open?'متوقف منذ '+CORE.fmtDur(dur):'رجع للخدمة')+'</span></div><div class="s">تفصيل العطل: '+esc(x.desc)+'</div><div class="s">متوقف من '+CORE.fmtDT(x.stop_at)+(x.return_at?' إلى '+CORE.fmtDT(x.return_at)+' · المدة '+CORE.fmtDur(dur):'')+(x.found?' · الإجراء: '+esc(x.found):'')+'</div>'+(open?'<div class="chips" style="margin-top:6px"><button type="button" class="chip" onclick="this.classList.toggle(\'on\');$(\'ohr-'+x.id+'\').style.display=this.classList.contains(\'on\')?\'block\':\'none\'">✓ رجع للخدمة</button></div><div id="ohr-'+x.id+'" style="display:none;margin-top:6px"><label class="f"><span>وقت الرجوع</span>'+timeFields('oh-ret-'+x.id)+'</label><input type="text" id="oh-found-'+x.id+'"></div>':'')+'</div>'; }).join('') : '<div class="ok">كل الهوزات شغالة ✅</div>';
   h+='<div class="note" style="margin:6px 0">البلاغات اللى اتعملت من زر «بلاغ عطل» للهوزات بتظهر هنا تلقائياً. هوز متوقف ما اتبلغش؟ سجّله هنا:</div><button type="button" class="btn sec sm" onclick="hoseStopForm()">+ إضافة هوز متوقف</button><div id="hs-form"></div></div>';
   return h;
 }
 function hoseStopForm(){
-  $('hs-form').innerHTML='<div style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px"><div class="grid2"><label class="f"><span>رقم الهوز</span><input type="number" id="hs-no" min="1" max="30" inputmode="numeric"></label><label class="f"><span>سبب التوقف</span><input type="text" id="hs-desc" placeholder="مثال: مقطوع من عند الكوبلن"></label></div><label class="f"><span>متوقف من (وقت التوقف)</span>'+timeFields('hs-from')+'</label><div class="chips" style="margin-bottom:8px"><button type="button" class="chip" id="hs-back" onclick="this.classList.toggle(\'on\');$(\'hs-ret-wrap\').style.display=this.classList.contains(\'on\')?\'block\':\'none\'">رجع للخدمة</button></div><div id="hs-ret-wrap" style="display:none"><label class="f"><span>وقت الرجوع للخدمة</span>'+timeFields('hs-ret')+'</label><label class="f"><span>الإجراء اللى اتعمل</span><input type="text" id="hs-found"></label></div><div id="hs-err"></div><div class="row"><button type="button" class="btn grow" onclick="sendHoseStop()">تسجيل</button><button type="button" class="btn ghost" onclick="$(\'hs-form\').innerHTML=\'\'">إلغاء</button></div></div>';
+  $('hs-form').innerHTML='<div style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px"><div class="grid2"><label class="f"><span>رقم الهوز</span><input type="number" id="hs-no" min="1" max="30" inputmode="numeric"></label><label class="f"><span>تفصيل العطل</span><input type="text" id="hs-desc"></label></div><label class="f"><span>متوقف من (وقت التوقف)</span>'+timeFields('hs-from')+'</label><div class="chips" style="margin-bottom:8px"><button type="button" class="chip" id="hs-back" onclick="this.classList.toggle(\'on\');$(\'hs-ret-wrap\').style.display=this.classList.contains(\'on\')?\'block\':\'none\'">رجع للخدمة</button></div><div id="hs-ret-wrap" style="display:none"><label class="f"><span>وقت الرجوع للخدمة</span>'+timeFields('hs-ret')+'</label><label class="f"><span>الإجراء اللى اتعمل</span><input type="text" id="hs-found"></label></div><div id="hs-err"></div><div class="row"><button type="button" class="btn grow" onclick="sendHoseStop()">تسجيل</button><button type="button" class="btn ghost" onclick="$(\'hs-form\').innerHTML=\'\'">إلغاء</button></div></div>';
 }
 function sendHoseStop(){
   var no=+CORE.normCode(v('hs-no')); var desc=v('hs-desc'); var box=$('hs-err'); var total=n('f-hose-total')||S.sup.cfg.hoses;
@@ -1205,25 +1223,27 @@ function sendHoseStop(){
   busy(true); post(p).then(function(){ busy(false); toast('تم التسجيل ✓'); saveDraft(); return api({action:'sup', code:S.session.code, date:dailyDate()}); }).then(function(sp){ S.sup=sp; S.tab='hose'; render(); }).catch(function(e){ busy(false); box.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
 }
 
+function togglePw(id,btn){ var i=$(id); if(!i) return; if(i.type==='password'){ i.type='text'; btn.textContent='🙈 إخفاء'; } else { i.type='password'; btn.textContent='👁 إظهار'; } }
+
 </script>
 <script>
 // ═══════════════════ app2.js — شاشة الصيانة الموحدة + المدير ═══════════════════
 var maintTimer=null;
 function maintShell(){
   var s=S.session; var m=S.maint; var isMgr=s.role==='manager';
-  var tabs=[['faults','🚨','البلاغات'],['alerts','⚠️','الإنذارات'],['due','🛠','الصيانات'],['region','🧮','الملخص'],['more','☰','المزيد']];
+  var tabs=[['home','🏠','الرئيسية'],['faults','🚨','البلاغات'],['alerts','⚠️','الإنذارات'],['due','🛠','الصيانات'],['more','☰','المزيد']];
   var openN=m?m.openStops.length:0;
-  var head='<div class="top"><div><div class="ttl">إدارة صيانة الضواغط <span class="note">· المنطقة</span></div><div class="sub">'+esc(s.name)+' · '+esc(isMgr?(s.sub?'مدير صيانة فرعية':'مدير الصيانة'):(roleName(s.prole)||'صيانة'))+(s.dept?' · '+esc(deptName(s.dept)):'')+(s.region?' · '+esc(s.region):'')+'</div></div><div class="row"><span id="busy" class="spin" style="display:none"></span><span class="note" id="mtime">'+(m?'آخر تحديث '+esc(m.generated.slice(11,16)):'')+'</span><button class="btn ghost sm" onclick="loadMaint()">↻</button><button class="btn ghost sm" onclick="logout()">خروج</button></div></div>';
+  var head='<div class="top"><div><div class="ttl">برنامج الصيانة</div><div class="sub">'+esc(s.name)+' · '+esc(isMgr?(s.sub?'مدير صيانة فرعية':'مدير الصيانة'):(roleName(s.prole)||'صيانة'))+(s.dept?' · '+esc(deptName(s.dept)):'')+'</div></div><div class="row"><span id="busy" class="spin" style="display:none"></span><span class="note" id="mtime">'+(m?'آخر تحديث '+esc(m.generated.slice(11,16)):'')+'</span><button class="btn ghost sm" onclick="loadMaint()">↻</button><button class="btn ghost sm" onclick="logout()">خروج</button></div></div>';
   var body='';
   if(!m) body='<div class="loading"><span class="spin"></span><br>جارى التحميل…</div>';
   else {
     var crit=m.openStops.filter(function(x){return x.station_stopped;}); var seenC={}; var critU=crit.filter(function(x){ if(seenC[x.code]) return false; seenC[x.code]=1; return true; });
     if(critU.length) body+='<div class="banner"><span class="red-dot"></span> '+critU.length+' محطة متوقفة بالكامل: '+critU.map(function(x){return esc(x.station)+' ('+CORE.fmtDur(x.open_min)+')';}).join(' · ')+'</div>';
-    if(S.tab!=='region'&&S.tab!=='more'&&S.tab!=='kpis'&&S.tab!=='settings') body+=filtersHTML(m);
+    if(S.tab!=='region'&&S.tab!=='more'&&S.tab!=='kpis'&&S.tab!=='settings'&&S.tab!=='home') body+=filtersHTML(m);
     var t=S.tab;
-    body+= t==='faults'?faultsTab(m): t==='alerts'?alertsTab(m): t==='due'?dueTab(m): t==='calib'?calibTab(m): t==='compare'?compareTab(m): t==='stations'?stationsTab(m): t==='region'?regionTab(): t==='more'?moreTab(isMgr): t==='kpis'?kpisTab(): t==='settings'?settingsTab(): faultsTab(m);
+    body+= t==='home'?homeTab(m,isMgr): t==='faults'?faultsTab(m): t==='alerts'?alertsTab(m): t==='due'?dueTab(m): t==='calib'?calibTab(m): t==='compare'?compareTab(m): t==='stations'?stationsTab(m): t==='region'?regionTab(): t==='more'?moreTab(isMgr): t==='kpis'?kpisTab(): t==='settings'?settingsTab(): faultsTab(m);
   }
-  var moreTabs={calib:1,compare:1,stations:1,kpis:1,settings:1};
+  var moreTabs={calib:1,compare:1,stations:1,kpis:1,settings:1,region:1};
   var nav=tabs.map(function(x){ return '<button class="'+((S.tab===x[0]||(x[0]==='more'&&moreTabs[S.tab]))?'on':'')+'" onclick="go(\'maint\',\''+x[0]+'\')"><i>'+x[1]+'</i>'+x[2]+(x[0]==='faults'&&openN?'<span class="bdg">'+openN+'</span>':'')+'</button>'; }).join('');
   return head+body+FOOTER+'<div class="nav">'+nav+'</div>';
 }
@@ -1280,10 +1300,10 @@ function stopItemHTML(x, open){
 }
 function actionForm(id){
   var x=(S.maint.openStops||[]).filter(function(s){return s.id===id;})[0]||{};
-  $('sf-'+id).innerHTML='<div style="margin-top:8px;border-top:1px dashed var(--line);padding-top:8px"><label class="f"><span>الإجراء اللى اتعمل</span><textarea id="a-text-'+id+'" placeholder="مثال: تم فحص حساس حرارة المرحلة الثالثة ووجد تالفاً وتم تغييره" oninput="actionToggle('+id+')"></textarea></label>'+
+  $('sf-'+id).innerHTML='<div style="margin-top:8px;border-top:1px dashed var(--line);padding-top:8px"><label class="f"><span>الإجراء اللى اتعمل</span><textarea id="a-text-'+id+'" oninput="actionToggle('+id+')"></textarea></label>'+
     '<div class="seg" id="a-seg-'+id+'"><button type="button" class="on" onclick="actionStatus('+id+',\'fixed\')">تم الإصلاح ورجع للخدمة</button><button type="button" onclick="actionStatus('+id+',\'ongoing\')">العطل مستمر</button></div>'+
-    '<div id="a-fixed-'+id+'" style="margin-top:8px"><label class="f"><span>وقت الرجوع للخدمة</span>'+timeFields('a-ret-'+id)+'</label><label class="f"><span>قطع الغيار (اختيارى)</span><input type="text" id="a-parts-'+id+'" placeholder="مثال: حساس PT100 + جوان"></label></div>'+
-    '<div id="a-ongoing-'+id+'" style="margin-top:8px;display:none"><label class="f"><span>مستمر بسبب</span><input type="text" id="a-why-'+id+'" placeholder="مثال: فى انتظار بلف أمان 250 بار"></label></div>'+
+    '<div id="a-fixed-'+id+'" style="margin-top:8px"><label class="f"><span>وقت الرجوع للخدمة</span>'+timeFields('a-ret-'+id)+'</label><label class="f"><span>قطع الغيار (اختيارى)</span><input type="text" id="a-parts-'+id+'"></label></div>'+
+    '<div id="a-ongoing-'+id+'" style="margin-top:8px;display:none"><label class="f"><span>مستمر بسبب</span><input type="text" id="a-why-'+id+'"></label></div>'+
     '<div id="a-err-'+id+'"></div><div class="row"><button class="btn sm grow" id="a-save-'+id+'" disabled onclick="sendAction('+id+')">حفظ وتجهيز الرسالة</button><button class="btn sm ghost" onclick="$(\'sf-'+id+'\').innerHTML=\'\'">إلغاء</button></div></div>';
   $('sf-'+id).setAttribute('data-status','fixed');
 }
@@ -1325,7 +1345,7 @@ function dueItemHTML(x){
 function doneForm(id, code, comp, kind){
   var st=(S.maint.stations||[]).filter(function(s){return s.code===code;})[0]; var c=st&&st.comps.filter(function(x){return x.key===comp;})[0]; var list=c&&c.sys&&MAINT_SYS[c.sys]||[];
   var lbl= kind==='periodic' ? '<label class="f"><span>الصيانة اللى اتعملت</span><select id="'+id+'-label">'+list.map(function(l,i){ return '<option value="'+i+'">'+esc(l.l)+'</option>'; }).join('')+'</select></label>' : '';
-  $(id).innerHTML='<div style="margin-top:8px;border-top:1px dashed var(--line);padding-top:8px">'+lbl+'<div class="grid2"><label class="f"><span>التاريخ</span><input type="date" id="'+id+'-date" value="'+todayLocal()+'"></label>'+(kind!=='safety'?'<label class="f"><span>Hour Meter عداد الساعات (لو موجود)</span><input type="number" id="'+id+'-hours"></label>':'<span></span>')+'</div><label class="f"><span>الأعمال اللى اتعملت</span><input type="text" id="'+id+'-works" placeholder="باختصار"></label><label class="f"><span>القطع</span><input type="text" id="'+id+'-parts"></label><div class="row"><button class="btn sm grow" onclick="sendDone(\''+id+'\',\''+code+'\',\''+comp+'\',\''+kind+'\')">حفظ</button><button class="btn sm ghost" onclick="$(\''+id+'\').innerHTML=\'\'">إلغاء</button></div></div>';
+  $(id).innerHTML='<div style="margin-top:8px;border-top:1px dashed var(--line);padding-top:8px">'+lbl+'<div class="grid2"><label class="f"><span>التاريخ</span><input type="date" id="'+id+'-date" value="'+todayLocal()+'"></label>'+(kind!=='safety'?'<label class="f"><span>Hour Meter عداد الساعات (لو موجود)</span><input type="number" id="'+id+'-hours"></label>':'<span></span>')+'</div><label class="f"><span>الأعمال اللى اتعملت</span><input type="text" id="'+id+'-works"></label><label class="f"><span>القطع</span><input type="text" id="'+id+'-parts"></label><div class="row"><button class="btn sm grow" onclick="sendDone(\''+id+'\',\''+code+'\',\''+comp+'\',\''+kind+'\')">حفظ</button><button class="btn sm ghost" onclick="$(\''+id+'\').innerHTML=\'\'">إلغاء</button></div></div>';
 }
 function sendDone(id, code, comp, kind){
   var st=(S.maint.stations||[]).filter(function(s){return s.code===code;})[0]; var c=st&&st.comps.filter(function(x){return x.key===comp;})[0]; var list=c&&c.sys&&MAINT_SYS[c.sys]||[];
@@ -1403,7 +1423,7 @@ function settingsTab(){
   return h;
 }
 function loadAdmin(){ busy(true); api({action:'admin'}).then(function(r){ busy(false); S.admin=r; render(); }).catch(function(e){ busy(false); toast(e.message,4000); }); }
-function nameRowHTML(x,i){ var regs=(S.boot&&S.boot.regions)||[]; return '<div class="grid4" style="margin-bottom:6px;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr auto" id="nm-'+i+'"><input type="text" class="nm-name" value="'+esc(x.name||'')+'" placeholder="الاسم"><select class="nm-region">'+regs.map(function(r){return '<option '+(x.region===r?'selected':'')+'>'+esc(r)+'</option>';}).join('')+'</select><select class="nm-dept"><option value="elec" '+(x.dept==='elec'?'selected':'')+'>كهرباء</option><option value="inst" '+(x.dept==='inst'?'selected':'')+'>آلات دقيقة</option><option value="mech" '+(x.dept==='mech'?'selected':'')+'>ميكانيكا</option></select><select class="nm-role">'+['tech','eng','supervisor','manager','regional'].map(function(r){return '<option value="'+r+'" '+(x.role===r?'selected':'')+'>'+roleName(r)+'</option>';}).join('')+'</select><input type="text" class="nm-phone" value="'+esc(x.phone||'')+'" placeholder="01xxxxxxxxx"><button class="btn sm ghost" onclick="this.parentNode.remove()">✕</button></div>'; }
+function nameRowHTML(x,i){ var regs=(S.boot&&S.boot.regions)||[]; return '<div class="grid4" style="margin-bottom:6px;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr auto" id="nm-'+i+'"><input type="text" class="nm-name" value="'+esc(x.name||'')+'"><select class="nm-region">'+regs.map(function(r){return '<option '+(x.region===r?'selected':'')+'>'+esc(r)+'</option>';}).join('')+'</select><select class="nm-dept"><option value="elec" '+(x.dept==='elec'?'selected':'')+'>كهرباء</option><option value="inst" '+(x.dept==='inst'?'selected':'')+'>آلات دقيقة</option><option value="mech" '+(x.dept==='mech'?'selected':'')+'>ميكانيكا</option></select><select class="nm-role">'+['tech','eng','supervisor','manager','regional'].map(function(r){return '<option value="'+r+'" '+(x.role===r?'selected':'')+'>'+roleName(r)+'</option>';}).join('')+'</select><input type="text" class="nm-phone" value="'+esc(x.phone||'')+'"><button class="btn sm ghost" onclick="this.parentNode.remove()">✕</button></div>'; }
 function addNameRow(){ var d=document.createElement('div'); d.innerHTML=nameRowHTML({}, Date.now()); $('names-list').appendChild(d.firstChild); }
 function saveNames(){ var rows=[]; document.querySelectorAll('#names-list > div').forEach(function(r){ var name=r.querySelector('.nm-name').value.trim(); if(!name) return; rows.push({ name:name, region:r.querySelector('.nm-region').value, dept:r.querySelector('.nm-dept').value, role:r.querySelector('.nm-role').value, phone:r.querySelector('.nm-phone').value.trim() }); }); busy(true); post({type:'names_set', rows:rows}).then(function(){ busy(false); toast('تم حفظ '+rows.length+' اسم'); S.admin=null; S.boot.names=rows; render(); }).catch(function(e){ busy(false); toast(e.message,4000); }); }
 function saveSettings(){ var o={ codes:{maint:v('s-code-maint'), manager:v('s-code-mgr'), submgr:v('s-code-sub')}, calib_years:{} }; ['eff_low','fr_dev','ratio_dev','temp_dev','pf_min','kwh_dev','oil_dev','oil_mismatch','trips_day','maint_soon','maint_mid','safety_days','engine_interval','calib_soon_days','calib_soon_days_long'].forEach(function(k){ o[k]=n('s-'+k); }); CORE.CALIB_ITEMS.forEach(function(c){ o.calib_years[c.k]=n('s-cy-'+c.k); }); busy(true); post({type:'settings_set', settings:o}).then(function(r){ busy(false); toast('تم الحفظ ✓'); S.boot.codes=r.settings.codes; S.admin=null; render(); }).catch(function(e){ busy(false); toast(e.message,4000); }); }
@@ -1431,7 +1451,7 @@ function boot(){
   loadSession(); render(); if(S.session&&S.session.role!=='station') askNotif();
   if(!S.session) renderLoginForm(); else initHistory();
   api({action:'boot'}).then(function(b){ S.boot=b; if(!S.session) renderLoginForm(); }).catch(function(){ S.boot={names:[], codes:CORE.DEFAULT_SETTINGS.codes, regions:[]}; if(!S.session) renderLoginForm(); });
-  if(S.session){ if(S.session.role==='station'){ S.screen='daily'; S.tab='main'; loadSup(); } else { S.screen='maint'; S.tab=S.tab||'faults'; loadMaint(); } }
+  if(S.session){ if(S.session.role==='station'){ S.screen='daily'; S.tab='main'; loadSup(); } else { S.screen='maint'; S.tab='home'; loadMaint(); } }
 }
 document.addEventListener('DOMContentLoaded', boot);
 // تثبيت كتطبيق (PWA)
@@ -1439,10 +1459,11 @@ if('serviceWorker' in navigator && location.protocol==='https:'){ window.addEven
 
 // ── المزيد ──
 function moreTab(isMgr){
-  var items=[['calib','📜','المعايرات','الشهادات المطلوبة وعرض شهادات أى محطة'],['compare','📊','المقارنة','الضواغط المتماثلة فوق بعض + جدول المؤشرات'],['stations','🏭','المحطات','مين بعت ومين عنده بلاغ']];
+  var items=[['region','🧮','ملخص المنطقة','مبيعات · كهرباء · زيوت · تشغيل بالمحافظة والمحطة'],['calib','📜','المعايرات','الشهادات المطلوبة وعرض شهادات أى محطة'],['compare','📊','المقارنة','الضواغط المتماثلة فوق بعض + جدول المؤشرات'],['stations','🏭','المحطات','مين بعت ومين عنده بلاغ']];
   if(isMgr){ items.push(['kpis','📈','مؤشرات الشهر','بلاغات، إتاحة، زمن الإصلاح، تأخر البلاغ']); items.push(['settings','⚙️','الإعدادات','الأكواد والحدود، فريق الصيانة، بيانات المحطات']); }
   var h='<div class="card">'+items.map(function(x){ return '<div class="kv" style="cursor:pointer" onclick="go(\'maint\',\''+x[0]+'\')"><span><b>'+x[1]+' '+x[2]+'</b><br><span class="note">'+x[3]+'</span></span><span class="pill gray">›</span></div>'; }).join('')+'</div>';
-  if(S.session.sub) h+='<div class="card"><h2>كودى الشخصى</h2><div class="note">اعمل لنفسك اسم وكود خاص بيك — تدخل بيه مباشرة بدل كود 1234.</div><label class="f"><span>الاسم</span><input type="text" id="pc-name" value="'+esc(S.session.name||'')+'"></label><label class="f"><span>الكود الخاص بيك</span><input type="text" id="pc-code" placeholder="مثال: احمد55"></label><div id="pc-err"></div><button class="btn" onclick="savePersonal()">حفظ الكود</button></div>';
+  h+=installBtnHTML();
+  if(S.session.sub) h+='<div class="card"><h2>كودى الشخصى</h2><div class="note">اعمل لنفسك اسم وكود خاص بيك — تدخل بيه مباشرة بدل كود 1234.</div><label class="f"><span>الاسم</span><input type="text" id="pc-name" value="'+esc(S.session.name||'')+'"></label><label class="f"><span>الكود الخاص بيك</span><input type="text" id="pc-code"></label><div id="pc-err"></div><button class="btn" onclick="savePersonal()">حفظ الكود</button></div>';
   return h;
 }
 
@@ -1504,6 +1525,16 @@ function importPlanFromGastec(){
     var matched=0; document.querySelectorAll('#pl-table tbody tr').forEach(function(tr){ var code=tr.getAttribute('data-code'); var name=STATIONS[code]?STATIONS[code].name:''; var hit=list.filter(function(x){ return norm(x.name)===norm(name); })[0]; if(!hit){ hit=list.filter(function(x){ return norm(x.name).indexOf(norm(name))>=0 || norm(name).indexOf(norm(x.name))>=0; })[0]; } if(!hit||!hit.plan) return; matched++; tr.querySelectorAll('.pl-m').forEach(function(inp,i){ var val=hit.plan[i]; if(val!=null&&val!==''&&val!==0) inp.value=val; }); });
     $('pl-err').innerHTML='<div class="ok">اتملت '+matched+' محطة من غازتك — راجع واضغط «حفظ الخطة»</div>';
   }).catch(function(e){ busy(false); $('pl-err').innerHTML='<div class="err">تعذر الوصول لغازتك: '+esc(e.message)+'</div>'; });
+}
+
+// ── الرئيسية لفريق الصيانة ──
+function homeTab(m, isMgr){
+  var h=kpiStrip(m);
+  var cards=[['faults','🚨','البلاغات','r'],['alerts','⚠️','الإنذارات','o'],['due','🛠','الصيانات القادمة',''],['region','🧮','ملخص المنطقة',''],['calib','📜','المعايرات','g'],['compare','📊','المقارنة','']];
+  if(isMgr){ cards.push(['kpis','📈','مؤشرات الشهر','']); cards.push(['settings','⚙️','الإعدادات','']); }
+  h+='<div class="home">'+cards.map(function(c){ var badge=''; if(c[0]==='faults'&&m.openStops.length) badge=' <span class="pill red">'+m.openStops.length+'</span>'; if(c[0]==='alerts'){ var n=m.alerts.filter(function(a){return a.kind!=='not_sent';}).length; if(n) badge=' <span class="pill org">'+n+'</span>'; } return '<a class="'+c[3]+'" onclick="go(\'maint\',\''+c[0]+'\')"><i>'+c[1]+'</i>'+c[2]+badge+'</a>'; }).join('')+'</div>';
+  h+=installBtnHTML();
+  return h;
 }
 
 </script>
