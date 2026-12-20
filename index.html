@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F1F4F7;--ink:#0B1F2A;--mut:#5B6B75;--teal:#0369A1;--teal-bg:#E0F2FE;--org:#C2410C;--org-bg:#FFF1EA;--red:#B91C1C;--red-bg:#FEE2E2;--yel:#A16207;--yel-bg:#FEF9C3;--grn:#15803D;--grn-bg:#DCFCE7;--line:#E3E8EC;--card:#fff;--r:18px}
+:root{--bg:#F1F4F7;--ink:#0B1F2A;--mut:#5B6B75;--teal:#0369A1;--teal-bg:#E0F2FE;--org:#C2410C;--org-bg:#FFF1EA;--red:#B91C1C;--red-bg:#FEE2E2;--yel:#A16207;--yel-bg:#FEF9C3;--grn:#15803D;--grn-bg:#DCFCE7;--line:#CBD5E1;--inb:#64748B;--card:#fff;--r:18px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;font-size:15px;line-height:1.55;direction:rtl;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;font-size:15px;line-height:1.55;direction:rtl;font-weight:800}
 button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{margin:0;line-height:1.3}
 .app{max-width:560px;margin:0 auto;padding:12px 14px 90px}
@@ -22,23 +22,24 @@ h1,h2,h3{margin:0;line-height:1.3}
 .card h2 small{color:var(--mut);font-weight:600;font-size:12px}
 .row{display:flex;gap:10px;align-items:center}.row.wrap{flex-wrap:wrap}.grow{flex:1}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-label.f{display:block;font-size:12.5px;color:var(--mut);margin-bottom:6px}
+label.f{display:block;font-size:12.5px;color:#334155;margin-bottom:6px;font-weight:800}
 label.f span{display:block;margin-bottom:3px;font-weight:700}
-input[type=text],input[type=number],input[type=date],input[type=datetime-local],input[type=time],input[type=password],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;background:#fff;outline:none;direction:rtl}
+input[type=text],input[type=number],input[type=date],input[type=datetime-local],input[type=time],input[type=password],input[type=month],select,textarea{width:100%;border:2px solid var(--inb);border-radius:12px;padding:9px 11px;background:#fff;outline:none;direction:rtl;font-weight:800;color:var(--ink)}
 input[type=number]{direction:ltr;text-align:center}
 input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(3,105,161,.14)}
 input.bad{border-color:var(--red);background:#FFF7F7}
 textarea{min-height:72px;resize:vertical}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:11px 16px;font-weight:800;cursor:pointer;background:var(--teal);color:#fff;text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:11px 16px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,#0284C7,#0369A1);color:#fff;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 #075985,0 4px 10px rgba(3,105,161,.25);transition:transform .05s,box-shadow .05s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #075985,0 2px 4px rgba(3,105,161,.2)}
 .btn:disabled{opacity:.5;cursor:default}
-.btn.sec{background:var(--teal-bg);color:var(--teal)}.btn.org{background:var(--org)}.btn.red{background:var(--red)}.btn.ghost{background:transparent;color:var(--teal);padding:8px 10px}
-.btn.wa{background:#25D366}.btn.sm{padding:7px 12px;font-size:13px;border-radius:11px}.btn.blk{width:100%}
+.btn.sec{background:linear-gradient(180deg,#F0F9FF,#DBEAFE);color:var(--teal);box-shadow:0 3px 0 #93C5FD,0 3px 8px rgba(0,0,0,.08);border:1.5px solid #93C5FD}.btn.org{background:linear-gradient(180deg,#EA580C,#C2410C);box-shadow:0 3px 0 #9A3412,0 4px 10px rgba(194,65,12,.25)}.btn.red{background:linear-gradient(180deg,#DC2626,#B91C1C);box-shadow:0 3px 0 #7F1D1D}.btn.ghost{background:transparent;color:var(--teal);padding:8px 10px;box-shadow:none;border:1.5px solid var(--line)}
+.btn.wa{background:linear-gradient(180deg,#34D399,#25D366);box-shadow:0 3px 0 #128C7E,0 4px 10px rgba(37,211,102,.3)}.btn.sm{padding:7px 12px;font-size:13px;border-radius:11px}.btn.blk{width:100%}
 .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--teal-bg);color:var(--teal)}
 .pill.red{background:var(--red-bg);color:var(--red)}.pill.org{background:var(--org-bg);color:var(--org)}.pill.yel{background:var(--yel-bg);color:var(--yel)}.pill.grn{background:var(--grn-bg);color:var(--grn)}.pill.gray{background:#EEF1F3;color:var(--mut)}
 .tabs{display:flex;gap:6px;background:#E8EDF1;border-radius:14px;padding:4px;margin-bottom:12px;overflow:auto}
-.tabs button{flex:1;border:0;background:transparent;border-radius:11px;padding:8px 6px;font-weight:800;color:var(--mut);cursor:pointer;white-space:nowrap}
+.tabs button{flex:1;border:0;background:transparent;border-radius:11px;padding:8px 6px;font-weight:900;color:#475569;cursor:pointer;white-space:nowrap}
 .tabs button.on{background:#fff;color:var(--teal);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:2px solid var(--inb);background:#fff;border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 2px 0 #CBD5E1}
 .chip.on{border-color:var(--teal);background:var(--teal-bg);color:var(--teal)}.chip.red.on{border-color:var(--red);background:var(--red-bg);color:var(--red)}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.kv:last-child{border-bottom:0}.kv b{font-weight:800}.kv .mut{color:var(--mut)}
 .stat{background:var(--bg);border-radius:14px;padding:10px 12px;text-align:center}.stat .v{font-size:22px;font-weight:900;line-height:1.1}.stat .l{font-size:12px;color:var(--mut)}
@@ -47,7 +48,7 @@ textarea{min-height:72px;resize:vertical}
 .note{font-size:12.5px;color:var(--mut);font-weight:700}.warn{background:var(--org-bg);color:var(--org);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;margin:8px 0}
 .err{background:var(--red-bg);color:var(--red);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;margin:8px 0}
 .ok{background:var(--grn-bg);color:var(--grn);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;margin:8px 0}
-.item{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:#fff}.item.red{border-color:#FCA5A5;background:#FFF8F8}.item.org{border-color:#FDBA74;background:#FFFBF7}.item.yel{border-color:#FDE68A}.item.gray{opacity:.8}
+.item{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:#fff}.item.red{border-color:#FCA5A5;background:#FFF8F8}.item.org{border-color:#FDBA74;background:#FFFBF7}.item.yel{border-color:#FDE68A}.item.gray{opacity:.8}
 .item .t{font-weight:800}.item .s{font-size:13px;color:var(--mut)}
 .thread{border-right:3px solid var(--line);margin:8px 0 0;padding-right:10px}.thread div{font-size:13px;margin-bottom:4px}.thread small{color:var(--mut)}
 pre.msg{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:13.5px;margin:8px 0;direction:rtl}
@@ -58,7 +59,7 @@ table.tb td.r{text-align:right}table.tb tr.med td{background:var(--teal-bg);font
 td.d1{background:var(--yel-bg)!important;color:var(--yel)}td.d2{background:var(--org-bg)!important;color:var(--org);font-weight:800}
 .tscroll{overflow:auto;max-height:70vh;border-radius:12px;border:1px solid var(--line);position:relative}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px 10px;z-index:9}
-.nav button{border:0;background:transparent;font-size:11.5px;font-weight:800;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;cursor:pointer}
+.nav button{border:0;background:transparent;font-size:11.5px;font-weight:900;color:#475569;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;cursor:pointer}
 .nav button.on{color:var(--teal)}.nav button i{font-style:normal;font-size:19px}
 .nav button .bdg{position:absolute;margin-right:-26px;margin-top:-2px;background:var(--red);color:#fff;border-radius:999px;font-size:10px;padding:0 5px}
 .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:50;max-width:90%;text-align:center}
@@ -69,7 +70,7 @@ td.d1{background:var(--yel-bg)!important;color:var(--yel)}td.d2{background:var(-
 .login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .login .box{width:100%;max-width:400px}
 .logo{width:56px;height:56px;border-radius:16px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 10px}
-.seg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}.seg button{flex:1;border:0;background:#fff;padding:8px;font-weight:800;color:var(--mut);cursor:pointer}.seg button.on{background:var(--teal);color:#fff}
+.seg{display:flex;border:2px solid var(--inb);border-radius:12px;overflow:hidden}.seg button{flex:1;border:0;background:#fff;padding:8px;font-weight:800;color:var(--mut);cursor:pointer}.seg button.on{background:var(--teal);color:#fff}
 .desk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:900px){.desk{grid-template-columns:1fr}}
 .sticky-sum{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
@@ -86,6 +87,9 @@ table.tb tr.gray td{color:var(--mut);background:#FAFBFC}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}@media(min-width:700px){.kpis{grid-template-columns:repeat(7,1fr)}}
 .stat.kpi{cursor:pointer;padding:8px 6px}.stat.kpi .v{font-size:20px}.stat.kpi .l{font-size:11px}.stat.kpi:hover{outline:2px solid var(--teal)}
 .kpi-list{margin-top:8px;background:var(--bg);border-radius:12px;padding:8px 12px;font-size:13px;max-height:220px;overflow:auto}
+.tabs button.special{color:var(--org);background:var(--org-bg)}.tabs button.special.on{background:var(--org);color:#fff}
+.tabs.wrap3{flex-wrap:wrap}.tabs.wrap3 button{flex:1 1 30%;padding:8px 4px;font-size:13px}
+.card h2{font-weight:900}.kv{font-weight:800}.stat .l{font-weight:800;color:#475569}.note{color:#475569}
 
 </style>
 </head>
@@ -728,7 +732,7 @@ if(typeof module!=='undefined') module.exports=CORE;
 </script>
 <script>
 // ═══════════════════ app1.js — البنية، الدخول، شاشات المشرف ═══════════════════
-var APP_BUILD = 8;
+var APP_BUILD = 10;
 var API_URL = (function(){ try{ return localStorage.getItem('maint_api') || window.MAINT_API_URL || ''; }catch(e){ return window.MAINT_API_URL||''; } })();
 var LS_SESSION = 'maint_session_v1', LS_DRAFT = 'maint_draft_v1';
 var S = { dailyDate:null, session:null, screen:'login', tab:'main', boot:null, sup:null, maint:null, busy:false, draft:{}, filters:{dept:'all',region:'all',status:'open'}, compareSys:'', lastOpenCount:null };
@@ -858,12 +862,12 @@ function hubHTML(sp){
   if(sp.offline) h+='<div class="warn">لا اتصال بالسيرفر — المعروض بيانات أساسية فقط</div>';
   if(open.length) h+='<div class="banner"><span class="red-dot"></span> '+open.length+' بلاغ مفتوح'+(open.some(function(x){return x.station_stopped;})?' — المحطة متوقفة':'')+'<div class="sub">'+open.map(function(x){return '#'+x.id+' '+esc(x.equip_label)+' منذ '+CORE.fmtDur(CORE.minutesBetween(x.stop_at, nowLocalIso()));}).join(' · ')+'</div></div>';
   h+='<div class="card"><h2>بيان '+(sp.date===sp.today?'اليوم ':'')+CORE.dmy(sp.date)+' '+(sent?'<span class="pill grn">تم الإرسال '+esc((sp.row.sent_at||'').slice(11,16))+'</span>':'<span class="pill org">لم يُرسل</span>')+'</h2>';
-  h+='<div class="row"><button class="btn grow" onclick="go(\'daily\')">'+(sent?'تعديل البيان':'إدخال البيان')+'</button><button class="btn org" onclick="go(\'fault\')">🚨 بلاغ عطل</button></div></div>';
+  h+='<div class="row"><button class="btn grow" onclick="go(\'daily\')">'+(sent?'تعديل البيان اليومى':'إدخال البيان اليومى')+'</button><button class="btn org" onclick="go(\'fault\')">🚨 بلاغ عطل</button></div></div>';
   // حالة الضواغط والصيانة
   h+='<div class="card"><h2>الضواغط <small>الصيانة القادمة</small></h2>';
   cfg.comps.forEach(function(c){ var m=sp.maint&&sp.maint[c.key]; h+='<div class="kv"><span><b>ضاغط '+c.key.replace('c','')+'</b> '+esc(c.name)+' '+esc(c.model)+'</span><span>'+maintChip(m&&m.periodic,'دورية',c.key,'periodic')+(m&&m.lube?' '+maintChip(m.lube,'تشحيم',c.key,'lube'):'')+(m&&m.engine?' '+maintChip(m.engine,'محرك',c.key,'engine'):'')+'</span></div>'; });
   h+='<div id="sup-base"></div>';
-  var ss=sp.safety||{}; h+='<div class="kv"><span>فحص معدات الأمان</span><span>'+(ss.unknown?'<button class="pill gray" style="border:0;cursor:pointer" onclick="supBaseForm(\'\',\'safety\')">سجّل آخر فحص ✎</button>': ss.remaining_days<0?'<span class="pill red">متأخر '+Math.abs(ss.remaining_days)+' يوم</span>':'<span class="pill '+(ss.remaining_days<=15?'org':'grn')+'">بعد '+ss.remaining_days+' يوم</span>')+'</span></div><div class="note" style="margin-top:6px">اضغط على أى بند مكتوب «حدد البداية» عشان تسجّل آخر مرة اتعملت فعلاً.</div></div>';
+  var ss=sp.safety||{}; h+='<div class="kv"><span>فحص معدات الأمان</span><span>'+(ss.unknown?'<button class="pill gray" style="border:0;cursor:pointer" onclick="supBaseForm(\'\',\'safety\')">سجّله فى تبويب الصيانة ✎</button>': ss.remaining_days<0?'<span class="pill red">متأخر '+Math.abs(ss.remaining_days)+' يوم</span>':'<span class="pill '+(ss.remaining_days<=15?'org':'grn')+'">بعد '+ss.remaining_days+' يوم</span>')+'</span></div><div class="note" style="margin-top:6px">آخر صيانة وتشحيم وفحص أمان بتتسجل مرة واحدة فى تبويب «الصيانة» بالبيان، وبعدها العد بيمشى لوحده.</div></div>';
   // المعايرات
   var cal=sp.calib||[]; var bad=cal.filter(function(x){return x.status==='expired'||x.status==='soon'||x.status==='missing';});
   h+='<div class="card"><h2>المعايرات <small>'+(bad.length?bad.length+' بند يحتاج انتباه':'كلها سارية')+'</small></h2>'+cal.map(function(x){ return '<div class="kv"><span>'+esc(x.label)+'</span><span class="pill '+lvlPill(x.status)+'">'+calibStatusText(x)+'</span></div>'; }).join('')+'<button class="btn sec blk" style="margin-top:8px" onclick="go(\'calib\')">الشهادات والصور</button></div>';
@@ -873,7 +877,7 @@ function hubHTML(sp){
   if(sp.contacts&&sp.contacts.length) h+='<div class="card"><h2>مهندسو الصيانة — '+esc(cfg.region)+'</h2>'+sp.contacts.map(function(c){ return '<div class="kv"><span>'+esc(c.name)+' <span class="note">'+esc(deptName(c.dept))+' · '+esc(roleName(c.role))+'</span></span>'+(c.phone?'<a class="btn sm sec" href="tel:'+esc(c.phone)+'">📞 اتصال</a>':'')+'</div>'; }).join('')+'</div>';
   return h;
 }
-function maintChip(o,l,comp,kind){ if(!o) return ''; if(o.unknown) return comp? '<button class="pill gray" style="border:0;cursor:pointer" onclick="supBaseForm(\''+comp+'\',\''+kind+'\')">'+l+': حدد البداية ✎</button>' : '<span class="pill gray">'+l+': حدد البداية</span>'; var cls=o.remaining<0?'red':o.remaining<=150?'org':o.remaining<=500?'yel':'grn'; return '<span class="pill '+cls+'">'+l+' '+(o.remaining<0?'متأخرة '+Math.abs(o.remaining):'بعد '+o.remaining)+' س</span>'; }
+function maintChip(o,l,comp,kind){ if(!o) return ''; if(o.unknown) return comp? '<button class="pill gray" style="border:0;cursor:pointer" onclick="supBaseForm(\''+comp+'\',\''+kind+'\')">'+l+': سجّلها فى تبويب الصيانة ✎</button>' : '<span class="pill gray">'+l+': سجّلها فى تبويب الصيانة</span>'; var cls=o.remaining<0?'red':o.remaining<=150?'org':o.remaining<=500?'yel':'grn'; return '<span class="pill '+cls+'">'+l+' '+(o.remaining<0?'متأخرة '+Math.abs(o.remaining):'بعد '+o.remaining)+' س</span>'; }
 function calibStatusText(x){ if(x.status==='none') return 'لا شهادات'; if(x.status==='missing') return 'ناقص '+x.missing; if(x.status==='expired') return 'منتهية'; if(x.status==='soon') return 'خلال '+x.nearest_days+' يوم'; return 'سارية'; }
 
 // ── البيان اليومى ──
@@ -883,18 +887,17 @@ function saveDraft(){ try{ localStorage.setItem(draftKey(), JSON.stringify(colle
 function dailyHTML(sp){
   var cfg=sp.cfg; var d=loadDraft(sp); var tabs=DAILY_TABS;
   var h='<div class="card" style="padding:10px 12px"><div class="row"><b>بيان يوم</b><input type="date" id="f-date" class="grow" value="'+dailyDate()+'" max="'+todayLocal()+'" min="'+CORE.addDays(todayLocal(),-10)+'" onchange="changeDailyDate(this.value)">'+(sp.row?'<span class="pill grn">مُرسل</span>':'<span class="pill org">لم يُرسل</span>')+'</div>'+(sp.row?'<div class="note" style="margin-top:4px">البيان مُرسل — التعديل والحفظ يستبدله.</div>':'')+'</div>';
-  h+='<div class="tabs">'+tabs.map(function(t){ return '<button data-t="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'" onclick="dailyTab(\''+t[0]+'\')">'+t[1]+'</button>'; }).join('')+'</div>';
+  h+='<div class="tabs wrap3">'+tabs.map(function(t){ return '<button data-t="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+(t[0]==='mnt'?' special':'')+'" onclick="dailyTab(\''+t[0]+'\')">'+t[1]+'</button>'; }).join('')+'</div>';
   h+='<form id="dform" onsubmit="return false" oninput="saveDraft()">';
   // الأساسى
   h+='<div class="dtab" id="tab-main" style="display:'+(S.tab==='main'?'block':'none')+'">';
   h+='<div class="card"><h2>الضواغط الشغالة اليوم</h2><div class="chips">'+cfg.comps.map(function(c){ var on=(d.active||[]).indexOf(c.key)>=0; return '<button type="button" class="chip '+(on?'on':'')+'" data-k="'+c.key+'" onclick="this.classList.toggle(\'on\');toggleComp()">'+c.key+' '+esc(c.name)+'</button>'; }).join('')+'</div><div class="note" style="margin-top:6px">لو كل الضواغط متوقفة ما تختارش حاجة — وابعت بلاغ عطل.</div></div>';
   h+='<div class="card"><h2>المبيعات والساعات</h2><div class="grid2"><label class="f"><span>إجمالى مبيعات اليوم (م³)</span><input type="number" id="f-sales" step="1" min="0" value="'+esc(d.sales||'')+'"></label><label class="f"><span>Network ضغط الشبكة (بار)</span><input type="number" id="f-net-pres" step="0.1" min="0" value="'+esc(d.net_pres==null?'':d.net_pres)+'"></label></div>';
-  cfg.comps.forEach(function(c){ var hh=(d.hours&&d.hours[c.key])||{}; var mode=hh.mode||'hm'; h+='<div id="hrs-'+c.key+'"><div class="note" style="font-weight:800;color:var(--ink)">ضاغط '+c.key.replace('c','')+' '+esc(c.name)+' '+esc(c.model)+'</div><div class="row" style="margin-bottom:6px"><span class="note">طريقة إدخال الساعات</span><div class="seg" style="flex:1"><button type="button" class="'+(mode==='hm'?'on':'')+'" onclick="setHoursMode(\''+c.key+'\',\'hm\')">ساعات : دقائق</button><button type="button" class="'+(mode==='dec'?'on':'')+'" onclick="setHoursMode(\''+c.key+'\',\'dec\')">كسر عشرى</button></div></div><input type="hidden" id="f-hmode-'+c.key+'" value="'+mode+'">'+hoursInputsHTML(c.key, hh, mode)+'<label class="f"><span>Start/Stop عدد مرات التشغيل</span><input type="number" id="f-trip-'+c.key+'" step="1" min="0" inputmode="numeric" value="'+esc(d.trips&&d.trips[c.key]!=null?d.trips[c.key]:'')+'"></label></div>'; });
+  cfg.comps.forEach(function(c){ var hh=(d.hours&&d.hours[c.key])||{}; var mode=hh.mode||'hm'; h+='<div id="hrs-'+c.key+'"><div class="note" style="font-weight:800;color:var(--ink)">ضاغط '+c.key.replace('c','')+' — <span dir="ltr">'+esc(c.name)+' '+esc(c.model)+'</span></div><div class="row" style="margin-bottom:6px"><span class="note">طريقة إدخال الساعات</span><div class="seg" style="flex:1"><button type="button" class="'+(mode==='hm'?'on':'')+'" onclick="setHoursMode(\''+c.key+'\',\'hm\')">ساعات : دقائق</button><button type="button" class="'+(mode==='dec'?'on':'')+'" onclick="setHoursMode(\''+c.key+'\',\'dec\')">كسر عشرى</button></div></div><input type="hidden" id="f-hmode-'+c.key+'" value="'+mode+'">'+hoursInputsHTML(c.key, hh, mode)+'<label class="f"><span>Start/Stop عدد مرات التشغيل</span><input type="number" id="f-trip-'+c.key+'" step="1" min="0" inputmode="numeric" value="'+esc(d.trips&&d.trips[c.key]!=null?d.trips[c.key]:'')+'"></label></div>'; });
   h+='</div>';
   if(cfg.meter_inner) h+='<div class="card"><h2>الكهرباء</h2><div class="note">العداد داخل غرفة المحول — لا تتوفر قراءات يومية لهذه المحطة.</div></div>';
   else { var ea=d.elec&&d.elec.a||{}, eb=d.elec&&d.elec.b||{}; var meter=function(k,m,lbl){ return '<div class="note" style="font-weight:800;color:var(--ink)">'+lbl+'</div><div class="grid3"><label class="f"><span>KWH صناعى</span><input type="number" id="f-kwh-ind-'+k+'" step="1" min="0" value="'+esc(m.kwh_ind==null?'':m.kwh_ind)+'"></label><label class="f"><span>KWH تجارى</span><input type="number" id="f-kwh-com-'+k+'" step="1" min="0" value="'+esc(m.kwh_com==null?'':m.kwh_com)+'"></label><label class="f"><span>KVARH</span><input type="number" id="f-kv-'+k+'" step="1" min="0" value="'+esc(m.kvarh==null?'':m.kvarh)+'"></label></div>'; };
     h+='<div class="card"><h2>الكهرباء <small>قراءات العداد اليومية</small></h2>'+meter('a',ea,cfg.meters2?'عداد الضاغط A':'العداد')+(cfg.meters2?meter('b',eb,'عداد الضاغط B'):'')+'<div class="note">الصناعى والتجارى زى الأوفلاين بالظبط — لو العداد واحد اكتب الصناعى وسيب التجارى.</div></div>'; }
-  h+='<div class="card"><h2>ملاحظات</h2><textarea id="f-notes" placeholder="أى شىء غير طبيعى: صوت، تسريب، اهتزاز…">'+esc(d.notes&&d.notes.station&&d.notes.station.join('\n')||'')+'</textarea></div>';
   h+='</div>';
   // القراءات
   h+='<div class="dtab" id="tab-read" style="display:'+(S.tab==='read'?'block':'none')+'">'+cfg.comps.map(function(c){ return readingsCardHTML(c, d.readings&&d.readings[c.key]); }).join('')+'</div>';
@@ -907,17 +910,13 @@ function dailyHTML(sp){
   h+='<div class="dtab" id="tab-cstop" style="display:'+(S.tab==='cstop'?'block':'none')+'">'+compStopsTabHTML(sp)+'</div>';
   // أعطال الهوزات
   var stopped=(d.hoses&&d.hoses.stopped)||[]; var hdesc=(d.hoses&&d.hoses.desc)||{}; var total=(d.hoses&&d.hoses.total)||cfg.hoses||6;
-  var openH=(sp.stopsDay||[]).filter(function(x){ return x.equip==='hose' && x.status!=='closed'; }); var openNums=openH.map(function(x){ return +x.equip_no; });
-  var newRows=stopped.filter(function(nn){ return openNums.indexOf(+nn)<0; });
-  h+='<div class="dtab" id="tab-hose" style="display:'+(S.tab==='hose'?'block':'none')+'"><div class="card"><h2>أعطال الهوزات</h2><label class="f"><span>عدد الهوزات بالمحطة</span><input type="number" id="f-hose-total" min="1" max="30" inputmode="numeric" value="'+total+'"></label>';
-  if(openH.length) h+='<div class="note" style="margin-bottom:4px">هوزات متوقفة عليها بلاغ مفتوح (جاية تلقائى):</div>'+openH.map(function(x){ var dur=CORE.minutesBetween(x.stop_at, nowLocalIso()); return '<div class="item org" id="oh-'+x.id+'"><div class="row"><span class="t grow">هوز '+esc(x.equip_no)+'</span><span class="pill red">متوقف منذ '+CORE.fmtDur(dur)+'</span><span class="pill gray">#'+x.id+'</span></div><div class="s">'+esc(x.desc)+' · توقف '+CORE.fmtDT(x.stop_at)+'</div><div class="chips" style="margin-top:6px"><button type="button" class="chip" onclick="this.classList.toggle(\'on\');$(\'ohr-'+x.id+'\').style.display=this.classList.contains(\'on\')?\'block\':\'none\'">✓ رجع للخدمة</button></div><div id="ohr-'+x.id+'" style="display:none;margin-top:6px"><label class="f"><span>وقت الرجوع</span>'+timeFields('oh-ret-'+x.id)+'</label><input type="text" id="oh-found-'+x.id+'" placeholder="اللى اتعمل (اختيارى)"></div></div>'; }).join('');
-  h+='<div class="note" style="margin:8px 0 4px">هوز متوقف جديد (ما اتبلغش): رقمه ووصف العطل ووقت التوقف.</div><div id="hose-rows">'+newRows.map(function(nn){ return hoseRowHTML(nn, hdesc[nn]||'', (d.hoses&&d.hoses.since&&d.hoses.since[nn])||null); }).join('')+'</div><button type="button" class="btn sec sm" onclick="addHoseRow()">+ هوز متوقف</button><div class="note" style="margin-top:8px">بعد الحفظ كل هوز متوقف له سجل والمدة بتعدّ لحد ما تعلّم «رجع للخدمة».</div></div></div>';
+  h+='<div class="dtab" id="tab-hose" style="display:'+(S.tab==='hose'?'block':'none')+'">'+hoseStopsTabHTML(sp, d)+'</div>';
   h+='</div></form>';
   var ti=DAILY_TABS.map(function(x){return x[0];}).indexOf(S.tab); if(ti<0) ti=0;
   h+='<div id="derr"></div><div class="card" id="dnext">'+(ti<DAILY_TABS.length-1 ? '<button class="btn blk" onclick="dailyTab(\''+DAILY_TABS[ti+1][0]+'\')">التالى ← '+DAILY_TABS[ti+1][1]+'</button>' : '<button class="btn blk" onclick="submitDaily()">💾 حفظ وإرسال البيان</button>')+'</div>';
   return h;
 }
-var DAILY_TABS=[['main','الأساسى'],['read','القراءات'],['oil','الزيوت'],['mnt','الصيانة'],['cstop','أعطال الضواغط'],['hose','أعطال الهوزات']];
+var DAILY_TABS=[['main','البيان اليومى'],['read','القراءات'],['oil','الزيوت'],['mnt','🔧 الصيانة'],['cstop','أعطال الضواغط'],['hose','الهوزات']];
 var GRAF_MODELS=['GRF 115-3-4-160-2B','GRF 115-3-4-200-2B','GRF 115-6-4-132-2B'];
 function changeDailyDate(val){ if(!val) return; S.dailyDate=val; S.tab='main'; busy(true); api({action:'sup', code:S.session.code, date:val}).then(function(p){ S.sup=p; busy(false); render(); }).catch(function(e){ busy(false); toast(e.message,4000); }); }
 function dailyTab(t){ S.tab=t; document.querySelectorAll('.dtab').forEach(function(el){ el.style.display='none'; }); $('tab-'+t).style.display='block'; document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-t')===t); }); var idx=DAILY_TABS.map(function(x){return x[0];}).indexOf(t); var nb=$('dnext'); if(nb) nb.innerHTML = idx<DAILY_TABS.length-1 ? '<button class="btn blk" onclick="dailyTab(\''+DAILY_TABS[idx+1][0]+'\')">التالى ← '+DAILY_TABS[idx+1][1]+'</button>' : '<button class="btn blk" onclick="submitDaily()">💾 حفظ وإرسال البيان</button>'; window.scrollTo(0,0); }
@@ -955,10 +954,8 @@ function collectDaily(soft){
   cfg.comps.forEach(function(c){ d.hours[c.key]={ th:readHours('th',c.key), tf:readHours('tf',c.key), meter:n('f-meter-'+c.key), mode:v('f-hmode-'+c.key)||'hm' }; d.trips[c.key]=n('f-trip-'+c.key)||0; var r=collectReadings(c); if(r) d.readings[c.key]=r; });
   if(cfg.meters2) d.elec.b={kwh_ind:n('f-kwh-ind-b'),kwh_com:n('f-kwh-com-b'),kvarh:n('f-kv-b')};
   oilUnits(cfg).forEach(function(u,i){ var cons=n('o-cons-'+i), bal=n('o-bal-'+i), type=v('o-type-'+i); if(cons==null&&bal==null&&!type) return; d.oils.push({ unit:u.unit, kind:u.kind, type:type, cons:cons==null?0:cons, mode:v('o-mode-'+i)||'top', balance:bal }); });
-  d.hoses.desc={}; d.hoses.since={}; d.hoses.new_rows=[]; document.querySelectorAll('#hose-rows .hose-row').forEach(function(r){ var nn=+CORE.normCode(r.querySelector('.hr-num').value); var ds=r.querySelector('.hr-desc').value.trim(); var since=readTime(r.id+'-t'); if(nn>0 && d.hoses.stopped.indexOf(nn)<0){ d.hoses.stopped.push(nn); d.hoses.desc[nn]=ds; d.hoses.since[nn]=since; d.hoses.new_rows.push({n:nn, desc:ds, since:since}); } });
-  // الهوزات اللى عليها بلاغ مفتوح (ولم يعلَّم عليها رجع للخدمة) تبقى متوقفة
-  var returned=[]; (S.sup.stopsDay||[]).filter(function(x){ return x.equip==='hose' && x.status!=='closed'; }).forEach(function(x){ var el=$('oh-'+x.id); var back=el&&el.querySelector('.chip.on'); if(back){ returned.push({ id:x.id, return_at:readTime('oh-ret-'+x.id), found:v('oh-found-'+x.id)||'رجع للخدمة' }); return; } var nn=+x.equip_no; if(nn>0 && d.hoses.stopped.indexOf(nn)<0){ d.hoses.stopped.push(nn); d.hoses.desc[nn]=x.desc||''; d.hoses.since[nn]=x.stop_at; } }); d.hoses.returned=returned; d.hoses.stopped.sort(function(a,b){return a-b;});
-  var notes=v('f-notes'); if(notes) d.notes.station=notes.split('\n').filter(Boolean);
+  d.hoses.desc={}; d.hoses.since={}; var returned=[]; (S.sup.stopsDay||[]).filter(function(x){ return x.equip==='hose' && x.status!=='closed'; }).forEach(function(x){ var el=$('oh-'+x.id); var back=el&&el.querySelector('.chip.on'); if(back){ returned.push({ id:x.id, return_at:readTime('oh-ret-'+x.id), found:v('oh-found-'+x.id)||'رجع للخدمة' }); return; } var nn=+x.equip_no; if(nn>0 && d.hoses.stopped.indexOf(nn)<0){ d.hoses.stopped.push(nn); d.hoses.desc[nn]=x.desc||''; d.hoses.since[nn]=x.stop_at; } }); d.hoses.returned=returned; d.hoses.stopped.sort(function(a,b){return a-b;});
+  var notes=v('f-notes'); if(notes) d.notes.station=notes.split('\n').filter(Boolean); else if(S.sup.row&&S.sup.row.d&&S.sup.row.d.notes) d.notes=S.sup.row.d.notes;
   d.maint=collectMaintTab();
   return d;
 }
@@ -969,9 +966,8 @@ function validateDaily(d){
   d.active.forEach(function(k){ var h=d.hours[k]; if(h.th==null||h.tf==null) errs.push('ساعات '+k+' ناقصة'); else { if(h.th>24||h.tf>24) errs.push('ساعات '+k+' أكبر من 24'); if(h.tf>h.th) errs.push('الفعلية أكبر من الكلية فى '+k); } });
   if(d.active.length && (d.sales||0)<=0) warns.push('مبيعات صفر مع ضاغط شغال؟');
   (d.hoses.returned||[]).forEach(function(r){ if(!r.return_at) errs.push('حدد وقت رجوع الهوز للخدمة'); else if(CORE.minutesBetween(nowLocalIso(), r.return_at)>5) errs.push('وقت رجوع الهوز فى المستقبل'); });
-  (d.hoses.new_rows||[]).forEach(function(r){ if(!r.since) errs.push('حدد وقت توقف الهوز رقم '+r.n); else if(CORE.minutesBetween(nowLocalIso(), r.since)>5) errs.push('وقت توقف الهوز '+r.n+' فى المستقبل'); });
   cfg.comps.forEach(function(c){ var mp=d.maint&&d.maint[c.key]&&d.maint[c.key].periodic; if(mp && mp.label_idx==null && (c.sys&&MAINT_SYS[c.sys]||[]).length) errs.push('اختر نوع الصيانة الأخيرة لضاغط '+c.key.replace('c','')); });
-  d.hoses.stopped.forEach(function(nn){ if(!d.hoses.desc[nn]) errs.push('اكتب وصف عطل الهوز رقم '+nn); if(d.hoses.total && nn>d.hoses.total) errs.push('رقم الهوز '+nn+' أكبر من عدد الهوزات'); });
+  d.hoses.stopped.forEach(function(nn){ if(d.hoses.total && nn>d.hoses.total) errs.push('رقم الهوز '+nn+' أكبر من عدد الهوزات'); });
   if(!d.active.length && (d.sales||0)>0) errs.push('مبيعات بدون ضاغط شغال — اختر الضاغط');
   cfg.comps.forEach(function(c){ var r=d.readings[c.key]; if(!r) { if(d.active.indexOf(c.key)>=0) warns.push('قراءات '+c.key+' فاضية'); return; } Object.keys(r.pres).forEach(function(k){ if(r.pres[k]>300) errs.push('ضغط '+k+' فى '+c.key+' غير منطقى ('+r.pres[k]+' بار)'); else if(k!=='in'&&r.pres[k]>230) warns.push('ضغط '+k+' فى '+c.key+' عالى: '+r.pres[k]+' بار'); }); if(r.other.ss>500) errs.push('عدد S/S فى '+c.key+' غير منطقى'); Object.keys(r.temp).forEach(function(k){ if(r.temp[k]>200) errs.push('حرارة '+k+' فى '+c.key+' غير منطقية'); }); });
   var kwhA=CORE.dayKwh(d), kvA=CORE.dayKvarh(d); if(kwhA>0 && kvA>0){ var pf=100*kwhA/Math.sqrt(kwhA*kwhA+kvA*kvA); if(pf<60) warns.push('PF محسوب '+CORE.r1(pf)+'% — راجع قراءات الكهرباء'); }
@@ -983,9 +979,8 @@ function submitDaily(){
   if(vr.errs.length){ box.innerHTML='<div class="err">'+vr.errs.map(esc).join('<br>')+'</div>'; window.scrollTo(0, box.offsetTop-80); return; }
   if(vr.warns.length && !confirm('تنبيهات:\n- '+vr.warns.join('\n- ')+'\n\nإرسال على كل حال؟')) return;
   busy(true); box.innerHTML='';
-  var newRows=d.hoses.new_rows||[], returned=d.hoses.returned||[]; delete d.hoses.new_rows; delete d.hoses.returned;
+  var returned=d.hoses.returned||[]; delete d.hoses.returned;
   var chain=Promise.resolve();
-  newRows.forEach(function(r){ chain=chain.then(function(){ return post({ type:'stop_open', code:S.session.code, equip:'hose', equip_no:String(r.n), reason:'', desc:r.desc, stop_at:r.since, station_stopped:false, external:false, source:'daily' }); }); });
   returned.forEach(function(r){ chain=chain.then(function(){ return post({ type:'stop_close', id:r.id, found:r.found, parts:'', return_at:r.return_at }); }); });
   chain.then(function(){ return post({ type:'daily', code:S.session.code, date:dailyDate(), d:d }); }).then(function(r){ busy(false); try{ localStorage.removeItem(draftKey()); }catch(e){} S.summary=r.summary; S.sup.row={date:dailyDate(), d:d, sent_at:nowLocalIso()}; try{ writeBridge(r.summary); }catch(e){ console.warn('bridge',e); } go('summary'); loadSup(); }).catch(function(e){ busy(false); box.innerHTML='<div class="err">لم يُرسل: '+esc(e.message)+' — المسودة محفوظة على الجهاز.</div>'; });
 }
@@ -1044,10 +1039,18 @@ function sendSupClose(id){ var ret=readTime('sc-ret-'+id); if(!ret||CORE.minutes
 
 // ── المعايرات ──
 function calibHTML(sp){
-  var cal=sp.calib||[]; var h='<div class="card"><h2>شهادات المعايرة</h2><div class="note">صوّر الشهادة واضحة ورفعها — تظهر لك ولكل الصيانة.</div></div>';
-  cal.forEach(function(x,i){ h+='<div class="card"><h2>'+esc(x.label)+' <span class="pill '+lvlPill(x.status)+'">'+calibStatusText(x)+'</span></h2><div class="note">كل '+x.years+' سنة · المطلوب '+x.need+' · الموجود '+x.have+'</div>'+x.units.map(function(u){ return '<div class="kv"><span>'+esc(u.unit)+(u.serial?' <span class="note">'+esc(u.serial)+'</span>':'')+'<br><span class="note">إصدار '+CORE.dmy(u.issued)+' · ينتهى '+CORE.dmy(u.expires)+'</span></span><span>'+(u.photo_url?'<a href="'+esc(u.photo_url)+'" target="_blank"><img class="thumb" src="'+esc(u.photo_url)+'"></a>':'')+' <span class="pill '+lvlPill(u.status)+'">'+(u.days_left<0?'منتهية':u.days_left+' يوم')+'</span></span></div>'; }).join('')+'<button class="btn sec sm" style="margin-top:8px" onclick="calibForm(\''+x.item+'\',\''+esc(x.label)+'\')">+ إضافة شهادة</button></div>'; });
-  h+='<div id="calib-form"></div>'; return h;
+  var cal=sp.calib||[]; if(!cal.length) return '<div class="card">لا بيانات</div>';
+  var cur=S.calibTab||cal[0].item; var x=cal.filter(function(c){return c.item===cur;})[0]||cal[0]; cur=x.item;
+  var h='<div class="card" style="padding:10px 12px"><h2>المعايرات</h2><div class="note">كل نوع فى تبويب لوحده: بياناته وشهاداته ورفع الصور.</div></div>';
+  h+='<div class="tabs" style="flex-wrap:wrap;gap:4px">'+cal.map(function(c){ var short=c.label.replace('أجهزة القياس (Earth Tester مقاومة الأرضى · Gauge Calibrator معايرة المبينات)','أجهزة القياس Earth Tester / Gauge Calibrator'); return '<button class="'+(c.item===cur?'on':'')+'" style="flex:1 1 46%;font-size:12px;white-space:normal;line-height:1.3;padding:8px 4px" onclick="S.calibTab=\''+c.item+'\';render()">'+esc(short)+'<br><span class="pill '+lvlPill(c.status)+'" style="font-size:10px">'+calibStatusText(c)+'</span></button>'; }).join('')+'</div>';
+  h+='<div class="card"><h2>'+esc(x.label)+' <span class="pill '+lvlPill(x.status)+'">'+calibStatusText(x)+'</span></h2><div class="note">المعايرة كل '+x.years+' سنة · المطلوب '+x.need+' '+esc(x.unit)+' · الموجود '+x.have+(x.missing?' · ناقص '+x.missing:'')+'</div>';
+  h+= x.units.length ? x.units.map(function(u){ return '<div class="kv"><span>'+esc(u.unit)+(u.serial?' <span class="note">'+esc(u.serial)+'</span>':'')+'<br><span class="note">إصدار '+CORE.dmy(u.issued)+' · ينتهى '+CORE.dmy(u.expires)+(u.authority?' · '+esc(u.authority):'')+'</span></span><span>'+(u.photo_url?'<a href="'+esc(u.photo_url)+'" target="_blank"><img class="thumb" src="'+esc(u.photo_url)+'"></a>':'<span class="note">بلا صورة</span>')+' <span class="pill '+lvlPill(u.status)+'">'+(u.days_left<0?'منتهية':u.days_left+' يوم')+'</span></span></div>'; }).join('') : '<div class="warn">لا شهادات مسجلة لهذا النوع</div>';
+  h+='</div>';
+  h+='<div class="card" id="calib-form-card" style="border:2px solid var(--teal)"><h2>+ شهادة جديدة — '+esc(x.label)+'</h2>'+calibFormInner(x.item)+'</div>';
+  setTimeout(function(){ var cu=$('c-unit'); if(cu&&cu.tagName==='SELECT') cu.onchange=function(){ $('c-unit-other').innerHTML= cu.value==='__other' ? '<label class="f"><span>اكتب الوحدة</span><input type="text" id="c-unit2"></label>' : ''; }; }, 0);
+  return h;
 }
+function calibFormInner(item){ return calibUnitField(item)+'<label class="f"><span>الرقم المسلسل</span><input type="text" id="c-serial"></label><div class="grid2"><label class="f"><span>تاريخ الإصدار</span><input type="date" id="c-issued" value="'+todayLocal()+'"></label><label class="f"><span>تاريخ الانتهاء (اختيارى)</span><input type="date" id="c-expires"></label></div><div class="grid2"><label class="f"><span>الجهة</span><input type="text" id="c-auth"></label><label class="f"><span>رقم الشهادة</span><input type="text" id="c-no"></label></div><label class="f"><span>صورة الشهادة (واضحة)</span><input type="file" id="c-photo" accept="image/*" capture="environment"></label><div id="cerr"></div><button class="btn blk" onclick="submitCalib(\''+item+'\')">رفع الشهادة</button>'; }
 function calibForm(item, label){
   $('calib-form').innerHTML='<div class="card" style="border:2px solid var(--teal)"><h2>شهادة جديدة — '+esc(label)+'</h2>'+calibUnitField(item)+'<label class="f"><span>الرقم المسلسل</span><input type="text" id="c-serial"></label><div class="grid2"><label class="f"><span>تاريخ الإصدار</span><input type="date" id="c-issued" value="'+todayLocal()+'"></label><label class="f"><span>تاريخ الانتهاء (اختيارى)</span><input type="date" id="c-expires"></label></div><div class="grid2"><label class="f"><span>الجهة</span><input type="text" id="c-auth"></label><label class="f"><span>رقم الشهادة</span><input type="text" id="c-no"></label></div><label class="f"><span>صورة الشهادة</span><input type="file" id="c-photo" accept="image/*" capture="environment"></label><div id="cerr"></div><div class="row"><button class="btn grow" onclick="submitCalib(\''+item+'\')">رفع</button><button class="btn ghost" onclick="$(\'calib-form\').innerHTML=\'\'">إلغاء</button></div></div>';
   var cu=$('c-unit'); if(cu&&cu.tagName==='SELECT') cu.onchange=function(){ $('c-unit-other').innerHTML= cu.value==='__other' ? '<label class="f"><span>اكتب الوحدة</span><input type="text" id="c-unit2"></label>' : ''; };
@@ -1067,7 +1070,7 @@ function writeBridge(sm){
   var payload={ v:1, code:cfg.code, date:sm.date, saved_at:nowLocalIso(), by:S.session.name, active:(d.active||[]).map(function(k){ return +k.replace('c','')-1; }), sales:d.sales, net_pres:d.net_pres,
     comps:cfg.comps.map(function(c){ var h=d.hours&&d.hours[c.key]||{}; var rd=d.readings&&d.readings[c.key]||{}; var m=sm.maint&&sm.maint[c.key]||{}; var oc=(d.oils||[]).filter(function(o){return o.unit===c.key&&o.kind==='comp';})[0]; var oe=(d.oils||[]).filter(function(o){return o.unit===c.key&&o.kind==='engine';})[0]; var o2=(d.oils||[]).filter(function(o){return o.unit===c.key&&o.kind==='comp2';})[0];
       return { key:c.key, model:c.model, motor:c.motor, th:h.th, tf:h.tf, starts:(d.trips&&d.trips[c.key]!=null)?d.trips[c.key]:(rd.other&&rd.other.ss), plc_pres:rd.pres&&rd.pres['in'], oil:oc?{type:oc.type,cons:oc.cons,balance:oc.balance,mode:oc.mode}:null, oil2:o2?{type:o2.type,cons:o2.cons,balance:o2.balance,mode:o2.mode}:null, engine_oil:oe?{type:oe.type,cons:oe.cons,balance:oe.balance,mode:oe.mode}:null,
-        maint:(function(){ var dm=(d.maint&&d.maint[c.key])||{}; var mp=dm.periodic||{}, ml=dm.lube||{}, me=dm.engine||{}; return { next:m.periodic&&!m.periodic.unknown?m.periodic.next:'', remaining:m.periodic&&m.periodic.remaining!=null?m.periodic.remaining:null, lube_remaining:m.lube&&m.lube.remaining!=null?m.lube.remaining:null, engine_next:m.engine&&!m.engine.unknown?'صيانة '+(m.engine.interval||700)+' ساعة':'', engine_remaining:m.engine&&m.engine.remaining!=null?m.engine.remaining:null, last_date:mp.date||null, last_hours:mp.hours_at, cur:h.meter, lube_date:ml.date||null, lube_hours:ml.hours_at, engine_date:me.date||null, engine_hours:me.hours_at, engine_cur:me.cur }; })() }; }),
+        maint:(function(){ var dm=(d.maint&&d.maint[c.key])||{}; var mp=dm.periodic||{}, ml=dm.lube||{}, me=dm.engine||{}; var lst=(c.sys&&MAINT_SYS[c.sys])||[]; return { last_idx:mp.label_idx!=null?+mp.label_idx:null, last_label:(mp.label_idx!=null&&lst[+mp.label_idx])?lst[+mp.label_idx].l:'', next:m.periodic&&!m.periodic.unknown?m.periodic.next:'', remaining:m.periodic&&m.periodic.remaining!=null?m.periodic.remaining:null, lube_remaining:m.lube&&m.lube.remaining!=null?m.lube.remaining:null, engine_next:m.engine&&!m.engine.unknown?'صيانة '+(m.engine.interval||700)+' ساعة':'', engine_remaining:m.engine&&m.engine.remaining!=null?m.engine.remaining:null, last_date:mp.date||null, last_hours:mp.hours_at, cur:h.meter, lube_date:ml.date||null, lube_hours:ml.hours_at, engine_date:me.date||null, engine_hours:me.hours_at, engine_cur:me.cur }; })() }; }),
     elec:d.elec||{}, safety:{ last_date:(d.maint&&d.maint.safety&&d.maint.safety.date)||(sm.safety&&sm.safety.last_date)||null, remaining_days:sm.safety&&sm.safety.remaining_days!=null?sm.safety.remaining_days:null },
     stops:(sm.stopsDay||[]).map(function(x){ return { id:x.id, equip:x.equip, equip_no:x.equip_no, equip_label:x.equip_label, reason:x.reason, desc:x.desc, stop_at:x.stop_at, return_at:x.return_at, status:x.status, found:x.found, parts:x.parts, external:!!x.external, closed_by:x.closed_by, waiting_reason:x.waiting_reason }; }),
     hoses:Object.assign({}, d.hoses||{}, { since:(function(){ var m={}; (sm.stopsDay||[]).forEach(function(x){ if(x.equip==='hose'&&x.status!=='closed') m[x.equip_no]=x.stop_at; }); Object.keys((d.hoses&&d.hoses.since)||{}).forEach(function(k){ if(!m[k]) m[k]=d.hoses.since[k]; }); return m; })() }) };
@@ -1173,6 +1176,28 @@ function calcMaintTab(k){
 }
 function calcSafetyTab(){ var dte=v('m-sdate'); var el=$('m-srem'); if(!el) return; if(!dte){ el.value='—'; return; } var days=(S.sup.settings&&S.sup.settings.safety_days)||90; var rem=days-CORE.daysBetween(dte, todayLocal()); el.value= rem<0? 'متأخر '+Math.abs(rem)+' يوم' : rem; el.style.color= rem<0?'var(--red)':''; }
 function collectMaintTab(){ var cfg=S.sup.cfg; var m={}; cfg.comps.forEach(function(c){ var k=c.key; var o={}; var li=v('m-last-'+k), dt=v('m-date-'+k); if(dt) o.periodic={ label_idx: li===''?null:+li, date:dt, hours_at:n('m-hrs-'+k) }; if(c.motor==='elec' && v('m-ldate-'+k)) o.lube={ date:v('m-ldate-'+k), hours_at:n('m-lhrs-'+k) }; if(c.motor==='gas' && v('m-edate-'+k)) o.engine={ date:v('m-edate-'+k), hours_at:n('m-ehrs-'+k), cur:n('m-ecur-'+k) }; m[k]=o; }); if(v('m-sdate')) m.safety={ date:v('m-sdate') }; return m; }
+
+// ── الهوزات: نفس شكل أعطال الضواغط (قائمة اليوم + إضافة فورية) ──
+function hoseStopsTabHTML(sp, d){
+  var cfg=sp.cfg; var total=(d.hoses&&d.hoses.total)||cfg.hoses||6;
+  var list=(sp.stopsDay||[]).filter(function(x){ return x.equip==='hose'; });
+  var h='<div class="card"><h2>الهوزات <small>يوم '+CORE.dmy(dailyDate())+'</small></h2><label class="f"><span>عدد الهوزات بالمحطة</span><input type="number" id="f-hose-total" min="1" max="30" inputmode="numeric" value="'+total+'"></label>';
+  h+= list.length ? list.map(function(x){ var dur=CORE.minutesBetween(x.stop_at, x.return_at||nowLocalIso()); var open=x.status!=='closed'; return '<div class="item '+(open?'org':'')+'" id="oh-'+x.id+'"><div class="row"><div class="t grow">هوز '+esc(x.equip_no)+' <span class="note">#'+x.id+'</span></div><span class="pill '+(open?'red':'grn')+'">'+(open?'متوقف منذ '+CORE.fmtDur(dur):'رجع للخدمة')+'</span></div><div class="s">سبب التوقف: '+esc(x.desc)+'</div><div class="s">متوقف من '+CORE.fmtDT(x.stop_at)+(x.return_at?' إلى '+CORE.fmtDT(x.return_at)+' · المدة '+CORE.fmtDur(dur):'')+(x.found?' · الإجراء: '+esc(x.found):'')+'</div>'+(open?'<div class="chips" style="margin-top:6px"><button type="button" class="chip" onclick="this.classList.toggle(\'on\');$(\'ohr-'+x.id+'\').style.display=this.classList.contains(\'on\')?\'block\':\'none\'">✓ رجع للخدمة</button></div><div id="ohr-'+x.id+'" style="display:none;margin-top:6px"><label class="f"><span>وقت الرجوع</span>'+timeFields('oh-ret-'+x.id)+'</label><input type="text" id="oh-found-'+x.id+'" placeholder="الإجراء اللى اتعمل"></div>':'')+'</div>'; }).join('') : '<div class="ok">كل الهوزات شغالة ✅</div>';
+  h+='<div class="note" style="margin:6px 0">البلاغات اللى اتعملت من زر «بلاغ عطل» للهوزات بتظهر هنا تلقائياً. هوز متوقف ما اتبلغش؟ سجّله هنا:</div><button type="button" class="btn sec sm" onclick="hoseStopForm()">+ إضافة هوز متوقف</button><div id="hs-form"></div></div>';
+  return h;
+}
+function hoseStopForm(){
+  $('hs-form').innerHTML='<div style="margin-top:10px;border-top:1px dashed var(--line);padding-top:10px"><div class="grid2"><label class="f"><span>رقم الهوز</span><input type="number" id="hs-no" min="1" max="30" inputmode="numeric"></label><label class="f"><span>سبب التوقف</span><input type="text" id="hs-desc" placeholder="مثال: مقطوع من عند الكوبلن"></label></div><label class="f"><span>متوقف من (وقت التوقف)</span>'+timeFields('hs-from')+'</label><div class="chips" style="margin-bottom:8px"><button type="button" class="chip" id="hs-back" onclick="this.classList.toggle(\'on\');$(\'hs-ret-wrap\').style.display=this.classList.contains(\'on\')?\'block\':\'none\'">رجع للخدمة</button></div><div id="hs-ret-wrap" style="display:none"><label class="f"><span>وقت الرجوع للخدمة</span>'+timeFields('hs-ret')+'</label><label class="f"><span>الإجراء اللى اتعمل</span><input type="text" id="hs-found"></label></div><div id="hs-err"></div><div class="row"><button type="button" class="btn grow" onclick="sendHoseStop()">تسجيل</button><button type="button" class="btn ghost" onclick="$(\'hs-form\').innerHTML=\'\'">إلغاء</button></div></div>';
+}
+function sendHoseStop(){
+  var no=+CORE.normCode(v('hs-no')); var desc=v('hs-desc'); var box=$('hs-err'); var total=n('f-hose-total')||S.sup.cfg.hoses;
+  if(!(no>0)){ box.innerHTML='<div class="err">اكتب رقم الهوز</div>'; return; } if(total && no>total){ box.innerHTML='<div class="err">رقم الهوز أكبر من عدد الهوزات</div>'; return; } if(!desc){ box.innerHTML='<div class="err">اكتب سبب التوقف</div>'; return; }
+  var from=readTime('hs-from'); var back=$('hs-back').classList.contains('on'); var ret=back?readTime('hs-ret'):'';
+  if(!from||CORE.minutesBetween(nowLocalIso(), from)>5){ box.innerHTML='<div class="err">حدد وقت توقف صحيح</div>'; return; } if(back && ret<=from){ box.innerHTML='<div class="err">وقت الرجوع لازم يكون بعد وقت التوقف</div>'; return; }
+  var openSame=(S.sup.stopsDay||[]).some(function(x){ return x.equip==='hose' && x.status!=='closed' && +x.equip_no===no; }); if(openSame){ box.innerHTML='<div class="err">الهوز '+no+' عليه بلاغ مفتوح بالفعل</div>'; return; }
+  var p={ type:'stop_open', code:S.session.code, equip:'hose', equip_no:String(no), reason:'', desc:desc, stop_at:from, return_at:ret, found:v('hs-found'), station_stopped:false, external:false, source:'daily' };
+  busy(true); post(p).then(function(){ busy(false); toast('تم التسجيل ✓'); saveDraft(); return api({action:'sup', code:S.session.code, date:dailyDate()}); }).then(function(sp){ S.sup=sp; S.tab='hose'; render(); }).catch(function(e){ busy(false); box.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
+}
 
 </script>
 <script>
