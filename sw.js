@@ -1,5 +1,5 @@
 // صيانة الضواغط — Service Worker: الصفحة من الشبكة أولاً (عشان التحديثات توصل فوراً) ونسخة احتياطية للأوفلاين. طلبات السيرفر لا تُخزَّن.
-const CACHE='maint-app-v2';
+const CACHE='maint-app-v3';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate', e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
