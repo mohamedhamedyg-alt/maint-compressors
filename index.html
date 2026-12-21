@@ -1109,7 +1109,7 @@ td.mg-fz2{position:sticky;right:48px;background:#F4F8FC;font-weight:700;text-ali
       <div style="font-size:14px;font-weight:700;color:#B8D4E8">منطقة القناة وسيناء</div>
       <div style="display:flex;align-items:center;gap:8px">
         <span id="d-cap-credit" dir="rtl" style="display:inline-block;direction:rtl;unicode-bidi:isolate;background:#fff;color:#0D2B4E;font-size:16px;font-weight:800;padding:8px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.2)">تصميم وتنفيذ : مهندس / محمـد أبـو النجـا</span>
-        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V232</span>
+        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V233</span>
       </div>
     </div>
   </div>
@@ -1741,7 +1741,7 @@ loadTariffSettings();
 // تسخين السيرفر مبكراً (يقلل بطء أول تحميل — cold start)
 try{ fetch(APPS_SCRIPT_URL+'?action=ping').catch(()=>{}); }catch(e){}
 // ══════════ التحديث التلقائى: النسخ القديمة عند المشرفين تُحدَّث نفسها ══════════
-const APP_BUILD = 232; // ← يرتفع مع كل إصدار جديد من الواجهة
+const APP_BUILD = 233; // ← يرتفع مع كل إصدار جديد من الواجهة
 function pushAppVer(){ // المسؤول (على أحدث نسخة دائماً) يرفع رقم الإصدار على السيرفر تلقائياً
   try{ fetch(APPS_SCRIPT_URL+'?action=setappver&v='+APP_BUILD).catch(()=>{}); }catch(e){}
 }
@@ -8913,7 +8913,6 @@ function oneFaultOpen(pre){ var st=currentStation; if(!st) return; pre=pre||{}; 
   var eqs=[['c1','ضاغط 1']]; if(st.comps&&st.comps.length>1) eqs.push(['c2','ضاغط 2']); eqs.push(['hose','هوز']); eqs.push(['ext','المحطة بالكامل (خارج الإرادة)']);
   var h='<div class="o-card"><h3>بيانات العطل</h3><label class="o-lbl">المعدة</label><div class="o-chips" id="of-eq">'+eqs.map(function(e){ return '<button class="o-chip r'+(ONE_F.equip===e[0]?' on':'')+'" data-k="'+e[0]+'" onclick="oneFaultEq(\''+e[0]+'\')">'+e[1]+'</button>'; }).join('')+'</div>'+
     '<div id="of-hose" style="display:'+(ONE_F.equip==='hose'?'block':'none')+'"><label class="o-lbl">رقم الهوز</label><input class="o-in" type="number" inputmode="numeric" min="1" max="30" id="of-no" value="'+oneEsc(ONE_F.no)+'"></div>'+
-    '<label class="o-lbl">سبب التوقف</label><div class="o-chips" id="of-rs"></div>'+
     '<label class="o-lbl">وصف العطل</label><textarea class="o-in" id="of-desc"></textarea>'+
     '<div class="o-row"><div><label class="o-lbl">تاريخ التوقف</label><input class="o-in" type="date" id="of-date" value="'+oneToday()+'" max="'+oneToday()+'"></div></div>'+
     '<label class="o-lbl">وقت التوقف</label>'+oneTimeHTML('of-t', oneNowIso())+
@@ -8921,18 +8920,16 @@ function oneFaultOpen(pre){ var st=currentStation; if(!st) return; pre=pre||{}; 
     '<div id="of-note"></div><div id="of-err"></div><button class="o-btn o-red" id="of-send" onclick="oneFaultSend()">🚨 إرسال البلاغ</button></div>';
   oneOv('🚨 بلاغ عطل', st.name+' — '+oneDmy(oneToday()), h, _back); oneFaultEq(ONE_F.equip); }
 function oneFaultEq(k){ ONE_F.equip=k; ONE_F.reason=''; document.querySelectorAll('#of-eq .o-chip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-k')===k); }); document.getElementById('of-hose').style.display=k==='hose'?'block':'none';
-  var list=k==='hose'?ONE_REASONS_H:(k==='ext'?ONE_REASONS_X:ONE_REASONS_C); document.getElementById('of-rs').innerHTML=list.map(function(r){ return '<button class="o-chip" data-r="'+oneEsc(r)+'" onclick="oneFaultRs(this)">'+oneEsc(r)+'</button>'; }).join('');
   var st=currentStation; var note=document.getElementById('of-note'); note.innerHTML = (k==='c1'||k==='c2') && st.comps.length===1 ? '<div class="o-warn">⚠ المحطة بها ضاغط واحد — سيتم تسجيل المحطة «متوقفة» حتى عودة الضاغط للخدمة.</div>' : (k==='ext'?'<div class="o-warn">توقف خارج عن الإرادة — لا يُحتسب ضمن أعطال المعدات.</div>':''); }
 function oneFaultRs(b){ ONE_F.reason=b.getAttribute('data-r'); document.querySelectorAll('#of-rs .o-chip').forEach(function(x){ x.classList.toggle('on', x===b); }); }
 function oneFaultSend(){ var st=currentStation; var err=document.getElementById('of-err'); err.innerHTML=''; var k=ONE_F.equip; var desc=document.getElementById('of-desc').value.trim(); var date=document.getElementById('of-date').value; var at=oneReadTime('of-t', date); var by=document.getElementById('of-by').value.trim(); var no=(document.getElementById('of-no')||{}).value||'';
   if(k==='hose' && !(parseInt(no,10)>0)){ err.innerHTML='<div class="o-err">أدخل رقم الهوز</div>'; return; }
-  if(!ONE_F.reason){ err.innerHTML='<div class="o-err">اختر سبب التوقف</div>'; return; }
   if(!desc){ err.innerHTML='<div class="o-err">أدخل وصف العطل</div>'; return; }
   if(!at){ err.innerHTML='<div class="o-err">حدد وقت التوقف</div>'; return; }
   if(oneMins(oneNowIso(), at)>5){ err.innerHTML='<div class="o-err">وقت التوقف لا يمكن أن يكون فى المستقبل</div>'; return; }
   if(!by){ err.innerHTML='<div class="o-err">أدخل اسم المُبلِّغ</div>'; return; } oneSetSupName(by);
   if(k!=='hose' && k!=='ext' && /هوز|خرطوم|مسدس/.test(desc) && !confirm('الوصف يذكر «هوز» بينما المعدة المختارة ضاغط.\nلو العطل فى هوز اضغط «إلغاء» واختر «هوز».\nهل العطل فى الضاغط فعلاً؟')) return;
-  var p={ type:'stop_open', code:String(st.code), equip:k==='ext'?'c1':k, equip_no:k==='hose'?String(parseInt(no,10)):'', reason:ONE_F.reason+(k==='ext'?' (خارج الإرادة)':''), desc:desc, stop_at:at, external:k==='ext', station_stopped:k==='ext', by:by, source:'البرنامج الواحد' };
+  var p={ type:'stop_open', code:String(st.code), equip:k==='ext'?'c1':k, equip_no:k==='hose'?String(parseInt(no,10)):'', reason:(k==='ext'?'توقف خارج الإرادة':''), desc:desc, stop_at:at, external:k==='ext', station_stopped:k==='ext', by:by, source:'البرنامج الواحد' };
   var b=document.getElementById('of-send'); b.disabled=true; b.textContent='⏳ جارٍ الإرسال...';
   onePostM(p).then(function(r){ var s=r.stop||{}; var head=r.dup? '<div class="o-warn">⚠ يوجد بلاغ مفتوح بالفعل على نفس المعدة — لم يُسجَّل بلاغ جديد:<br><b>'+oneEsc(s.ref||('#'+s.id))+'</b></div>' : '<div class="o-ok">✓ تم تسجيل البلاغ<br><b>'+oneEsc(s.ref||'')+'</b><br>وقت التوقف: '+oneDT(s.stop_at)+'</div>';
     document.getElementById('one-ob').innerHTML='<div class="o-card">'+head+(r.text?oneShareBlock(r.text,'of-msg'):'')+'<div class="o-hint" style="margin-top:8px">أرسل الرسالة لمجموعة الصيانة. عند عودة المعدة للخدمة سجّل ذلك من «⏱ التوقفات».</div><button class="o-btn o-gray" onclick="oneOvBack()">↩ رجوع</button></div>'; ONE_STOPS_CACHE=null; })
@@ -9009,7 +9006,8 @@ function oneStepsInit(){ var tab=document.getElementById('tab-daily'); if(!tab||
   var fc=document.getElementById('faults-container'); if(fc){ var info=document.createElement('div'); info.id='one-faults-info'; info.className='o-ok'; info.style.marginBottom='10px'; info.textContent='الأعطال والتوقفات تُدرج تلقائياً من بلاغات اليوم — التعديل يتم من «⏱ التوقفات».'; fc.parentNode.insertBefore(info, fc); }
   oneGo(1); }
 function oneGo(k){ ONE_VISITED[ONE_STEP]=1; ONE_STEP=k; ONE_STEPS.forEach(function(s){ var d=document.getElementById('one-step-'+s.k); if(d) d.classList.toggle('on', s.k===k); var b=document.getElementById('one-sb-'+s.k); if(b){ b.classList.toggle('on', s.k===k); var er=d&&d.querySelector('.form-group.error, input.serr'); b.classList.toggle('er', !!er && s.k!==k); b.classList.toggle('ok', !er && !!ONE_VISITED[s.k] && s.k!==k); } });
-  if(k===6) oneReview(); var bar=document.getElementById('one-sbar'); if(bar){ try{ bar.scrollIntoView({block:'start'}); }catch(e){} } else window.scrollTo({top:0}); }
+  if(k===6) oneReview(); oneStepTop(); }
+function oneStepTop(){ var hd=document.getElementById('app-header'), bar=document.getElementById('one-sbar'), wrap=document.getElementById('one-steps'); var hh=(hd&&hd.offsetParent!==null)?hd.getBoundingClientRect().height:0; if(bar) bar.style.top=hh+'px'; if(!wrap){ window.scrollTo({top:0}); return; } var bh=bar?bar.getBoundingClientRect().height:0; var y=wrap.getBoundingClientRect().top+window.pageYOffset-hh-bh-8; window.scrollTo({top:Math.max(0,y), behavior:'auto'}); setTimeout(function(){ var y2=wrap.getBoundingClientRect().top+window.pageYOffset-hh-(bar?bar.getBoundingClientRect().height:0)-8; window.scrollTo({top:Math.max(0,y2), behavior:'auto'}); }, 60); }
 function oneReview(){ var r=document.getElementById('one-review'); if(!r||!currentStation) return; var st=currentStation; var g=function(id){ var e=document.getElementById(id); return e?e.value:''; }; var act=(typeof activeComps!=='undefined'?activeComps:[0]);
   var hrs=act.map(function(i){ var th=getH(i,'th'), tf=getH(i,'tf'); return 'ضاغط '+(i+1)+': كلية '+(th?th.toFixed(2):'—')+' س · فعلية '+(tf?tf.toFixed(2):'—')+' س'; }).join('<br>');
   var nf=document.querySelectorAll('#faults-container .fault-row').length, nh=document.querySelectorAll('[id^="hose-num-"]').length;
