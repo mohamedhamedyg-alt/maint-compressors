@@ -1,5 +1,5 @@
 // البرنامج الواحد — الصفحة من الشبكة أولاً (التحديثات توصل فوراً) ونسخة احتياطية للأوفلاين. طلبات السيرفر لا تُخزَّن.
-const CACHE='one-app-v3';
+const CACHE='one-app-v4';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./maint/','./maint/index.html'];
 self.addEventListener('install', e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).catch(()=>{}).then(()=>self.skipWaiting())); });
 self.addEventListener('activate', e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
