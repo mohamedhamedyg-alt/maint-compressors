@@ -147,6 +147,9 @@ label.f.hm span{font-size:15.5px}label.f.hm input{font-size:20px;font-weight:900
 .btn.del{background:#fff;color:var(--red);border:2.5px solid var(--red);box-shadow:0 4px 0 #FECACA}
 .btn.delx{background:var(--red);color:#fff;border:2px solid #7F1D1D;box-shadow:0 4px 0 #7F1D1D}
 .jump{display:inline-block;margin-right:6px;border:1.5px solid var(--red);background:#fff;color:var(--red);border-radius:8px;padding:0 8px;font-size:12.5px;font-weight:900;cursor:pointer}
+/* v17 — أزرار الإضافة واضحة زى الأوفلاين */
+.btn.addc{background:linear-gradient(180deg,#EF4444,#B91C1C);border-color:#7F1D1D;box-shadow:0 4px 0 #7F1D1D;margin:8px 0}
+.btn.addh{background:linear-gradient(180deg,#F59E0B,#B45309);border-color:#78350F;box-shadow:0 4px 0 #78350F;margin:8px 0}
 
 </style>
 </head>
@@ -778,17 +781,21 @@ var CORE = (function(){
   // ── رسائل الواتساب ──
   function equipLabel(stop, cfg){ if(stop.equip==='c1'||stop.equip==='c2'){ var c=cfg&&cfg.comps.filter(function(x){return x.key===stop.equip;})[0]; return 'ضاغط '+stop.equip.replace('c','')+(c?' — '+c.name+' '+c.model:''); } if(stop.equip==='hose') return 'هوز رقم '+(stop.equip_no||'—'); var k=EQUIP_KINDS.filter(function(e){return e.k===stop.equip;})[0]; return (k?k.l:stop.equip)+(stop.equip_no?' '+stop.equip_no:''); }
   // رسائل الواتساب — واضحة: اسم المحطة (والكود بين قوسين مكتوب إنه كود)، رقم البلاغ، المعدة بالاسم، التاريخ يوم-شهر-سنة
-  function stLine(cfg){ return '📍 المحطة: '+cfg.name+' (كود '+cfg.code+')'; }
+  // كود البلاغ الخاص بالمحطة: «الإسماعيلية قوات الأمن 2026-ضاغط1-6» = سادس عطل فى 2026 للمعدة دى
+  function equipShort(stop){ if(stop.equip==='c1'||stop.equip==='c2') return 'ضاغط'+stop.equip.replace('c',''); if(stop.equip==='hose') return 'هوز'+(stop.equip_no?(+stop.equip_no):''); return String(stop.equip||''); }
+  function stopRef(stop, cfg, seq){ var y=String(stop.stop_at||'').slice(0,4)||String(new Date().getFullYear()); return (cfg?cfg.name:(stop.station||stop.code))+' '+y+'-'+equipShort(stop)+'-'+seq; }
+  function refOf(stop){ return stop.ref || ('#'+stop.id); }
+  function stLine(cfg){ return '📍 المحطة: '+cfg.name; }
   function stateLine(stop, cfg){ if(stop.equip==='hose') return 'حالة المحطة: شغالة — الهوز بس اللى متوقف'; if(stop.station_stopped) return 'حالة المحطة: ⛔ متوقفة بالكامل'+(cfg&&cfg.comps.length===1?' (ضاغط واحد بس)':''); return 'حالة المحطة: شغالة'+(stop.running_on?' على '+stop.running_on:(cfg&&cfg.comps.length>1?' على الضاغط التانى':'')); }
   function faultOpenText(stop, cfg){
-    return ['🔴 بلاغ عطل #'+stop.id+' (رقم البلاغ)', stLine(cfg), '⚙️ المعدة: '+equipLabel(stop,cfg), (stop.external?'⚡ توقف خارج الإرادة: ':'🔧 العطل: ')+(stop.desc||'—'), '🕒 وقت التوقف: '+fmtDT(stop.stop_at,true), '📨 وقت البلاغ: '+fmtDT(stop.report_at,true), stateLine(stop,cfg), '👤 المشرف: '+(stop.by||'—')].join('\n');
+    return ['🔴 بلاغ عطل: '+refOf(stop), stLine(cfg), '⚙️ المعدة: '+equipLabel(stop,cfg), (stop.external?'⚡ توقف خارج الإرادة: ':'🔧 العطل: ')+(stop.desc||'—'), '🕒 وقت التوقف: '+fmtDT(stop.stop_at,true), '📨 وقت البلاغ: '+fmtDT(stop.report_at,true), stateLine(stop,cfg), '👤 المشرف: '+(stop.by||'—')].join('\n');
   }
   function faultCloseText(stop, cfg){
     var dur=minutesBetween(stop.stop_at, stop.return_at);
-    return ['✅ تم إصلاح #'+stop.id+' (رقم البلاغ)', stLine(cfg), '⚙️ المعدة: '+equipLabel(stop,cfg), '🔧 العطل: '+(stop.desc||'—'), '🛠 الإجراء: '+(stop.found||'—'), 'القطع: '+(stop.parts||'—'), '🕒 متوقف من: '+fmtDT(stop.stop_at,true), '✅ رجعت للخدمة: '+fmtDT(stop.return_at,true), '⏱ مدة التوقف: '+fmtDur(dur), '👤 الفنى: '+(stop.closed_by||'—')].join('\n');
+    return ['✅ تم إصلاح: '+refOf(stop), stLine(cfg), '⚙️ المعدة: '+equipLabel(stop,cfg), '🔧 العطل: '+(stop.desc||'—'), '🛠 الإجراء: '+(stop.found||'—'), 'القطع: '+(stop.parts||'—'), '🕒 متوقف من: '+fmtDT(stop.stop_at,true), '✅ رجعت للخدمة: '+fmtDT(stop.return_at,true), '⏱ مدة التوقف: '+fmtDur(dur), '👤 الفنى: '+(stop.closed_by||'—')].join('\n');
   }
   function faultWaitText(stop, cfg){
-    return ['⏸ #'+stop.id+' العطل مستمر', stLine(cfg), '⚙️ المعدة: '+equipLabel(stop,cfg), '🔧 العطل: '+(stop.desc||'—'), '🛠 الإجراء: '+(stop.found||'—'), 'مستمر بسبب: '+(stop.waiting_note||'—'), '🕒 متوقف من: '+fmtDT(stop.stop_at,true), '👤 الفنى: '+(stop.closed_by||'—')].join('\n');
+    return ['⏸ العطل مستمر: '+refOf(stop), stLine(cfg), '⚙️ المعدة: '+equipLabel(stop,cfg), '🔧 العطل: '+(stop.desc||'—'), '🛠 الإجراء: '+(stop.found||'—'), 'مستمر بسبب: '+(stop.waiting_note||'—'), '🕒 متوقف من: '+fmtDT(stop.stop_at,true), '👤 الفنى: '+(stop.closed_by||'—')].join('\n');
   }
   function dailyText(row, cfg, ind, ms){
     var d=row.d||{}; var L=['*🔧 بيان الصيانة اليومى — '+cfg.name+' ('+cfg.code+')*', 'التاريخ: '+dmy(row.date), 'إجمالى المبيعات: '+(d.sales||0)+' م³', ''];
@@ -804,14 +811,14 @@ var CORE = (function(){
     num:num, normNum:normNum, r1:r1, r2:r2, r3:r3, median:median, ymd:ymd, addDays:addDays, daysBetween:daysBetween, dmy:dmy, dm:dm, fmtDT:fmtDT, fmt12:fmt12, minutesBetween:minutesBetween, fmtDur:fmtDur, firstNum:firstNum,
     stationCfg:stationCfg, dayIndicators:dayIndicators, aggregate:aggregate, oilRate:oilRate, maintState:maintState, safetyState:safetyState, dueList:dueList,
     calibState:calibState, calibDueList:calibDueList, compareModel:compareModel, devLevel:devLevel, computeAlerts:computeAlerts, regionSummary:regionSummary, planTarget:planTarget, dayKwh:dayKwh, dayKvarh:dayKvarh,
-    normCode:normCode, calibItemKey:calibItemKey, equipLabel:equipLabel, faultOpenText:faultOpenText, faultCloseText:faultCloseText, faultWaitText:faultWaitText, dailyText:dailyText };
+    normCode:normCode, calibItemKey:calibItemKey, equipLabel:equipLabel, equipShort:equipShort, stopRef:stopRef, refOf:refOf, faultOpenText:faultOpenText, faultCloseText:faultCloseText, faultWaitText:faultWaitText, dailyText:dailyText };
 })();
 if(typeof module!=='undefined') module.exports=CORE;
 
 </script>
 <script>
 // ═══════════════════ app1.js — البنية، الدخول، شاشات المشرف ═══════════════════
-var APP_BUILD = 16;
+var APP_BUILD = 18;
 var API_URL = (function(){ try{ return localStorage.getItem('maint_api') || window.MAINT_API_URL || ''; }catch(e){ return window.MAINT_API_URL||''; } })();
 var LS_SESSION = 'maint_session_v1', LS_DRAFT = 'maint_draft_v1';
 var S = { dailyDate:null, session:null, screen:'login', tab:'main', boot:null, sup:null, maint:null, busy:false, draft:{}, filters:{dept:'all',region:'all',status:'open'}, compareSys:'', lastOpenCount:null };
@@ -960,7 +967,7 @@ function hubHTML(sp){
   var cfg=sp.cfg; var sent=!!sp.row; var open=sp.openStops||[];
   var h='';
   if(sp.offline) h+='<div class="warn">لا اتصال بالسيرفر — المعروض بيانات أساسية فقط</div>';
-  if(open.length) h+='<div class="banner"><span class="red-dot"></span> '+open.length+' بلاغ مفتوح'+(open.some(function(x){return x.station_stopped;})?' — المحطة متوقفة':'')+'<div class="sub">'+open.map(function(x){return '#'+x.id+' '+esc(x.equip_label)+' منذ '+CORE.fmtDur(CORE.minutesBetween(x.stop_at, nowLocalIso()));}).join(' · ')+'</div></div>';
+  if(open.length) h+='<div class="banner"><span class="red-dot"></span> '+open.length+' بلاغ مفتوح'+(open.some(function(x){return x.station_stopped;})?' — المحطة متوقفة':'')+'<div class="sub">'+open.map(function(x){return esc(CORE.refOf(x))+' منذ '+CORE.fmtDur(CORE.minutesBetween(x.stop_at, nowLocalIso()));}).join(' · ')+'</div></div>';
   h+='<div class="card" style="padding:10px 12px"><div class="row"><b class="grow" style="font-size:16px">بيان '+(sp.date===sp.today?'اليوم ':'')+CORE.dmy(sp.date)+'</b>'+(sent?'<span class="pill grn">تم الإرسال '+esc((sp.row.sent_at||'').slice(11,16))+'</span>':'<span class="pill org">لم يُرسل</span>')+'</div></div>';
   h+='<div class="home"><a onclick="go(\'daily\')"><i>📝</i>'+(sent?'تعديل البيان اليومى':'إدخال البيان اليومى')+'</a><a class="r" onclick="go(\'fault\')"><i>🚨</i>بلاغ عطل</a><a class="o" onclick="go(\'stops\')"><i>⏱</i>التوقفات'+(open.length?' <span class="pill red">'+open.length+' مفتوح</span>':'')+'</a><a class="g" onclick="go(\'calib\')"><i>📜</i>المعايرات</a></div>';
   // حالة الضواغط والصيانة
@@ -1136,18 +1143,19 @@ function faultHTML(sp){
 function faultEquipChange(){ var k=v('x-equip'); $('x-no-wrap').style.display=(k==='hose')?'block':'none'; var ext=$('x-ext'); if(ext){ ext.style.display=(k==='hose')?'none':''; if(k==='hose') ext.classList.remove('on'); } var st=$('x-stopped'); if(st){ st.style.display=(k==='hose')?'none':''; if(S.sup&&S.sup.cfg&&S.sup.cfg.comps.length===1){ if(k==='hose') st.classList.remove('on'); else st.classList.add('on'); } } }
 function oldStopOk(iso){ var d=CORE.minutesBetween(iso, nowLocalIso()); if(d!=null && d>30*1440) return confirm('تاريخ التوقف '+CORE.fmtDT(iso)+' — من '+Math.floor(d/1440)+' يوم.\nمتأكد إن التاريخ والسنة صح؟'); return true; }
 function openSameEquip(code, equip, no){ var sp=S.sup||{}; var l=[].concat(sp.openStops||[], sp.stopsDay||[]); return l.filter(function(x){ return x.status!=='closed' && x.equip===equip && (equip!=='hose' || +x.equip_no===+no); })[0]; }
-function dupMsgHTML(x){ return '<div class="err">'+esc(x.equip_label||'المعدة')+' عليها بلاغ مفتوح بالفعل:<br>#'+x.id+' · متوقف من '+CORE.fmtDT(x.stop_at, true)+'<br>مش هيتفتح بلاغ جديد — لو فيه جديد اكتبه كتحديث على نفس البلاغ.</div><label class="f"><span>التحديث</span><textarea id="dup-up-'+x.id+'"></textarea></label><button type="button" class="btn sec blk" onclick="sendStopUpdate('+x.id+')">➕ إضافة تحديث على بلاغ #'+x.id+'</button>'; }
+function dupMsgHTML(x){ return '<div class="err">'+esc(x.equip_label||'المعدة')+' عليها بلاغ مفتوح بالفعل:<br>'+esc(CORE.refOf(x))+' · متوقف من '+CORE.fmtDT(x.stop_at, true)+'<br>مش هيتفتح بلاغ جديد — لو فيه جديد اكتبه كتحديث على نفس البلاغ.</div><label class="f"><span>التحديث</span><textarea id="dup-up-'+x.id+'"></textarea></label><button type="button" class="btn sec blk" onclick="sendStopUpdate('+x.id+')">➕ إضافة تحديث على نفس البلاغ</button>'; }
 function sendStopUpdate(id){ var t=v('dup-up-'+id); if(!t){ toast('اكتب التحديث'); return; } busy(true); post({type:'stop_update', id:id, text:t}).then(function(){ busy(false); toast('اتضاف التحديث ✓'); loadSup(); }).catch(function(e){ busy(false); toast(e.message,4000); }); }
 function submitFault(){
   var equip=v('x-equip'); var p={ type:'stop_open', code:S.session.code, equip:equip, equip_no:v('x-no'), reason:'', desc:v('x-desc'), stop_at:readTime('x-stop'), station_stopped:$('x-stopped').classList.contains('on'), external:$('x-ext').classList.contains('on'), running_on:v('x-run') };
   if(equip==='hose' && !p.equip_no){ $('xerr').innerHTML='<div class="err">اكتب رقم الهوز</div>'; return; }
   var box=$('xerr'); if(!p.desc){ box.innerHTML='<div class="err">اكتب وصف العطل</div>'; return; } if(!p.stop_at){ box.innerHTML='<div class="err">حدد وقت التوقف</div>'; return; }
   if(CORE.minutesBetween(nowLocalIso(), p.stop_at)>5){ box.innerHTML='<div class="err">وقت التوقف فى المستقبل</div>'; return; }
+  if(equip!=='hose' && /هوز|خرطوم|مسدس/.test(p.desc) && !confirm('انت كاتب «هوز» فى تفصيل العطل، والمعدة المختارة «'+(equip==='c2'?'ضاغط 2':'ضاغط 1')+'».\nلو العطل فى هوز: اضغط «إلغاء» واختار المعدة «هوز» واكتب رقمه.\nمتأكد إن العطل فى الضاغط؟')) return;
   var ex=openSameEquip(p.code, p.equip, p.equip_no); if(ex){ box.innerHTML=dupMsgHTML(ex); return; }
   if(!oldStopOk(p.stop_at)) return;
   busy(true); post(p).then(function(r){ busy(false); if(r.dup){ box.innerHTML=dupMsgHTML(r.stop); return; } S.lastFault=r; go('faultDone'); loadSup(); }).catch(function(e){ busy(false); box.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
 }
-function faultDoneHTML(r){ return '<div class="card"><h2>تم تسجيل البلاغ #'+r.stop.id+' <span class="pill red">مفتوح</span></h2><div class="note">وقت التوقف '+CORE.fmtDT(r.stop.stop_at, true)+'<br>وقت البلاغ '+CORE.fmtDT(r.stop.report_at, true)+'</div>'+waBlock(r.text,'wa-fault')+'<div class="note" style="margin-top:8px">بعد الإرسال: لو ما حدش رد خلال ربع ساعة اتصل بمهندس القسم.</div></div><button class="btn sec blk" onclick="go(\'hub\')">الرئيسية</button>'; }
+function faultDoneHTML(r){ return '<div class="card"><h2>تم تسجيل البلاغ <span class="pill red">مفتوح</span></h2><div class="note">وقت التوقف '+CORE.fmtDT(r.stop.stop_at, true)+'<br>وقت البلاغ '+CORE.fmtDT(r.stop.report_at, true)+'</div>'+waBlock(r.text,'wa-fault')+'<div class="note" style="margin-top:8px">بعد الإرسال: لو ما حدش رد خلال ربع ساعة اتصل بمهندس القسم.</div></div><button class="btn sec blk" onclick="go(\'hub\')">الرئيسية</button>'; }
 
 // ── التوقفات ──
 function stopsHTML(sp){
@@ -1168,16 +1176,16 @@ function stopCardHTML(x, o){ o=o||{}; var open=x.status!=='closed';
   var pill= x.status==='closed'?'<span class="pill grn">مغلق</span>': x.status==='waiting'?'<span class="pill yel">مستمر</span>': x.station_stopped?'<span class="pill red">محطة متوقفة</span>':'<span class="pill org">مفتوح</span>';
   if(dup) pill='<span class="pill yel">مكرر</span>';
   var eq= x.equip==='hose' ? 'هوز رقم '+esc(x.equip_no) : esc((x.equip_label||'').replace(/^(ضاغط \d)( — )?/,'$1|')).split('|').map(function(t,i){ return i?' <span>— '+t+'</span>':t; }).join('');
-  var h='<div class="fc '+cls+'" id="fc-'+x.id+'"><div class="st"><b>'+esc(stName(x.code))+'</b><small>'+esc(x.code)+'</small>'+pill+'</div><div class="bd">';
+  var h='<div class="fc '+cls+'" id="fc-'+x.id+'"><div class="st"><b>'+esc(stName(x.code))+'</b>'+pill+'</div><div class="bd">';
   h+='<div class="eq">'+eq+'</div><div class="ds">'+(x.external?'خارج الإرادة · ':'')+esc(x.desc||'—')+'</div>';
   h+='<div class="tm"><span>التوقف</span><b>'+CORE.fmtDT(x.stop_at,true)+'</b><span>البلاغ</span><b>'+CORE.fmtDT(x.report_at,true)+'</b>'+(x.return_at?'<span>الرجوع</span><b>'+CORE.fmtDT(x.return_at,true)+'</b>':'')+'<span>المشرف</span><b>'+esc(x.by||'—')+'</b></div>';
   h+='<div class="dur"><span>'+(open?'مدة التوقف لحد دلوقتى':'مدة التوقف')+'</span><span class="v">'+CORE.fmtDur(dur)+'</span></div>';
   if(open && dur!=null && dur>30*1440) h+='<div class="warn">⚠ التوقف من '+Math.floor(dur/1440)+' يوم ('+CORE.dmy(x.stop_at)+') — اتأكد إن التاريخ والسنة مش غلط</div>';
-  if(dup) h+='<div class="warn">نفس البلاغ #'+dup.id+' — احذف المكرر</div>';
+  if(dup) h+='<div class="warn">نفس البلاغ '+esc(CORE.refOf(dup))+' — احذف المكرر</div>';
   if(x.found) h+='<div class="s" style="margin-top:6px;font-size:14px">الإجراء: '+esc(x.found)+(x.parts?' · القطع: '+esc(x.parts):'')+(x.status==='waiting'&&x.waiting_note?' · مستمر بسبب: '+esc(x.waiting_note):'')+(x.closed_by?' · '+esc(x.closed_by):'')+'</div>';
   if(x.updates&&x.updates.length) h+='<div class="thread">'+x.updates.map(function(u){ return '<div><small>'+CORE.fmtDT(u.at)+' · '+esc(u.by)+'</small> — '+esc(u.text)+'</div>'; }).join('')+'</div>';
   var rep=x.report_at&&x.stop_at?CORE.minutesBetween(x.stop_at,x.report_at):null;
-  h+='<div class="meta"><span>بلاغ رقم #'+x.id+'</span><span>'+(rep!=null&&rep>0?'تأخير البلاغ '+CORE.fmtDur(rep):'')+'</span></div>';
+  h+='<div class="meta"><span>كود البلاغ: '+esc(CORE.refOf(x))+'</span><span>'+(rep!=null&&rep>0?'تأخير البلاغ '+CORE.fmtDur(rep):'')+'</span></div>';
   if(o.mode==='maint' && open) h+='<button class="btn blk" style="margin-top:9px" onclick="actionForm('+x.id+')">✍️ كتابة الإجراء</button><div id="sf-'+x.id+'"></div>';
   if(o.mode==='sup' && open && x.equip==='hose') h+='<button class="btn sec blk" style="margin-top:9px" onclick="supClose('+x.id+')">✓ رجع للخدمة — امتى؟</button><div id="sc-'+x.id+'"></div>';
   h+='<div class="acts"><button class="btn sec" onclick="stopEditForm('+x.id+')">✏️ تعديل</button><button class="btn del" onclick="stopDelAsk('+x.id+')">🗑 حذف</button></div><div id="se-'+x.id+'"></div>';
@@ -1186,7 +1194,7 @@ function stopCardHTML(x, o){ o=o||{}; var open=x.status!=='closed';
 function findStopLocal(id){ var l=[].concat((S.maint&&S.maint.openStops)||[], (S.maint&&S.maint.closedRecent)||[], (S.sup&&S.sup.openStops)||[], (S.sup&&S.sup.recentStops)||[], (S.sup&&S.sup.stopsDay)||[]); return l.filter(function(x){ return x.id===id; })[0]; }
 function stopEditForm(id){ var x=findStopLocal(id); var box=$('se-'+id); if(!x||!box) return; var cfg=(typeof CORE!=='undefined')?CORE.stationCfg(String(x.code), {}):null;
   var opts=[['c1','ضاغط 1'],['c2','ضاغط 2'],['hose','هوز']].filter(function(e){ return e[0]!=='c2' || (cfg&&cfg.comps.length>1); });
-  var h='<div class="card" style="margin-top:9px;border-color:var(--teal)"><h2>✏️ تعديل بلاغ #'+id+'</h2><label class="f"><span>المعدة</span><select id="ed-eq-'+id+'" onchange="$(\'ed-nowrap-'+id+'\').style.display=this.value===\'hose\'?\'block\':\'none\'">'+opts.map(function(e){ return '<option value="'+e[0]+'" '+(x.equip===e[0]?'selected':'')+'>'+e[1]+'</option>'; }).join('')+'</select></label>';
+  var h='<div class="card" style="margin-top:9px;border-color:var(--teal)"><h2>✏️ تعديل البلاغ <small>'+esc(CORE.refOf(x))+'</small></h2><label class="f"><span>المعدة</span><select id="ed-eq-'+id+'" onchange="$(\'ed-nowrap-'+id+'\').style.display=this.value===\'hose\'?\'block\':\'none\'">'+opts.map(function(e){ return '<option value="'+e[0]+'" '+(x.equip===e[0]?'selected':'')+'>'+e[1]+'</option>'; }).join('')+'</select></label>';
   h+='<div id="ed-nowrap-'+id+'" style="display:'+(x.equip==='hose'?'block':'none')+'"><label class="f"><span>رقم الهوز</span><input type="number" id="ed-no-'+id+'" inputmode="numeric" value="'+esc(x.equip_no||'')+'"></label></div>';
   h+='<label class="f"><span>تفصيل العطل</span><textarea id="ed-desc-'+id+'">'+esc(x.desc||'')+'</textarea></label>';
   h+='<label class="f"><span>وقت التوقف</span>'+timeFields('ed-from-'+id, String(x.stop_at||nowLocalIso()).slice(0,16))+'</label>';
@@ -1201,7 +1209,7 @@ function sendStopEdit(id){ var x=findStopLocal(id)||{}; var eq=v('ed-eq-'+id); v
   if(String(p.stop_at)!==String(x.stop_at).slice(0,16) && !oldStopOk(p.stop_at)) return;
   busy(true); post(p).then(function(r){ busy(false); toast(r.nochange?'مفيش تغيير':'اتعدّل ✓'); reloadAfterStopChange(); }).catch(function(e){ busy(false); box.innerHTML='<div class="err">'+esc(e.message)+'</div>'; }); }
 function stopDelAsk(id){ var x=findStopLocal(id)||{}; var box=$('se-'+id); if(!box) return;
-  box.innerHTML='<div class="card" style="margin-top:9px;border-color:#FCA5A5"><h2 style="color:var(--red)">🗑 حذف بلاغ #'+id+'؟</h2><div style="font-size:14.5px;font-weight:800">'+esc(stName(x.code))+' — '+esc(x.equip_label||'')+'<br>'+esc(x.desc||'')+'<br><span class="note">البلاغ هيختفى من القوائم ومن حساب المدد والإتاحة.</span></div><div class="acts"><button class="btn delx" onclick="sendStopDel('+id+')">أيوه احذف</button><button class="btn sec" onclick="$(\'se-'+id+'\').innerHTML=\'\'">لأ</button></div></div>'; }
+  box.innerHTML='<div class="card" style="margin-top:9px;border-color:#FCA5A5"><h2 style="color:var(--red)">🗑 حذف البلاغ؟ <small>'+esc(CORE.refOf(x))+'</small></h2><div style="font-size:14.5px;font-weight:800">'+esc(stName(x.code))+' — '+esc(x.equip_label||'')+'<br>'+esc(x.desc||'')+'<br><span class="note">البلاغ هيختفى من القوائم ومن حساب المدد والإتاحة.</span></div><div class="acts"><button class="btn delx" onclick="sendStopDel('+id+')">أيوه احذف</button><button class="btn sec" onclick="$(\'se-'+id+'\').innerHTML=\'\'">لأ</button></div></div>'; }
 function sendStopDel(id){ var p={type:'stop_delete', id:id}; if(S.session&&S.session.role==='station') p.code=S.session.code; busy(true); post(p).then(function(){ busy(false); toast('اتحذف ✓'); reloadAfterStopChange(); }).catch(function(e){ busy(false); toast(e.message,4000); }); }
 function reloadAfterStopChange(){ if(S.session&&S.session.role==='station'){ if(S.screen==='daily'){ api({action:'sup', code:S.session.code, date:dailyDate()}).then(function(sp){ S.sup=sp; render(); }); } else loadSup(); } else if(typeof loadMaint==='function') loadMaint(); }
 function supClose(id){ var box=$('sc-'+id); if(!box) return; box.innerHTML='<div style="margin-top:8px;border-top:1px dashed var(--line);padding-top:8px"><label class="f"><span>وقت الرجوع للخدمة</span>'+timeFields('sc-ret-'+id)+'</label><input type="text" id="sc-found-'+id+'"><div class="row" style="margin-top:6px"><button class="btn sm grow" onclick="sendSupClose('+id+')">تأكيد</button><button class="btn sm ghost" onclick="$(\'sc-'+id+'\').innerHTML=\'\'">إلغاء</button></div></div>'; }
@@ -1246,7 +1254,7 @@ function writeBridge(sm){
       return { key:c.key, model:c.model, motor:c.motor, th:h.th, tf:h.tf, starts:(d.trips&&d.trips[c.key]!=null)?d.trips[c.key]:(rd.other&&rd.other.ss), plc_pres:rd.pres&&rd.pres['in'], oil:oc?{type:oc.type,cons:oc.cons,balance:oc.balance,mode:oc.mode}:null, oil2:o2?{type:o2.type,cons:o2.cons,balance:o2.balance,mode:o2.mode}:null, engine_oil:oe?{type:oe.type,cons:oe.cons,balance:oe.balance,mode:oe.mode}:null,
         maint:(function(){ var dm=(d.maint&&d.maint[c.key])||{}; var mp=dm.periodic||{}, ml=dm.lube||{}, me=dm.engine||{}; var lst=(c.sys&&MAINT_SYS[c.sys])||[]; return { last_idx:mp.label_idx!=null?+mp.label_idx:null, last_label:(mp.label_idx!=null&&lst[+mp.label_idx])?lst[+mp.label_idx].l:'', next:m.periodic&&!m.periodic.unknown?m.periodic.next:'', remaining:m.periodic&&m.periodic.remaining!=null?m.periodic.remaining:null, lube_remaining:m.lube&&m.lube.remaining!=null?m.lube.remaining:null, engine_next:m.engine&&!m.engine.unknown?(m.engine.next||('صيانة '+(m.engine.interval||700)+' ساعة')):'', engine_last_idx:me.label_idx!=null?+me.label_idx:null, engine_remaining:m.engine&&m.engine.remaining!=null?m.engine.remaining:null, last_date:mp.date||null, last_hours:mp.hours_at, cur:h.meter, lube_date:ml.date||null, lube_hours:ml.hours_at, engine_date:me.date||null, engine_hours:me.hours_at, engine_cur:me.cur }; })() }; }),
     elec:d.elec||{}, meter_inner:!!d.meter_inner, safety:{ last_date:(d.maint&&d.maint.safety&&d.maint.safety.date)||(sm.safety&&sm.safety.last_date)||null, remaining_days:sm.safety&&sm.safety.remaining_days!=null?sm.safety.remaining_days:null },
-    stops:(sm.stopsDay||[]).map(function(x){ return { id:x.id, equip:x.equip, equip_no:x.equip_no, equip_label:x.equip_label, reason:x.reason, desc:x.desc, stop_at:x.stop_at, return_at:x.return_at, status:x.status, found:x.found, parts:x.parts, external:!!x.external, closed_by:x.closed_by, waiting_reason:x.waiting_reason }; }),
+    stops:(sm.stopsDay||[]).map(function(x){ return { id:x.id, ref:x.ref||'', equip:x.equip, equip_no:x.equip_no, equip_label:x.equip_label, reason:x.reason, desc:x.desc, stop_at:x.stop_at, return_at:x.return_at, status:x.status, found:x.found, parts:x.parts, external:!!x.external, closed_by:x.closed_by, waiting_reason:x.waiting_reason }; }),
     hoses:Object.assign({}, d.hoses||{}, { since:(function(){ var m={}; (sm.stopsDay||[]).forEach(function(x){ if(x.equip==='hose'&&x.status!=='closed') m[x.equip_no]=x.stop_at; }); Object.keys((d.hoses&&d.hoses.since)||{}).forEach(function(k){ if(!m[k]) m[k]=d.hoses.since[k]; }); return m; })() }) };
   var all={}; try{ all=JSON.parse(localStorage.getItem(BRIDGE_KEY)||'{}'); }catch(e){ all={}; }
   var st=all[cfg.code]||{}; st[sm.date]=payload; var keep=Object.keys(st).sort().slice(-10); var st2={}; keep.forEach(function(k){ st2[k]=st[k]; }); all[cfg.code]=st2;
@@ -1291,8 +1299,8 @@ function addHoseRow(){ var w=document.createElement('div'); w.innerHTML=hoseRowH
 function compStopsTabHTML(sp){
   var cfg=sp.cfg; var list=(sp.stopsDay||[]).filter(function(x){ return x.equip!=='hose'; });
   var h='<div class="card"><h2>أعطال الضواغط <small>يوم '+CORE.dmy(dailyDate())+'</small></h2>';
-  h+= list.length ? list.map(function(x){ var dur=CORE.minutesBetween(x.stop_at, x.return_at||nowLocalIso()); return '<div class="item '+(x.status==='closed'?'':x.station_stopped?'red':'org')+'"><div class="row"><div class="t grow">#'+x.id+' '+esc(x.equip_label)+'</div><span class="pill '+(x.status==='closed'?'grn':x.status==='waiting'?'yel':'red')+'">'+(x.status==='closed'?'رجع للخدمة':x.status==='waiting'?'مستمر':'مفتوح')+'</span></div><div class="s">'+(x.external?'خارج الإرادة · ':'')+esc(x.desc)+'</div><div class="s">من '+CORE.fmtDT(x.stop_at)+(x.return_at?' إلى '+CORE.fmtDT(x.return_at):'')+' · المدة '+CORE.fmtDur(dur)+(x.found?' · الإجراء: '+esc(x.found):'')+'</div></div>'; }).join('') : '<div class="ok">لا توقفات ضواغط مسجلة لهذا اليوم ✅</div>';
-  h+='<div class="note" style="margin:6px 0">البلاغات اللى اتعملت من زر «بلاغ عطل» بتظهر هنا تلقائياً. لو فيه توقف ما اتبلغش فى البرنامج (الصيانة عرفت بالتليفون أو وقّفوه بنفسهم) سجّله هنا:</div><button type="button" class="btn sec sm" onclick="compStopForm()">+ إضافة توقف لم يُبلَّغ</button><div id="cs-form"></div></div>';
+  h+= list.length ? list.map(function(x){ var dur=CORE.minutesBetween(x.stop_at, x.return_at||nowLocalIso()); return '<div class="item '+(x.status==='closed'?'':x.station_stopped?'red':'org')+'"><div class="row"><div class="t grow">'+esc(CORE.refOf(x))+'</div><span class="pill '+(x.status==='closed'?'grn':x.status==='waiting'?'yel':'red')+'">'+(x.status==='closed'?'رجع للخدمة':x.status==='waiting'?'مستمر':'مفتوح')+'</span></div><div class="s">'+(x.external?'خارج الإرادة · ':'')+esc(x.desc)+'</div><div class="s">من '+CORE.fmtDT(x.stop_at)+(x.return_at?' إلى '+CORE.fmtDT(x.return_at):'')+' · المدة '+CORE.fmtDur(dur)+(x.found?' · الإجراء: '+esc(x.found):'')+'</div></div>'; }).join('') : '<div class="ok">لا توقفات ضواغط مسجلة لهذا اليوم ✅</div>';
+  h+='<div class="note" style="margin:6px 0">البلاغات اللى اتعملت من زر «بلاغ عطل» بتظهر هنا تلقائياً. لو فيه توقف ما اتبلغش فى البرنامج (الصيانة عرفت بالتليفون أو وقّفوه بنفسهم) سجّله هنا:</div><button type="button" class="btn blk addc" onclick="compStopForm()">➕ إضافة توقف ضاغط / عطل</button><div id="cs-form"></div></div>';
   return h;
 }
 function compStopForm(){
@@ -1306,7 +1314,7 @@ function sendCompStop(){
   var p={ type:'stop_open', code:S.session.code, equip:v('cs-equip'), equip_no:'', reason:'', desc:desc, stop_at:from, return_at:ret, found:v('cs-found'), station_stopped:false, external:$('cs-ext').classList.contains('on'), source:'daily' };
   if(!ret){ var ex=openSameEquip(p.code,p.equip,''); if(ex){ box.innerHTML=dupMsgHTML(ex); return; } }
   if(!oldStopOk(from)) return;
-  busy(true); post(p).then(function(r){ if(r&&r.dup) toast('البلاغ ده متسجل قبل كده #'+r.stop.id, 3500); busy(false); toast('تم التسجيل ✓'); saveDraft(); return api({action:'sup', code:S.session.code, date:dailyDate()}); }).then(function(sp){ S.sup=sp; S.tab='cstop'; render(); }).catch(function(e){ busy(false); box.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
+  busy(true); post(p).then(function(r){ if(r&&r.dup) toast('البلاغ ده متسجل قبل كده: '+CORE.refOf(r.stop), 3500); busy(false); toast('تم التسجيل ✓'); saveDraft(); return api({action:'sup', code:S.session.code, date:dailyDate()}); }).then(function(sp){ S.sup=sp; S.tab='cstop'; render(); }).catch(function(e){ busy(false); box.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
 }
 
 // ── الساعات: ساعات:دقائق أو كسر عشرى (زى الأوفلاين) — تُحفظ دايماً كساعات عشرية ──
@@ -1375,8 +1383,8 @@ function hoseStopsTabHTML(sp, d){
   var cfg=sp.cfg; var total=(d.hoses&&d.hoses.total)||cfg.hoses||6;
   var list=(sp.stopsDay||[]).filter(function(x){ return x.equip==='hose'; });
   var h='<div class="card"><h2>الهوزات <small>يوم '+CORE.dmy(dailyDate())+'</small></h2><label class="f"><span>عدد الهوزات بالمحطة</span><input type="number" id="f-hose-total" min="1" max="30" inputmode="numeric" value="'+total+'"></label>';
-  h+= list.length ? list.map(function(x){ var dur=CORE.minutesBetween(x.stop_at, x.return_at||nowLocalIso()); var open=x.status!=='closed'; return '<div class="item '+(open?'org':'')+'" id="oh-'+x.id+'"><div class="row"><div class="t grow">هوز '+esc(x.equip_no)+' <span class="note">#'+x.id+'</span></div><span class="pill '+(open?'red':'grn')+'">'+(open?'متوقف منذ '+CORE.fmtDur(dur):'رجع للخدمة')+'</span></div><div class="s">تفصيل العطل: '+esc(x.desc)+'</div><div class="s">متوقف من '+CORE.fmtDT(x.stop_at)+(x.return_at?' إلى '+CORE.fmtDT(x.return_at)+' · المدة '+CORE.fmtDur(dur):'')+(x.found?' · الإجراء: '+esc(x.found):'')+'</div>'+(open?'<div class="chips" style="margin-top:6px"><button type="button" class="chip" onclick="this.classList.toggle(\'on\');$(\'ohr-'+x.id+'\').style.display=this.classList.contains(\'on\')?\'block\':\'none\'">✓ رجع للخدمة</button></div><div id="ohr-'+x.id+'" style="display:none;margin-top:6px"><label class="f"><span>وقت الرجوع</span>'+timeFields('oh-ret-'+x.id)+'</label><input type="text" id="oh-found-'+x.id+'"></div>':'')+'</div>'; }).join('') : '<div class="ok">كل الهوزات شغالة ✅</div>';
-  h+='<div class="note" style="margin:6px 0">البلاغات اللى اتعملت من زر «بلاغ عطل» للهوزات بتظهر هنا تلقائياً. هوز متوقف ما اتبلغش؟ سجّله هنا:</div><button type="button" class="btn sec sm" onclick="hoseStopForm()">+ إضافة هوز متوقف</button><div id="hs-form"></div></div>';
+  h+= list.length ? list.map(function(x){ var dur=CORE.minutesBetween(x.stop_at, x.return_at||nowLocalIso()); var open=x.status!=='closed'; return '<div class="item '+(open?'org':'')+'" id="oh-'+x.id+'"><div class="row"><div class="t grow">هوز '+esc(x.equip_no)+' <span class="note">'+esc(CORE.refOf(x))+'</span></div><span class="pill '+(open?'red':'grn')+'">'+(open?'متوقف منذ '+CORE.fmtDur(dur):'رجع للخدمة')+'</span></div><div class="s">تفصيل العطل: '+esc(x.desc)+'</div><div class="s">متوقف من '+CORE.fmtDT(x.stop_at)+(x.return_at?' إلى '+CORE.fmtDT(x.return_at)+' · المدة '+CORE.fmtDur(dur):'')+(x.found?' · الإجراء: '+esc(x.found):'')+'</div>'+(open?'<div class="chips" style="margin-top:6px"><button type="button" class="chip" onclick="this.classList.toggle(\'on\');$(\'ohr-'+x.id+'\').style.display=this.classList.contains(\'on\')?\'block\':\'none\'">✓ رجع للخدمة</button></div><div id="ohr-'+x.id+'" style="display:none;margin-top:6px"><label class="f"><span>وقت الرجوع</span>'+timeFields('oh-ret-'+x.id)+'</label><input type="text" id="oh-found-'+x.id+'"></div>':'')+'</div>'; }).join('') : '<div class="ok">كل الهوزات شغالة ✅</div>';
+  h+='<div class="note" style="margin:6px 0">البلاغات اللى اتعملت من زر «بلاغ عطل» للهوزات بتظهر هنا تلقائياً. هوز متوقف ما اتبلغش؟ سجّله هنا:</div><button type="button" class="btn blk addh" onclick="hoseStopForm()">➕ إضافة هوز متوقف</button><div id="hs-form"></div></div>';
   return h;
 }
 function hoseStopForm(){
@@ -1390,7 +1398,7 @@ function sendHoseStop(){
   var exh=openSameEquip(S.session.code,'hose',no); if(exh){ box.innerHTML=dupMsgHTML(exh); return; }
   if(!oldStopOk(from)) return;
   var p={ type:'stop_open', code:S.session.code, equip:'hose', equip_no:String(no), reason:'', desc:desc, stop_at:from, return_at:ret, found:v('hs-found'), station_stopped:false, external:false, source:'daily' };
-  busy(true); post(p).then(function(r){ if(r&&r.dup) toast('الهوز ده عليه بلاغ #'+r.stop.id, 3500); busy(false); toast('تم التسجيل ✓'); saveDraft(); return api({action:'sup', code:S.session.code, date:dailyDate()}); }).then(function(sp){ S.sup=sp; S.tab='hose'; render(); }).catch(function(e){ busy(false); box.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
+  busy(true); post(p).then(function(r){ if(r&&r.dup) toast('الهوز ده عليه بلاغ: '+CORE.refOf(r.stop), 3500); busy(false); toast('تم التسجيل ✓'); saveDraft(); return api({action:'sup', code:S.session.code, date:dailyDate()}); }).then(function(sp){ S.sup=sp; S.tab='hose'; render(); }).catch(function(e){ busy(false); box.innerHTML='<div class="err">'+esc(e.message)+'</div>'; });
 }
 
 function togglePw(id,btn){ var i=$(id); if(!i) return; if(i.type==='password'){ i.type='text'; btn.textContent='🙈 إخفاء'; } else { i.type='password'; btn.textContent='👁 إظهار'; } }
@@ -1576,7 +1584,7 @@ function loadKpis(){ var mo=v('kpi-month'); S.kpiMonth=mo; busy(true); api({acti
 function kpisHTML(k){
   var h='<div class="card"><div class="grid3"><div class="stat"><div class="v">'+k.faults+'</div><div class="l">بلاغات</div></div><div class="stat '+(k.availability!=null&&k.availability<95?'org':'grn')+'"><div class="v">'+(k.availability==null?'—':k.availability+'%')+'</div><div class="l">Availability إتاحة الضواغط</div></div><div class="stat"><div class="v">'+CORE.fmtDur(k.downtime_min)+'</div><div class="l">إجمالى التوقف</div></div></div><div class="grid3" style="margin-top:8px"><div class="stat"><div class="v">'+CORE.fmtDur(k.mttr_min)+'</div><div class="l">MTTR متوسط زمن الإصلاح</div></div><div class="stat"><div class="v">'+(k.report_delay_min==null?'—':k.report_delay_min+' د')+'</div><div class="l">تأخر البلاغ</div></div><div class="stat"><div class="v">'+k.pf_ok+'/'+k.pf_n+'</div><div class="l">محطات PF سليم</div></div></div><div class="kv" style="margin-top:8px"><span>صيانات مسجلة</span><b>'+k.events+'</b></div></div>';
   if(k.worst.length) h+='<div class="card"><h2>أكثر المحطات توقفاً</h2>'+k.worst.map(function(w){ return '<div class="kv"><span>'+esc(w.station)+'</span><b>'+CORE.fmtDur(w.minutes)+'</b></div>'; }).join('')+'</div>';
-  h+='<div class="card"><h2>سجل البلاغات <small>'+k.stops.length+'</small></h2><div class="row" style="margin-bottom:6px"><button class="btn sm sec" onclick="exportTable(\'kpi-table\',\'بلاغات_'+k.month+'\')">⬇ Excel</button></div><div class="tscroll"><table class="tb" id="kpi-table"><thead><tr><th>#</th><th>المحطة</th><th>المعدة</th><th>السبب</th><th>التوقف</th><th>البلاغ</th><th>الرجوع</th><th>تأخر البلاغ</th><th>زمن الإصلاح</th><th>المدة</th><th>الفنى</th></tr></thead><tbody>'+k.stops.map(function(s){ return '<tr><td>'+s.id+'</td><td class="r">'+esc(STATIONS[s.code]?STATIONS[s.code].name:s.code)+'</td><td class="r">'+esc(s.equip_label)+'</td><td class="r">'+esc(s.reason)+'</td><td>'+CORE.fmtDT(s.stop_at)+'</td><td>'+CORE.fmtDT(s.report_at)+'</td><td>'+CORE.fmtDT(s.return_at)+'</td><td>'+(s.report_delay_min==null?'—':s.report_delay_min+' د')+'</td><td>'+CORE.fmtDur(s.repair_min)+'</td><td>'+CORE.fmtDur(s.duration_min)+'</td><td>'+esc(s.closed_by||'')+'</td></tr>'; }).join('')+'</tbody></table></div></div>';
+  h+='<div class="card"><h2>سجل البلاغات <small>'+k.stops.length+'</small></h2><div class="row" style="margin-bottom:6px"><button class="btn sm sec" onclick="exportTable(\'kpi-table\',\'بلاغات_'+k.month+'\')">⬇ Excel</button></div><div class="tscroll"><table class="tb" id="kpi-table"><thead><tr><th>كود البلاغ</th><th>المحطة</th><th>المعدة</th><th>السبب</th><th>التوقف</th><th>البلاغ</th><th>الرجوع</th><th>تأخر البلاغ</th><th>زمن الإصلاح</th><th>المدة</th><th>الفنى</th></tr></thead><tbody>'+k.stops.map(function(s){ return '<tr><td class="r">'+esc(s.ref||('#'+s.id))+'</td><td class="r">'+esc(STATIONS[s.code]?STATIONS[s.code].name:s.code)+'</td><td class="r">'+esc(s.equip_label)+'</td><td class="r">'+esc(s.reason)+'</td><td>'+CORE.fmtDT(s.stop_at)+'</td><td>'+CORE.fmtDT(s.report_at)+'</td><td>'+CORE.fmtDT(s.return_at)+'</td><td>'+(s.report_delay_min==null?'—':s.report_delay_min+' د')+'</td><td>'+CORE.fmtDur(s.repair_min)+'</td><td>'+CORE.fmtDur(s.duration_min)+'</td><td>'+esc(s.closed_by||'')+'</td></tr>'; }).join('')+'</tbody></table></div></div>';
   return h;
 }
 function settingsTab(){
