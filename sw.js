@@ -1,10 +1,11 @@
-// صيانة الضواغط — Service Worker: الصفحة من الشبكة أولاً (عشان التحديثات توصل فوراً) ونسخة احتياطية للأوفلاين. طلبات السيرفر لا تُخزَّن.
-const CACHE='maint-app-v5';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
-self.addEventListener('install', e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())); });
+// البرنامج الواحد — الصفحة من الشبكة أولاً (التحديثات توصل فوراً) ونسخة احتياطية للأوفلاين. طلبات السيرفر لا تُخزَّن.
+const CACHE='one-app-v1';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./maint/','./maint/index.html'];
+self.addEventListener('install', e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).catch(()=>{}).then(()=>self.skipWaiting())); });
 self.addEventListener('activate', e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
 self.addEventListener('fetch', e=>{
   const u=new URL(e.request.url);
-  if(u.origin!==self.location.origin || e.request.method!=='GET') return; // سيرفر Apps Script وغيره → مباشر
-  e.respondWith(fetch(e.request).then(r=>{ const copy=r.clone(); caches.open(CACHE).then(c=>c.put(e.request, copy)); return r; }).catch(()=>caches.match(e.request).then(m=>m||caches.match('./index.html'))));
+  if(u.origin!==self.location.origin || e.request.method!=='GET') return;
+  e.respondWith(fetch(e.request).then(r=>{ const copy=r.clone(); caches.open(CACHE).then(c=>c.put(e.request, copy)); return r; })
+    .catch(()=>caches.match(e.request).then(m=>m||caches.match(u.pathname.indexOf('/maint/')>=0?'./maint/index.html':'./index.html'))));
 });

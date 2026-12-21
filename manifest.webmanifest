@@ -1,18 +1,33 @@
 {
-  "name": "صيانة الضواغط — محطات المنطقة",
-  "short_name": "صيانة الضواغط",
-  "description": "بيان الصيانة اليومى للضواغط ومتابعة الأعطال والمعايرات — تصميم وتنفيذ : مهندس / محمد أبو النجا",
-  "start_url": "./index.html",
+  "name": "برنامج متابعة وتشغيل المحطات",
+  "short_name": "المحطات",
+  "description": "البيان اليومى والبلاغات والصيانة — منطقة القناة وسيناء — تصميم وتنفيذ : مهندس / محمد أبو النجا",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F1F4F7",
-  "theme_color": "#0369A1",
+  "background_color": "#EEF2F7",
+  "theme_color": "#0D2B4E",
   "dir": "rtl",
   "lang": "ar",
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
