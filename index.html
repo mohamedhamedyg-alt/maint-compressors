@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<script>/* كل طلبات البرنامج بتروح لسيرفر برنامج الصيانة بعلامة app=st */(function(){var EX='https://script.google.com/macros/s/AKfycbxkGmR4ypSTrzIpr7uAHpbNKYjrzKxIqul9Nb6AZy3HIDDx8EuwF1Q7O6BJcRFKSsdXWg/exec';var of=window.fetch.bind(window);window.fetch=function(i,o){try{if(typeof i==='string'&&i.indexOf(EX)===0){var r=i.slice(EX.length);i=EX+(r.charAt(0)==='?'?'?app=st&'+r.slice(1):'?app=st'+r);}}catch(e){}return of(i,o);};})();</script>
+<script>/* كل طلبات البرنامج بتروح لسيرفر برنامج الصيانة بعلامة app=st */(function(){var EX='https://script.google.com/macros/s/AKfycbxkGmR4ypSTrzIpr7uAHpbNKYjrzKxIqul9Nb6AZy3HIDDx8EuwF1Q7O6BJcRFKSsdXWg/exec';var of=window.fetch.bind(window);window.fetch=function(i,o){try{if(typeof i==='string'&&i.indexOf(EX)===0&&!/[?&]app=/.test(i)){var r=i.slice(EX.length);i=EX+(r.charAt(0)==='?'?'?app=st&'+r.slice(1):'?app=st'+r);}}catch(e){}return of(i,o);};})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>البيان اليومى لمحطات منطقة القناة وسيناء</title>
@@ -477,10 +477,6 @@ td.mg-fz2{position:sticky;right:48px;background:#F4F8FC;font-weight:700;text-ali
       <div style="font-size:17px;font-weight:800">📋 البيان اليومى</div>
       <div style="font-size:12px;opacity:.85;margin-top:4px">إدخال بيانات اليوم — المبيعات والكهرباء والمياه والتوقفات</div>
     </div>
-    <div onclick="location.href='./maint/?code='+encodeURIComponent((typeof currentStation!=='undefined'&&currentStation)?currentStation.code:'')" style="background:linear-gradient(135deg,#C2410C,#F97316);color:#fff;border-radius:14px;padding:18px;margin-bottom:12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)">
-      <div style="font-size:17px;font-weight:800">🚨 بلاغات الأعطال والصيانة</div>
-      <div style="font-size:12px;opacity:.85;margin-top:4px">بلاغ عطل ضاغط أو هوز · التوقفات · Hour Meter عداد الساعات — بيتملى منه البيان اليومى لوحده</div>
-    </div>
     <div onclick="openSupSection('fire')" style="background:linear-gradient(135deg,#B91C1C,#DC2626);color:#fff;border-radius:14px;padding:18px;margin-bottom:12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)">
       <div style="font-size:17px;font-weight:800">🧯 منظومة الحريق</div>
       <div style="font-size:12px;opacity:.85;margin-top:4px">بلاغ أسبوعى (الأحد) عن حالة منظومات مكافحة الحريق</div>
@@ -841,12 +837,12 @@ td.mg-fz2{position:sticky;right:48px;background:#F4F8FC;font-weight:700;text-ali
           <div class="validation-msg">إلزامى</div>
         </div>
         <div class="form-group">
-          <label>المحفظة الذكية (جنيه)</label>
+          <label>سمارت غ (جنيه)</label>
           <input type="number" class="form-control" id="f-smart-g" min="0" step="0.01" inputmode="decimal" oninput="checkSalesTotal()" style="direction:ltr">
           <div class="validation-msg">إلزامى</div>
         </div>
         <div class="form-group">
-          <label>سمارت كارجاس (جنيه)</label>
+          <label>سمارت ك (جنيه)</label>
           <input type="number" class="form-control" id="f-smart-k" min="0" step="0.01" inputmode="decimal" oninput="checkSalesTotal()" style="direction:ltr">
           <div class="validation-msg">إلزامى</div>
         </div>
@@ -1103,7 +1099,7 @@ td.mg-fz2{position:sticky;right:48px;background:#F4F8FC;font-weight:700;text-ali
   </div>
   <div class="one-rep-box">
     <div class="one-rep-head"><span>📄 تقرير الواتساب</span><span class="one-rep-btns"><button type="button" id="report-copy-btn" onclick="copyReportText()">📋 نسخ التقرير</button><button type="button" id="report-share-btn" onclick="shareReportText()">📤 إرسال على الواتساب</button></span></div>
-    <div class="one-lock">🔒 الإيداع والسعر والبونات والمحفظة الذكية والسمارت بيتكتبوا فى التقرير ده بس — ما اتبعتوش للسيرفر.</div>
+    <div class="one-lock">🔒 الإيداع والسعر والبونات وسمارت غ وسمارت ك بيتكتبوا فى التقرير ده بس — ما اتبعتوش للسيرفر.</div>
     <textarea id="report-text" readonly></textarea>
   </div>
   <div id="dashboard-capture" style="background:#fff">
@@ -1113,7 +1109,7 @@ td.mg-fz2{position:sticky;right:48px;background:#F4F8FC;font-weight:700;text-ali
       <div style="font-size:14px;font-weight:700;color:#B8D4E8">منطقة القناة وسيناء</div>
       <div style="display:flex;align-items:center;gap:8px">
         <span id="d-cap-credit" dir="rtl" style="display:inline-block;direction:rtl;unicode-bidi:isolate;background:#fff;color:#0D2B4E;font-size:16px;font-weight:800;padding:8px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.2)">تصميم وتنفيذ : مهندس / محمـد أبـو النجـا</span>
-        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V231</span>
+        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V232</span>
       </div>
     </div>
   </div>
@@ -1726,7 +1722,7 @@ const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxkGmR4ypSTrzIpr7
 // تعريفة الكهرباء + سعر الغاز (تُجلب مرة واحدة عند الفتح، افتراضى)
 window.__tariffInd = 2.74;
 window.__tariffCom = 2.79;
-window.__gasPrice = 13;
+window.__gasPrice = 15.5;
 window.__gasBuyPrice = 0;
 function loadTariffSettings(){
   fetch(APPS_SCRIPT_URL+'?action=getTariff')
@@ -1745,7 +1741,7 @@ loadTariffSettings();
 // تسخين السيرفر مبكراً (يقلل بطء أول تحميل — cold start)
 try{ fetch(APPS_SCRIPT_URL+'?action=ping').catch(()=>{}); }catch(e){}
 // ══════════ التحديث التلقائى: النسخ القديمة عند المشرفين تُحدَّث نفسها ══════════
-const APP_BUILD = 231; // ← يرتفع مع كل إصدار جديد من الواجهة
+const APP_BUILD = 232; // ← يرتفع مع كل إصدار جديد من الواجهة
 function pushAppVer(){ // المسؤول (على أحدث نسخة دائماً) يرفع رقم الإصدار على السيرفر تلقائياً
   try{ fetch(APPS_SCRIPT_URL+'?action=setappver&v='+APP_BUILD).catch(()=>{}); }catch(e){}
 }
@@ -2992,7 +2988,7 @@ function checkSalesTotal(){
   if(sandoqHidden)sandoqHidden.value=sandoq;
   const el=document.getElementById('sales-check');
   if(salesIndividual>0&&price>0&&(cash+bonds+sg+sk)>0){
-    // الفعلى = نقدى + بونات + المحفظة الذكية + سمارت كارجاس
+    // الفعلى = نقدى + بونات + سمارت غ + سمارت ك
     // المتوقع = مبيعات الأفراد × السعر (الترك خارج التحقق — مبيعات بلا إيداع)
     const exp=salesIndividual*price, act=cash+bonds+sg+sk, diff=act-exp;
     const DEPOSIT_TOL=2; // أقصى زيادة مسموح بها فى الإيداع عن قيمة المبيعات (جنيه)
@@ -3977,7 +3973,7 @@ async function submitForm(){
     w_fire: parseNum(document.getElementById('f-w-fire')?.value)||0,
   };
 
-  window.__reportPF=(typeof pf==='number'&&pf>0)?pf:null; window.__reportActive=activeComps.slice();
+  window.__reportPF=(typeof pf==='number'&&pf>0)?pf:null; window.__reportActive=activeComps.slice(); try{ payload.maint_d=JSON.stringify(oneMaintDaily()); payload.by=oneSupName()||''; }catch(e){ console.warn('maint_d',e); }
   // بيانات كل ضاغط
   const _ranComps=activeComps.filter(ix=>getH(ix,'tf')>0);
   const _bothRan=_ranComps.length>1;
@@ -8589,8 +8585,8 @@ function buildReportText(){
   var g3=[ isMobile ? '*💰 الإيداع النقدى للمحطة (أفراد + بونات + سمارت)*' : '*💰 الإيداع والبونات والسمارت*',
     'الإيداع النقدى: '+di('f-cash')+' جنيه',
     'بونات: '+di('f-bonds')+' جنيه',
-    'المحفظة الذكية: '+di('f-smart-g')+' جنيه',
-    'سمارت كارجاس: '+di('f-smart-k')+' جنيه' ];
+    'سمارت غ: '+di('f-smart-g')+' جنيه',
+    'سمارت ك: '+di('f-smart-k')+' جنيه' ];
   P.push(g3);
 
   // ②-Mobile: مبيعات وإيداع السيارة الـ Mobile Station — بلوك مستقل بحسابه الخاص (يظهر فقط لو فيها Mobile Station)
@@ -8601,8 +8597,8 @@ function buildReportText(){
       'مبيعات الأفراد من السيارة الـ Mobile Station (المُباع منها): '+__iso(__dash(mSoldR))+' م³',
       'الإيداع النقدى للسيارة: '+di('f-mobile-cash')+' جنيه',
       'بونات: '+di('f-mobile-bonds')+' جنيه',
-      'المحفظة الذكية: '+di('f-mobile-smart-g')+' جنيه',
-      'سمارت كارجاس: '+di('f-mobile-smart-k')+' جنيه' ]);
+      'سمارت غ: '+di('f-mobile-smart-g')+' جنيه',
+      'سمارت ك: '+di('f-mobile-smart-k')+' جنيه' ]);
   }
 
   // ④ تشغيل الضواغط والحيود
@@ -8731,113 +8727,6 @@ function buildReportText(){
 }
 
 
-// ═══════════════ جسر برنامج الصيانة → الأوفلاين (الإصدار 21) ═══════════════
-// برنامج الصيانة (على نفس موقع GitHub) يحفظ بيان اليوم فى localStorage تحت maint_bridge_v1
-// لو لقينا بيان لنفس المحطة ونفس التاريخ نملأ الأقسام الفنية ونسيب الفلوس للمشرف.
-var BRIDGE_KEY='maint_bridge_v1';
-function bridgeAll(){ try{ return JSON.parse(localStorage.getItem(BRIDGE_KEY)||'{}'); }catch(e){ return {}; } }
-function bridgeFor(code, date){ var st=bridgeAll()[String(code)]; if(!st) return null; if(date) return st[date]||null; var ks=Object.keys(st).sort(); return ks.length? st[ks[ks.length-1]] : null; }
-function bridgeDmy(s){ if(!s) return ''; var p=String(s).split('T'); var d=p[0].split('-'); var t=''; if(p[1]){ var H=+p[1].slice(0,2), M=p[1].slice(3,5); var h=H%12||12; t=' '+h+':'+M+' '+(H>=12?'م':'ص'); } return (+d[2])+'/'+(+d[1])+t; }
-function bSet(id, val, fire){ var el=document.getElementById(id); if(!el) return false; if(val==null||val==='') return false; if(el.tagName==='SELECT'){ var has=Array.prototype.some.call(el.options,function(o){ return o.value===String(val)||o.text===String(val); }); if(!has){ var op=document.createElement('option'); op.value=val; op.text=val; el.appendChild(op); } el.value=val; } else el.value=val; el.classList.add('bridged'); if(fire!==false){ try{ el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){} } return true; }
-function bHM(prefix, idx, hours){ if(hours==null||isNaN(hours)) return; var h=Math.floor(hours), m=Math.round((hours-h)*60); if(m>=60){h++;m-=60;} try{ if(typeof setHMComp==='function') setHMComp(idx,'hm'); }catch(e){} bSet(prefix+'-h-'+idx, h); bSet(prefix+'-m-'+idx, m); }
-function bTime(iso){ if(!iso) return null; var t=String(iso).slice(11,16); if(!t) return null; var H=+t.slice(0,2), M=+t.slice(3,5); var ap=H>=12?'pm':'am'; var h12=H%12; if(h12===0) h12=12; return {h:h12,m:M,a:ap}; }
-function bridgeEnsureBanner(){
-  var fs=document.getElementById('form-screen'); if(!fs) return;
-  if(!document.getElementById('bridge-banner')){ var b=document.createElement('div'); b.id='bridge-banner'; var h=document.createElement('div'); h.id='bridge-hint'; var fd=document.getElementById('f-date'); var card=fd&&fd.closest('.section-card'); var par=card?card.parentNode:fs; var anchor=card||fs.firstChild; par.insertBefore(b, anchor); par.insertBefore(h, anchor); }
-}
-function bridgeCheck(){
-  if(!currentStation) return; bridgeEnsureBanner();
-  var banner=document.getElementById('bridge-banner'), hint=document.getElementById('bridge-hint');
-  var dateEl=document.getElementById('f-date'); var date=dateEl&&dateEl.value;
-  var p=bridgeFor(currentStation.code, date);
-  if(!p){ banner.style.display='none'; var any=bridgeFor(currentStation.code, null); hint.style.display='block'; hint.innerHTML= any ? 'يوجد بيان صيانة لمحطتك بتاريخ '+bridgeDmy(any.date)+' — اختر نفس التاريخ فوق عشان تتملى الأقسام الفنية تلقائياً.' : 'لو دخلت بيان الصيانة الأول من برنامج الصيانة، الأقسام الفنية هنا هتتملى لوحدها.'; return; }
-  hint.style.display='none'; bridgeApply(p);
-}
-function bridgeApply(p){
-  var st=currentStation; if(!st||String(st.code)!==String(p.code)) return;
-  if(p.meter_inner){ var _mi=document.getElementById('meter-inner'); if(_mi && !_mi.checked){ _mi.checked=true; if(typeof toggleMeter==='function') toggleMeter(true); } }
-  var banner=document.getElementById('bridge-banner');
-  // التاريخ
-  var dateEl=document.getElementById('f-date'); if(dateEl && !dateEl.value){ dateEl.value=p.date; try{ dateEl.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){} }
-  // اختيار الضواغط الشغالة
-  var act=(p.active||[]).slice(); if(!act.length) act=[0];
-  if(st.comps.length>1){ var btns=document.getElementById('comp-selector-btns'); if(btns&&btns.children.length){ if(act.length>=2) btns.children[btns.children.length-1].click(); else btns.children[act[0]].click(); } }
-  // نملا بعد ما البطاقات تتبنى
-  setTimeout(function(){
-    (p.comps||[]).forEach(function(c, idx){
-      if(act.indexOf(idx)<0) return;
-      bHM('th', idx, c.th); bHM('tf', idx, c.tf);
-      if(c.starts!=null){ bSet('starts-'+idx, c.starts); bSet('sx-'+idx+'-ss', c.starts); }
-      var modeTxt=function(m){ return m==='change'?'صيانة دورية':m==='fault'?'عطل':'تعويض'; };
-      if(c.oil){ bSet('oil-type-'+idx, c.oil.type); bSet('oil-cons-type-'+idx, modeTxt(c.oil.mode), false); bSet('oil-cons-'+idx, c.oil.cons==null?0:c.oil.cons); bSet('oil-bal-'+idx, c.oil.balance); }
-      if(c.oil2){ bSet('oil2-type-'+idx, c.oil2.type); bSet('oil2-cons-'+idx, c.oil2.cons==null?0:c.oil2.cons); bSet('oil2-bal-'+idx, c.oil2.balance); }
-      if(c.engine_oil){ bSet('goil-type-'+idx, c.engine_oil.type); bSet('goil-cons-type-'+idx, modeTxt(c.engine_oil.mode), false); bSet('goil-cons-'+idx, c.engine_oil.cons==null?0:c.engine_oil.cons); bSet('goil-bal-'+idx, c.engine_oil.balance); }
-      var mm=c.maint||{};
-      if(mm.last_idx!=null) bSet('maint-last-'+idx, String(mm.last_idx), false); if(mm.last_date) bSet('maint-date-'+idx, mm.last_date, false); if(mm.last_hours!=null) bSet('maint-hrs-'+idx, mm.last_hours, false); if(mm.cur!=null) bSet('maint-cur-'+idx, mm.cur, false);
-      if(mm.lube_date) bSet('lube-date-'+idx, mm.lube_date, false); if(mm.lube_hours!=null) bSet('lube-hrs-'+idx, mm.lube_hours, false); if(mm.cur!=null) bSet('lube-cur-'+idx, mm.cur, false);
-      if(mm.engine_last_idx!=null) bSet('gm-last-'+idx, String(mm.engine_last_idx), false); if(mm.engine_date) bSet('gm-date-'+idx, mm.engine_date, false); if(mm.engine_hours!=null) bSet('gm-hrs-'+idx, mm.engine_hours, false); if(mm.engine_cur!=null) bSet('gm-cur-'+idx, mm.engine_cur, false);
-      var m=c.maint||{};
-      if(m.next) bSet('maint-next-'+idx, m.next, false);
-      if(m.remaining!=null) bSet('maint-rem-'+idx, m.remaining<0?('متأخر '+Math.abs(m.remaining)+' ساعة'):m.remaining, false);
-      if(m.lube_remaining!=null) bSet('lube-rem-'+idx, Math.max(0,m.lube_remaining), false);
-      if(m.engine_next) bSet('gm-next-'+idx, m.engine_next, false);
-      if(m.engine_remaining!=null) bSet('gm-rem-'+idx, m.engine_remaining<0?('متأخر '+Math.abs(m.engine_remaining)+' ساعة'):m.engine_remaining, false);
-    });
-    // الضغوط
-    window.__bridgeNet=(p.net_pres!=null?p.net_pres:null);
-    (p.comps||[]).forEach(function(c, idx){ if(act.indexOf(idx)<0 || c.plc_pres==null || c.plc_pres==='') return; var v=parseFloat(c.plc_pres); if(isNaN(v)) return; try{ var mdl=(window.__compModels&&window.__compModels[idx])||''; var cfg=(typeof STAGE_CFG==='function')?STAGE_CFG(mdl):null; if(cfg&&cfg.punit==='psi') v=Math.round(v*14.5038*10)/10; }catch(e){} bSet('sp-'+idx+'-in', v); });
-    // قراءات الضاغط كلها (الضغوط والحرارات والزيت والمياه وأخرى) — متخزنة متري فى برنامج الصيانة وبتتحول لوحدة الموديل هنا
-    (p.comps||[]).forEach(function(c, idx){ var rd=c&&c.readings; if(act.indexOf(idx)<0 || !rd || typeof READINGS_CFG!=='function') return; try{
-      var mdl=(window.__compModels&&window.__compModels[idx])||((st.comps[idx]||{}).model)||''; var R=READINGS_CFG(mdl); var psi=R.punit==='psi', f=R.tunit==='f'; var r1=function(x){ return Math.round(x*10)/10; }, r2=function(x){ return Math.round(x*100)/100; };
-      (R.pres||[]).forEach(function(x){ var v=rd.pres&&rd.pres[x.k]; if(v==null||v==='') return; bSet('sp-'+idx+'-'+x.k, psi?r1(v*14.5038):v); });
-      (R.temp||[]).forEach(function(x){ var v=rd.temp&&rd.temp[x.k]; if(v==null||v==='') return; bSet('st-'+idx+'-'+x.k, f?r1(v*9/5+32):v); });
-      (R.oil||[]).forEach(function(x){ var v=rd.oil&&rd.oil[x.k]; if(v==null||v==='') return; if(x.il&&x.kind==='p') v=r1(v*14.5038); else if(x.il&&x.kind==='t') v=r1(v*9/5+32); bSet('so-'+idx+'-'+x.k, v); });
-      (R.water||[]).forEach(function(x){ var v=rd.water&&rd.water[x.k]; if(v==null||v==='') return; bSet('sw-'+idx+'-'+x.k, v); });
-      (R.other||[]).forEach(function(x){ var v=rd.other&&rd.other[x.k]; if(v==null||v==='') return; bSet('sx-'+idx+'-'+x.k, x.mul?r2(v/x.mul):v); });
-      try{ if(typeof calcStageRatios==='function') calcStageRatios(idx); }catch(e){}
-    }catch(e){ console.warn('bridge readings', e); } });
-    // الكهرباء
-    var ea=(p.elec||{}).a||{}, eb=(p.elec||{}).b||{};
-    var kwhOf=function(m){ if(m.kwh_ind!=null||m.kwh_com!=null) return {ind:m.kwh_ind, com:m.kwh_com}; return {ind:m.kwh, com:null}; };
-    var A=kwhOf(ea); bSet('f-kwh-ind', A.ind==null?'':A.ind); bSet('f-kwh-com', A.com==null?0:A.com); if(ea.kvarh!=null) bSet('f-kvarh', ea.kvarh);
-    if(st.meters2){ var B=kwhOf(eb); bSet('f-kwh-ind-b', B.ind==null?'':B.ind); bSet('f-kwh-com-b', B.com==null?0:B.com); if(eb.kvarh!=null) bSet('f-kvarh-b', eb.kvarh); }
-    // فحص الأمان
-    if(p.safety&&p.safety.last_date){ bSet('f-safety-date', p.safety.last_date, false); try{ calcSafety(p.safety.last_date); }catch(e){} }
-    // التوقفات والهوزات (نمسح القديم ونبنى من البلاغات)
-    var fc=document.getElementById('faults-container'); if(fc) fc.innerHTML='';
-    var hc=document.getElementById('hoses-container'); if(hc) hc.innerHTML='';
-    var stops=p.stops||[]; var hoseStops={};
-    stops.forEach(function(s){
-      if(s.equip==='hose'){ hoseStops[String(s.equip_no)]=s; return; }
-      addFault(); var id=faultCount;
-      var type = s.external ? 'all' : ('c'+(s.equip==='c2'?1:0));
-      bSet('ft-type-'+id, type, false); try{ updateFT(id); }catch(e){}
-      var reasonOpt = s.external ? (((s.reason||'')+(s.desc||'')).indexOf('كهرباء')>=0?'انقطاع الكهرباء':'') : ((s.reason||'')==='صيانة مجدولة'?'صيانة دورية':'عطل');
-      if(reasonOpt) bSet('ft-stop-reason-'+id, reasonOpt, false);
-      var prefix = (s.equip==='c1'||s.equip==='c2'||s.external) ? '' : ((s.equip_label||s.equip)+': ');
-      bSet('ft-reason-'+id, prefix+[s.reason,s.desc].filter(Boolean).join(' — '), false);
-      var f=bTime(s.stop_at), t=bTime(s.return_at);
-      if(f){ bSet('ft-fh-'+id, f.h, false); bSet('ft-fm-'+id, f.m, false); bSet('ft-fa-'+id, f.a, false); }
-      if(t){ bSet('ft-th-'+id, t.h, false); bSet('ft-tm-'+id, t.m, false); bSet('ft-ta-'+id, t.a, false); }
-      try{ calcFD(id); }catch(e){}
-      if(!s.external){
-        if(s.status==='closed'){ try{ setRepairStatus(id,'fixed'); }catch(e){} var mt=[]; if(s.found) mt.push('العطل: '+s.found); if(s.parts) mt.push('القطع: '+s.parts); if(s.closed_by) mt.push('الفنى: '+s.closed_by); bSet('ft-maint-'+id, mt.join(' · '), false); if(f){ bSet('ft-rh1-'+id, f.h, false); bSet('ft-rm1-'+id, f.m, false); bSet('ft-ra1-'+id, f.a, false); } if(t){ bSet('ft-rh2-'+id, t.h, false); bSet('ft-rm2-'+id, t.m, false); bSet('ft-ra2-'+id, t.a, false); } try{ calcRepairDur(id); }catch(e){} }
-        else { try{ setRepairStatus(id,'ongoing'); }catch(e){} bSet('ft-maint-'+id, s.status==='waiting'?('بلاغ '+(s.ref||('#'+s.id))+' مفتوح — ناقص '+(s.waiting_reason||'')):('بلاغ '+(s.ref||('#'+s.id))+' مفتوح — جارى الإصلاح'), false); }
-      }
-    });
-    ((p.hoses&&p.hoses.stopped)||[]).forEach(function(n){ addHose(); var id=hoseCount; bSet('hose-num-'+id, n, false); var hs=hoseStops[String(n)]; var hd=(p.hoses&&p.hoses.desc&&p.hoses.desc[n])||''; var since=(p.hoses&&p.hoses.since&&p.hoses.since[n])||(hs&&hs.stop_at)||''; var sinceTxt=''; if(since){ var mins=Math.round((new Date()-new Date(String(since).replace(' ','T')))/60000); if(!isNaN(mins)&&mins>=0){ var dd=Math.floor(mins/1440), hh=Math.floor((mins%1440)/60); sinceTxt=' — متوقف منذ '+bridgeDmy(since)+' ('+(dd?dd+' يوم ':'')+hh+' س)'; } } bSet('hose-reason-'+id, (hd || (hs?([hs.reason,hs.desc].filter(Boolean).join(' — ')||'متوقف'):'متوقف — راجع البلاغ'))+sinceTxt, false); });
-    try{ updateTotalDT(); }catch(e){}
-    banner.style.display='block';
-    banner.innerHTML='✓ الأقسام الفنية اتملت من برنامج الصيانة — بيان '+bridgeDmy(p.date)+' (حُفظ '+bridgeDmy(p.saved_at)+(p.by?' · '+p.by:'')+')<div class="sub">الساعات والضغوط والكهرباء والزيوت والصيانات والتوقفات جاهزة. راجعها وكمّل المبيعات والإيداع والمياه وابعت البيان — بعدها انسخ تقرير الواتس.</div><button type="button" onclick="bridgeCheck()">↻ إعادة الملء من بيان الصيانة</button>';
-  }, 350);
-}
-// تشغيل الجسر بعد فتح نموذج المحطة وعند تغيير التاريخ
-(function(){
-  var _lf=loadForm; loadForm=function(){ var r=_lf.apply(this,arguments); setTimeout(bridgeCheck, 700); return r; };
-  document.addEventListener('change', function(e){ if(e.target&&e.target.id==='f-date'){ setTimeout(bridgeCheck, 50); } });
-})();
-
-
 // مدة التوقف: ما تتحسبش غير لما البداية والنهاية يتكتبوا (كانت بتعتبر الفاضى 12 بالليل)
 (function(){ if(typeof calcFD!=='function') return; var _fd=calcFD; calcFD=function(id){ var f=document.getElementById('ft-fh-'+id), t=document.getElementById('ft-th-'+id); if(!f||!t||f.value===''||t.value===''){ var el=document.getElementById('ft-dur-'+id); if(el) el.value=''; if(typeof updateTotalDT==='function') updateTotalDT(); return; } return _fd.apply(this, arguments); }; })();
 // ترقيم التوقفات 1، 2، 3 حسب الموجود فعلاً (بعد الإضافة والحذف)
@@ -8854,7 +8743,7 @@ function v233DaysBetween(a,b){ var pa=a.split('-'), pb=b.split('-'); return Math
 function v233Fmt(m){ m=Math.max(0,Math.round(m)); var d=Math.floor(m/1440), h=Math.floor((m%1440)/60), mm=m%60; return (d?d+' يوم ':'')+(h||d?h+' س ':'')+mm+' د'; }
 function v233To24(h,m,a){ var hh=(parseInt(h)||0)%12; if(a==='pm') hh+=12; return hh*60+(parseInt(m)||0); }
 // خانة تاريخ المبيعات: اسم اليوم والتاريخ يوم-شهر-سنة تحتها
-function v233DateHint(){ var e=document.getElementById('f-date'); if(!e) return; var h=document.getElementById('v233-fdate-hint'); if(!h){ h=document.createElement('div'); h.id='v233-fdate-hint'; h.className='v233-day'; e.parentNode.insertBefore(h, e.nextSibling); } if(e.value){ var p=e.value.split('-'); var dd=new Date(+p[0],+p[1]-1,+p[2]); h.textContent='📅 '+V233_DAYS[dd.getDay()]+' '+v233Dmy(e.value); } else h.textContent='اختار تاريخ المبيعات'; 
+function v233DateHint(){ var e=document.getElementById('f-date'); if(!e) return; var h=document.getElementById('v233-fdate-hint'); if(!h){ h=document.createElement('div'); h.id='v233-fdate-hint'; h.className='v233-day'; e.parentNode.insertBefore(h, e.nextSibling); } if(e.value){ var p=e.value.split('-'); var dd=new Date(+p[0],+p[1]-1,+p[2]); h.textContent='📅 '+V233_DAYS[dd.getDay()]+' '+String.fromCharCode(0x2066)+v233Dmy(e.value)+String.fromCharCode(0x2069); } else h.textContent='اختار تاريخ المبيعات'; 
   // التواريخ اللى لسه على الافتراضى تمشى مع تاريخ البيان
   document.querySelectorAll('input[data-v233auto="1"]').forEach(function(x){ x.value=e.value||v233Today(); var id=x.id; if(id.indexOf('ft-fdate-')===0) calcFD(+id.replace('ft-fdate-','')); else if(id.indexOf('hose-date-')===0) v233HoseDur(+id.replace('hose-date-','')); }); }
 document.addEventListener('change', function(ev){ var t=ev.target; if(!t||!t.id) return; if(t.id==='f-date') v233DateHint(); if(t.id.indexOf('ft-fdate-')===0||t.id.indexOf('hose-date-')===0) t.setAttribute('data-v233auto','0'); }, true);
@@ -8903,6 +8792,386 @@ document.addEventListener('input', function(e){ var t=e.target; if(!t||!t.id) re
   if(t.id.indexOf('maint-cur-')===0){ var idx=t.id.replace('maint-cur-',''); var l=document.getElementById('lube-cur-'+idx); if(l && (l.value==='' || l.getAttribute('data-mirror')==='1')){ l.value=t.value; l.setAttribute('data-mirror','1'); if(typeof calcLubeDiff==='function') calcLubeDiff(+idx); } }
   else if(t.id.indexOf('lube-cur-')===0){ t.setAttribute('data-mirror','0'); }
 }, true);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// البرنامج الواحد — بلاغ العطل · التوقفات · البيان اليومى على خطوات · المعايرة الموحّدة
+// ═══════════════════════════════════════════════════════════════════════════
+(function(){ var css=`
+#one-ov{display:none;position:fixed;inset:0;z-index:99990;background:#EEF2F7;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#one-ov .oh{position:sticky;top:0;z-index:2;background:linear-gradient(135deg,#1A4A7A,#2E6BA8);padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#one-ov .oh .tt{flex:1;color:#fff}#one-ov .oh .tt b{display:inline-block;background:#fff;color:#0D2B4E;font-size:15px;font-weight:900;padding:6px 14px;border-radius:10px}
+#one-ov .oh .tt div{font-size:12px;font-weight:800;color:#B8D4E8;margin-top:4px}
+#one-ov .oh .bk{background:linear-gradient(135deg,#C026D3,#DB2777);color:#fff;border:none;border-radius:12px;padding:9px 14px;font-family:Cairo,sans-serif;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 3px 0 #831843}
+#one-ov .ob{max-width:760px;margin:auto;padding:12px 12px 40px}
+.o-card{background:#fff;border-radius:14px;border:1.5px solid #CBD5E1;padding:12px;margin-bottom:10px}
+.o-card h3{margin:0 0 8px;font-size:15.5px;font-weight:900;color:#0D2B4E}
+.o-lbl{display:block;font-size:13px;font-weight:900;color:#0D2B4E;margin:8px 0 4px}
+.o-in{width:100%;box-sizing:border-box;border:2px solid #64748B;border-radius:10px;padding:9px 10px;font-family:Cairo,sans-serif;font-size:15px;font-weight:800;background:#fff;color:#0F172A}
+textarea.o-in{min-height:64px}
+.o-time{display:flex;gap:6px;align-items:center;direction:ltr}.o-time .o-in{text-align:center}.o-time b{font-size:20px}
+.o-time select{width:96px;flex:none;direction:rtl}
+.o-chips{display:flex;flex-wrap:wrap;gap:6px}
+.o-chip{border:2.5px solid #1A4A7A;color:#1A4A7A;background:#fff;border-radius:999px;padding:5px 13px;font-family:Cairo,sans-serif;font-weight:900;font-size:13.5px;cursor:pointer}
+.o-chip.on{background:#1A4A7A;color:#fff}.o-chip.r{border-color:#B91C1C;color:#B91C1C}.o-chip.r.on{background:#B91C1C;color:#fff}
+.o-btn{display:block;width:100%;border:none;border-radius:12px;padding:12px;font-family:Cairo,sans-serif;font-weight:900;font-size:15.5px;color:#fff;cursor:pointer;margin-top:10px}
+.o-blue{background:linear-gradient(180deg,#2E6BA8,#0D2B4E);box-shadow:0 4px 0 #0A1F38}.o-red{background:linear-gradient(180deg,#EF4444,#B91C1C);box-shadow:0 4px 0 #7F1D1D}
+.o-grn{background:linear-gradient(180deg,#22C55E,#15803D);box-shadow:0 4px 0 #14532D}.o-wa{background:#25D366;box-shadow:0 4px 0 #128C7E}
+.o-org{background:linear-gradient(180deg,#F59E0B,#B45309);box-shadow:0 4px 0 #78350F}.o-teal{background:linear-gradient(180deg,#14B8A6,#0F766E);box-shadow:0 4px 0 #134E4A}
+.o-gray{background:#E2E8F0;color:#334155;box-shadow:0 4px 0 #94A3B8}
+.o-row{display:flex;gap:8px}.o-row>*{flex:1}
+.o-err{background:#FEF2F2;border:1.5px solid #FCA5A5;color:#991B1B;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;margin-top:8px}
+.o-ok{background:#ECFDF5;border:1.5px solid #6EE7B7;color:#065F46;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;margin-top:8px;line-height:1.7}
+.o-warn{background:#FFFBEB;border:1.5px solid #FCD34D;color:#92400E;border-radius:10px;padding:8px 10px;font-weight:800;font-size:13px;margin-top:8px;line-height:1.7}
+.o-msg{white-space:pre-wrap;background:#F8FFFB;border:2px solid #0F5132;border-radius:12px;padding:10px;font-size:13.5px;font-weight:700;line-height:1.8;margin-top:8px;direction:rtl}
+.o-stop{background:#fff;border:2.5px solid #F97316;border-radius:14px;padding:10px 12px;margin-bottom:10px;position:relative}
+.o-stop.cl{border-color:#16A34A}.o-stop.wt{border-color:#D97706}.o-stop.ss{border-color:#DC2626}
+.o-stop .ref{font-size:13px;font-weight:900;color:#1E40AF}.o-stop .eq{font-size:15px;font-weight:900;margin:2px 0}.o-stop .ds{font-size:13.5px;font-weight:700;color:#334155}
+.o-stop .tm{font-size:12.5px;font-weight:800;color:#64748B;margin-top:3px;line-height:1.7}
+.o-x{position:absolute;top:-12px;left:-10px;width:36px;height:36px;border-radius:50%;background:#B91C1C;color:#fff;border:3px solid #fff;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #7F1D1D;font-family:Cairo,sans-serif}
+.o-pill{display:inline-block;font-size:12px;font-weight:900;padding:2px 10px;border-radius:999px;margin-inline-start:6px;vertical-align:middle}
+.p-run{background:#FFEDD5;color:#C2410C}.p-cl{background:#DCFCE7;color:#166534}.p-wt{background:#FEF3C7;color:#92400E}.p-ss{background:#FEE2E2;color:#B91C1C}
+.o-sub{border-top:1.5px dashed #CBD5E1;margin-top:9px;padding-top:9px}
+.o-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.o-sum div{border:2px solid;border-radius:12px;padding:7px 3px;text-align:center;font-weight:900;font-size:12px;cursor:pointer}.o-sum b{display:block;font-size:20px}
+.s-ok{background:#DCFCE7;border-color:#16A34A;color:#166534}.s-soon{background:#FFEDD5;border-color:#F97316;color:#C2410C}.s-exp{background:#FEE2E2;border-color:#DC2626;color:#B91C1C}.s-none{background:#F1F5F9;border-color:#94A3B8;color:#475569}
+.o-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.o-tabs button{flex:1 1 30%;border:2px solid #CBD5E1;background:#fff;border-radius:10px;padding:6px 3px;font-family:Cairo,sans-serif;font-weight:900;font-size:12.5px;cursor:pointer;line-height:1.35;color:#0D2B4E}
+.o-tabs button.on{background:#334155;border-color:#334155;color:#fff}.o-tabs i{display:block;font-style:normal;font-size:11px;font-weight:800;opacity:.85}
+.o-unit{display:flex;align-items:center;gap:9px;background:#fff;border:2px solid #CBD5E1;border-inline-start:8px solid #94A3B8;border-radius:12px;padding:8px 10px;margin-bottom:7px;cursor:pointer}
+.o-unit.ok{border-inline-start-color:#16A34A}.o-unit.soon{border-inline-start-color:#F97316}.o-unit.exp{border-inline-start-color:#DC2626}.o-unit.none{border-style:dashed}
+.o-unit .nm{flex:1;font-weight:900;font-size:14px}.o-unit .dt{font-size:12px;font-weight:800;color:#64748B}
+.o-th{width:40px;height:48px;border-radius:6px;object-fit:cover;border:1.5px solid #94A3B8;background:#F1F5F9;flex:none}
+.o-photos{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}.o-photos .ph{position:relative}.o-photos img{width:70px;height:84px;object-fit:cover;border-radius:8px;border:1.5px solid #94A3B8}
+.o-photos .ph button{position:absolute;top:-8px;left:-8px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#B91C1C;color:#fff;font-weight:900;cursor:pointer}
+.o-add{width:70px;height:84px;border:2.5px dashed #0F766E;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#0F766E;cursor:pointer;background:#F0FDFA}
+.o-tbl{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}
+.o-tbl th{background:#334155;color:#fff;padding:7px 5px;font-weight:900}.o-tbl td{border-bottom:1px solid #E2E8F0;padding:7px 5px;font-weight:800;text-align:center}
+.o-tbl td.n{text-align:right;cursor:pointer;color:#1E40AF}.o-tbl tr.exp td.d{color:#B91C1C}.o-tbl tr.soon td.d{color:#C2410C}.o-tbl tr.none td.d{color:#64748B}
+.o-hint{font-size:12.5px;font-weight:700;color:#64748B;line-height:1.7}
+.o-sel{border:2px solid #64748B;border-radius:10px;padding:8px;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;background:#fff;width:100%}
+/* رئيسية المشرف */
+#one-strip{display:flex;gap:6px;margin-bottom:12px}#one-strip div{flex:1;border-radius:12px;padding:8px 6px;text-align:center;font-weight:900;font-size:12.5px;border:2px solid}
+.one-num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.28);align-items:center;justify-content:center;font-size:14px;margin-inline-end:6px;vertical-align:middle}
+.one-bdg{position:absolute;left:12px;top:12px;background:#fff;border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:900}
+/* البيان اليومى على خطوات */
+#one-sbar{display:flex;gap:4px;margin:0 0 12px;position:sticky;top:0;z-index:50;background:#EEF2F7;padding:6px 0}
+#one-sbar button{flex:1;border:2px solid #CBD5E1;background:#fff;color:#64748B;border-radius:10px;padding:6px 2px;font-family:Cairo,sans-serif;font-weight:900;font-size:11px;line-height:1.3;cursor:pointer}
+#one-sbar button b{display:block;font-size:14px}
+#one-sbar button.on{background:#1A4A7A;border-color:#1A4A7A;color:#fff}#one-sbar button.ok{background:#DCFCE7;border-color:#16A34A;color:#166534}#one-sbar button.er{background:#FEE2E2;border-color:#DC2626;color:#B91C1C}
+.one-step{display:none}.one-step.on{display:block}
+.one-nav{display:flex;gap:8px;margin:6px 0 16px}.one-nav button{flex:1}
+.one-ro{position:relative}.one-ro .one-ro-tag{display:block;background:#EFF6FF;color:#1E40AF;font-weight:900;font-size:12.5px;padding:6px 10px;border-radius:9px;margin-bottom:6px}
+.one-ro input,.one-ro select,.one-ro textarea,.one-ro button,.one-ro .rep-btn{pointer-events:none}
+.one-ro input,.one-ro select,.one-ro textarea{background:#F8FAFC!important}
+`; var st=document.createElement('style'); st.id='one-flow-css'; st.textContent=css; document.head.appendChild(st); })();
+
+// ── أدوات ──
+function oneEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function onePad(n){ return (n<10?'0':'')+n; }
+function oneToday(){ var t=new Date(); return t.getFullYear()+'-'+onePad(t.getMonth()+1)+'-'+onePad(t.getDate()); }
+function oneDmy(s){ if(!s) return ''; var p=String(s).slice(0,10).split('-'); return p.length===3? p[2]+'-'+p[1]+'-'+p[0] : String(s); }
+function oneLtr(s){ return '<span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+oneEsc(s)+'</span>'; }
+function oneT12(iso){ if(!iso||String(iso).length<16) return ''; var H=+String(iso).slice(11,13), M=String(iso).slice(14,16); var h=H%12||12; return h+':'+M+' '+(H>=12?'م':'ص'); }
+function oneDT(iso){ return iso? oneDmy(iso)+' الساعة '+oneT12(iso) : '—'; }
+function oneMins(a,b){ var x=new Date(String(a).replace(' ','T')), y=b?new Date(String(b).replace(' ','T')):new Date(); return Math.round((y-x)/60000); }
+function oneDur(m){ if(m==null||isNaN(m)) return '—'; m=Math.max(0,m); var d=Math.floor(m/1440), h=Math.floor((m%1440)/60), mm=m%60; return (d?d+' يوم ':'')+(h||d?h+' س ':'')+mm+' د'; }
+function oneSupName(){ try{ return localStorage.getItem('one_sup_name')||''; }catch(e){ return ''; } }
+function oneSetSupName(n){ try{ if(n) localStorage.setItem('one_sup_name', n); }catch(e){} }
+function oneApiM(params){ var q=Object.keys(params).map(function(k){ return k+'='+encodeURIComponent(params[k]); }).join('&'); return fetch(APPS_SCRIPT_URL+'?app=m&'+q).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.error) throw new Error(j.error); return j; }); }
+function onePostM(body){ body.by=body.by||oneSupName()||''; return fetch(APPS_SCRIPT_URL+'?app=m',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.error) throw new Error(j.error); return j; }); }
+function oneApiS(params){ var q=Object.keys(params).map(function(k){ return k+'='+encodeURIComponent(params[k]); }).join('&'); return fetch(APPS_SCRIPT_URL+'?app=st&'+q).then(function(r){ return r.json(); }); }
+function onePostS(body){ return fetch(APPS_SCRIPT_URL+'?app=st',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
+function oneTimeHTML(pre, iso){ var H=null, M=''; if(iso&&String(iso).length>=16){ H=+String(iso).slice(11,13); M=String(+String(iso).slice(14,16)); } var h=H==null?'':String(H%12||12); var pm=H!=null&&H>=12;
+  return '<div class="o-time"><input class="o-in" type="number" inputmode="numeric" min="1" max="12" id="'+pre+'-h" value="'+h+'"><b>:</b><input class="o-in" type="number" inputmode="numeric" min="0" max="59" id="'+pre+'-m" value="'+M+'"><select class="o-in" id="'+pre+'-a"><option value="am"'+(pm?'':' selected')+'>صباحاً</option><option value="pm"'+(pm?' selected':'')+'>مساءً</option></select></div><div class="o-hint" style="text-align:center">الساعة يساراً · الدقيقة يميناً</div>'; }
+function oneReadTime(pre, date){ var h=document.getElementById(pre+'-h').value, m=document.getElementById(pre+'-m').value, a=document.getElementById(pre+'-a').value; if(h===''||!date) return ''; var H=(parseInt(h,10)||0)%12; if(a==='pm') H+=12; var M=parseInt(m||'0',10)||0; if(M>59) M=59; return date+'T'+onePad(H)+':'+onePad(M); }
+function oneNowIso(){ var t=new Date(); return oneToday()+'T'+onePad(t.getHours())+':'+onePad(t.getMinutes()); }
+function oneShareBlock(text, id){ id=id||('m'+Date.now()); return '<div class="o-msg" id="'+id+'">'+oneEsc(text)+'</div><div class="o-row"><button class="o-btn o-grn" onclick="oneCopy(\''+id+'\',this)">📋 نسخ الرسالة</button><button class="o-btn o-wa" onclick="oneShare(\''+id+'\')">📤 إرسال على الواتساب</button></div>'; }
+function oneCopy(id, btn){ var t=(document.getElementById(id)||{}).textContent||''; var done=function(){ if(btn){ var o=btn.textContent; btn.textContent='✅ تم النسخ'; setTimeout(function(){ btn.textContent=o; },2000); } };
+  var legacy=function(){ var ta=document.createElement('textarea'); ta.value=t; ta.style.cssText='position:fixed;top:0;right:0;opacity:.01;font-size:16px'; document.body.appendChild(ta); ta.focus(); ta.select(); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); if(ok) done(); else alert('تعذّر النسخ التلقائى — اضغط مطولاً على النص واختر «نسخ»، أو استخدم زر الواتساب.'); };
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(done).catch(legacy); else legacy(); }
+function oneShare(id){ var t=(document.getElementById(id)||{}).textContent||''; if(navigator.share){ navigator.share({text:t}).catch(function(e){ if(e&&e.name==='AbortError') return; location.href='whatsapp://send?text='+encodeURIComponent(t); }); } else location.href='whatsapp://send?text='+encodeURIComponent(t); }
+
+// ── شاشة فوق البرنامج (مع زر الرجوع فى الموبايل) ──
+var ONE_OV_STACK=[];
+function oneOv(title, sub, html, onBack){
+  var ov=document.getElementById('one-ov'); if(!ov){ ov=document.createElement('div'); ov.id='one-ov'; document.body.appendChild(ov); }
+  ov.innerHTML='<div class="oh"><div class="tt"><b>'+oneEsc(title)+'</b><div>'+oneEsc(sub||'')+'</div></div><button class="bk" onclick="oneOvBack()">⬅ رجوع</button></div><div class="ob" id="one-ob">'+html+'</div>';
+  if(ov.style.display!=='block'){ ov.style.display='block'; document.body.style.overflow='hidden'; ONE_OV_STACK=[]; try{ history.pushState({oneOv:1}, ''); }catch(e){} }
+  ov.scrollTop=0; if(onBack) ONE_OV_STACK.push(onBack);
+}
+function oneOvBack(){ if(ONE_OV_STACK.length){ var cb=ONE_OV_STACK.pop(); cb(); return; } oneOvClose(); }
+function oneOvClose(fromPop){ var ov=document.getElementById('one-ov'); if(!ov||ov.style.display!=='block') return; ov.style.display='none'; ov.innerHTML=''; document.body.style.overflow=''; ONE_OV_STACK=[]; if(!fromPop){ try{ if(history.state&&history.state.oneOv) history.back(); }catch(e){} } try{ oneAfterOv(); }catch(e){} }
+window.addEventListener('popstate', function(){ var ov=document.getElementById('one-ov'); if(ov&&ov.style.display==='block') oneOvClose(true); });
+function oneAfterOv(){ try{ oneHubRefresh(); }catch(e){} var tab=document.getElementById('tab-daily'); if(tab&&tab.classList.contains('active')&&document.getElementById('sup-tabs-area')&&document.getElementById('sup-tabs-area').style.display!=='none'){ try{ oneDailyStops(); }catch(e){} } }
+
+// ═══════════ 🚨 بلاغ عطل ═══════════
+var ONE_REASONS_C=['عطل ميكانيكى','عطل كهربائى','تسرب زيت','تسرب غاز','ارتفاع درجة الحرارة','ارتفاع ضغط مرحلة','انخفاض ضغط الدخول','عطل لوحة التحكم PLC','عطل حساس','عطل مروحة التبريد','عطل المحرك','صيانة مجدولة','أخرى'];
+var ONE_REASONS_H=['كسر / تسرب بالهوز','عطل المسدس','عطل الديسبنسر','عطل العداد','أخرى'];
+var ONE_REASONS_X=['انقطاع التغذية الكهربائية','انقطاع الغاز من الشبكة','تفريغ بنزين','غلق الشارع الرئيسى','حفر أمام المحطة'];
+var ONE_F={};
+function oneFaultOpen(pre){ var st=currentStation; if(!st) return; pre=pre||{}; var _back=pre.fromStops?function(){ oneStopsOpen(); }:null; ONE_F={ equip:pre.equip||'c1', reason:'', no:pre.no||'' };
+  var eqs=[['c1','ضاغط 1']]; if(st.comps&&st.comps.length>1) eqs.push(['c2','ضاغط 2']); eqs.push(['hose','هوز']); eqs.push(['ext','المحطة بالكامل (خارج الإرادة)']);
+  var h='<div class="o-card"><h3>بيانات العطل</h3><label class="o-lbl">المعدة</label><div class="o-chips" id="of-eq">'+eqs.map(function(e){ return '<button class="o-chip r'+(ONE_F.equip===e[0]?' on':'')+'" data-k="'+e[0]+'" onclick="oneFaultEq(\''+e[0]+'\')">'+e[1]+'</button>'; }).join('')+'</div>'+
+    '<div id="of-hose" style="display:'+(ONE_F.equip==='hose'?'block':'none')+'"><label class="o-lbl">رقم الهوز</label><input class="o-in" type="number" inputmode="numeric" min="1" max="30" id="of-no" value="'+oneEsc(ONE_F.no)+'"></div>'+
+    '<label class="o-lbl">سبب التوقف</label><div class="o-chips" id="of-rs"></div>'+
+    '<label class="o-lbl">وصف العطل</label><textarea class="o-in" id="of-desc"></textarea>'+
+    '<div class="o-row"><div><label class="o-lbl">تاريخ التوقف</label><input class="o-in" type="date" id="of-date" value="'+oneToday()+'" max="'+oneToday()+'"></div></div>'+
+    '<label class="o-lbl">وقت التوقف</label>'+oneTimeHTML('of-t', oneNowIso())+
+    '<label class="o-lbl">اسم المُبلِّغ</label><input class="o-in" type="text" id="of-by" value="'+oneEsc(oneSupName())+'">'+
+    '<div id="of-note"></div><div id="of-err"></div><button class="o-btn o-red" id="of-send" onclick="oneFaultSend()">🚨 إرسال البلاغ</button></div>';
+  oneOv('🚨 بلاغ عطل', st.name+' — '+oneDmy(oneToday()), h, _back); oneFaultEq(ONE_F.equip); }
+function oneFaultEq(k){ ONE_F.equip=k; ONE_F.reason=''; document.querySelectorAll('#of-eq .o-chip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-k')===k); }); document.getElementById('of-hose').style.display=k==='hose'?'block':'none';
+  var list=k==='hose'?ONE_REASONS_H:(k==='ext'?ONE_REASONS_X:ONE_REASONS_C); document.getElementById('of-rs').innerHTML=list.map(function(r){ return '<button class="o-chip" data-r="'+oneEsc(r)+'" onclick="oneFaultRs(this)">'+oneEsc(r)+'</button>'; }).join('');
+  var st=currentStation; var note=document.getElementById('of-note'); note.innerHTML = (k==='c1'||k==='c2') && st.comps.length===1 ? '<div class="o-warn">⚠ المحطة بها ضاغط واحد — سيتم تسجيل المحطة «متوقفة» حتى عودة الضاغط للخدمة.</div>' : (k==='ext'?'<div class="o-warn">توقف خارج عن الإرادة — لا يُحتسب ضمن أعطال المعدات.</div>':''); }
+function oneFaultRs(b){ ONE_F.reason=b.getAttribute('data-r'); document.querySelectorAll('#of-rs .o-chip').forEach(function(x){ x.classList.toggle('on', x===b); }); }
+function oneFaultSend(){ var st=currentStation; var err=document.getElementById('of-err'); err.innerHTML=''; var k=ONE_F.equip; var desc=document.getElementById('of-desc').value.trim(); var date=document.getElementById('of-date').value; var at=oneReadTime('of-t', date); var by=document.getElementById('of-by').value.trim(); var no=(document.getElementById('of-no')||{}).value||'';
+  if(k==='hose' && !(parseInt(no,10)>0)){ err.innerHTML='<div class="o-err">أدخل رقم الهوز</div>'; return; }
+  if(!ONE_F.reason){ err.innerHTML='<div class="o-err">اختر سبب التوقف</div>'; return; }
+  if(!desc){ err.innerHTML='<div class="o-err">أدخل وصف العطل</div>'; return; }
+  if(!at){ err.innerHTML='<div class="o-err">حدد وقت التوقف</div>'; return; }
+  if(oneMins(oneNowIso(), at)>5){ err.innerHTML='<div class="o-err">وقت التوقف لا يمكن أن يكون فى المستقبل</div>'; return; }
+  if(!by){ err.innerHTML='<div class="o-err">أدخل اسم المُبلِّغ</div>'; return; } oneSetSupName(by);
+  if(k!=='hose' && k!=='ext' && /هوز|خرطوم|مسدس/.test(desc) && !confirm('الوصف يذكر «هوز» بينما المعدة المختارة ضاغط.\nلو العطل فى هوز اضغط «إلغاء» واختر «هوز».\nهل العطل فى الضاغط فعلاً؟')) return;
+  var p={ type:'stop_open', code:String(st.code), equip:k==='ext'?'c1':k, equip_no:k==='hose'?String(parseInt(no,10)):'', reason:ONE_F.reason+(k==='ext'?' (خارج الإرادة)':''), desc:desc, stop_at:at, external:k==='ext', station_stopped:k==='ext', by:by, source:'البرنامج الواحد' };
+  var b=document.getElementById('of-send'); b.disabled=true; b.textContent='⏳ جارٍ الإرسال...';
+  onePostM(p).then(function(r){ var s=r.stop||{}; var head=r.dup? '<div class="o-warn">⚠ يوجد بلاغ مفتوح بالفعل على نفس المعدة — لم يُسجَّل بلاغ جديد:<br><b>'+oneEsc(s.ref||('#'+s.id))+'</b></div>' : '<div class="o-ok">✓ تم تسجيل البلاغ<br><b>'+oneEsc(s.ref||'')+'</b><br>وقت التوقف: '+oneDT(s.stop_at)+'</div>';
+    document.getElementById('one-ob').innerHTML='<div class="o-card">'+head+(r.text?oneShareBlock(r.text,'of-msg'):'')+'<div class="o-hint" style="margin-top:8px">أرسل الرسالة لمجموعة الصيانة. عند عودة المعدة للخدمة سجّل ذلك من «⏱ التوقفات».</div><button class="o-btn o-gray" onclick="oneOvBack()">↩ رجوع</button></div>'; ONE_STOPS_CACHE=null; })
+  .catch(function(e){ b.disabled=false; b.textContent='🚨 إرسال البلاغ'; err.innerHTML='<div class="o-err">تعذّر الإرسال: '+oneEsc(e.message)+'</div>'; }); }
+
+// ═══════════ ⏱ التوقفات ═══════════
+var ONE_STOPS_CACHE=null, ONE_STOPS_TAB='run';
+function oneLoadStops(force){ var st=currentStation; if(!st) return Promise.resolve([]); if(ONE_STOPS_CACHE&&!force&&ONE_STOPS_CACHE.code===st.code&&(Date.now()-ONE_STOPS_CACHE.at)<20000) return Promise.resolve(ONE_STOPS_CACHE.list);
+  return oneApiM({action:'stops', code:st.code}).then(function(l){ l=Array.isArray(l)?l:[]; ONE_STOPS_CACHE={code:st.code, at:Date.now(), list:l}; return l; }); }
+function oneStatusPill(s){ if(s.status==='closed') return '<span class="o-pill p-cl">عاد للخدمة</span>'; if(s.status==='waiting') return '<span class="o-pill p-wt">منتظر قطع غيار</span>'; if(s.station_stopped) return '<span class="o-pill p-ss">المحطة متوقفة</span>'; return '<span class="o-pill p-run">جارٍ</span>'; }
+function onePartsHTML(s){ var pl=[]; try{ pl=JSON.parse(s.wait_parts||'[]'); }catch(e){} if(!pl.length) return s.status==='waiting'&&s.waiting_note?'<div class="o-warn" style="margin-top:6px">⏳ '+oneEsc(s.waiting_note)+'</div>':'';
+  return '<div class="o-warn" style="margin-top:6px">⏳ قطع الغيار المطلوبة:<br>'+pl.map(function(p){ return '• '+oneEsc(p.name)+' × '+oneEsc(p.qty||1)+(p.pno?' · P.No '+oneLtr(p.pno):'')+(p.stock?' · Stock Code '+oneLtr(p.stock):''); }).join('<br>')+'</div>'; }
+function oneStopCard(s){ var cls=s.status==='closed'?'cl':(s.status==='waiting'?'wt':(s.station_stopped?'ss':'')); var dur=oneMins(s.stop_at, s.return_at||null);
+  return '<div class="o-stop '+cls+'" id="os-'+s.id+'"><button class="o-x" title="حذف" onclick="oneStopDelAsk('+s.id+')">✕</button><div class="ref">'+oneEsc(s.ref||('#'+s.id))+'</div><div class="eq">'+oneEsc(s.equip_label||'')+oneStatusPill(s)+'</div><div class="ds">'+oneEsc([s.reason,s.desc].filter(Boolean).join(' — '))+'</div>'+
+    '<div class="tm">التوقف: '+oneDT(s.stop_at)+(s.return_at?'<br>العودة للخدمة: '+oneDT(s.return_at):'')+'<br>المدة: '+oneDur(dur)+(s.status!=='closed'?' (حتى الآن)':'')+'</div>'+(s.found?'<div class="tm">الإجراء المتخذ: '+oneEsc(s.found)+(s.parts?' · القطع: '+oneEsc(s.parts):'')+'</div>':'')+onePartsHTML(s)+
+    (s.status!=='closed'?'<div class="o-row"><button class="o-btn o-grn" style="font-size:14px;padding:9px" onclick="oneStopClose('+s.id+')">✓ تسجيل العودة للخدمة</button><button class="o-btn o-gray" style="font-size:14px;padding:9px" onclick="oneStopEdit('+s.id+')">✏️ تعديل</button></div>':'<div class="o-row"><button class="o-btn o-gray" style="font-size:14px;padding:9px" onclick="oneStopEdit('+s.id+')">✏️ تعديل</button></div>')+'<div id="osf-'+s.id+'"></div></div>'; }
+function oneStopsOpen(){ var st=currentStation; if(!st) return; oneOv('⏱ التوقفات', st.name, '<div class="o-card" style="text-align:center">⏳ جارٍ التحميل...</div>'); oneStopsRender(true); }
+function oneStopsRender(force){ oneLoadStops(force).then(function(all){ var ob=document.getElementById('one-ob'); if(!ob) return; var today=oneToday();
+  var run=all.filter(function(s){ return s.status!=='closed'; }), cl=all.filter(function(s){ return s.status==='closed' && String(s.return_at||'').slice(0,10)===today; });
+  var tabs=[['run','الجارية',run.length],['cl','المغلقة اليوم',cl.length],['all','آخر 30 يوم',null]];
+  var list= ONE_STOPS_TAB==='run'?run : ONE_STOPS_TAB==='cl'?cl : all.filter(function(s){ return oneMins(s.stop_at)<=43200; }).slice().reverse();
+  ob.innerHTML='<div class="o-chips" style="margin-bottom:10px">'+tabs.map(function(t){ return '<button class="o-chip'+(ONE_STOPS_TAB===t[0]?' on':'')+'" onclick="ONE_STOPS_TAB=\''+t[0]+'\';oneStopsRender()">'+t[1]+(t[2]!=null?' ('+t[2]+')':'')+'</button>'; }).join('')+'</div>'+
+    (list.length? list.map(oneStopCard).join('') : '<div class="o-card o-ok" style="text-align:center">لا توجد توقفات '+(ONE_STOPS_TAB==='run'?'جارية':'')+' ✓</div>')+
+    '<button class="o-btn o-red" onclick="oneFaultOpen({fromStops:1})">🚨 بلاغ عطل جديد</button>'; })
+  .catch(function(e){ var ob=document.getElementById('one-ob'); if(ob) ob.innerHTML='<div class="o-err">تعذّر التحميل: '+oneEsc(e.message)+'</div><button class="o-btn o-blue" onclick="oneStopsRender(true)">↻ إعادة المحاولة</button>'; }); }
+function oneFindStop(id){ return ((ONE_STOPS_CACHE&&ONE_STOPS_CACHE.list)||[]).filter(function(s){ return +s.id===+id; })[0]; }
+function oneStopClose(id){ var s=oneFindStop(id)||{}; document.getElementById('osf-'+id).innerHTML='<div class="o-sub"><label class="o-lbl">تاريخ العودة للخدمة</label><input class="o-in" type="date" id="oc-date-'+id+'" value="'+oneToday()+'" max="'+oneToday()+'"><label class="o-lbl">وقت العودة للخدمة</label>'+oneTimeHTML('oc-t-'+id, oneNowIso())+'<label class="o-lbl">الإجراء المتخذ</label><input class="o-in" type="text" id="oc-f-'+id+'" value="'+oneEsc(s.found||'')+'"><div id="oc-e-'+id+'"></div><button class="o-btn o-grn" onclick="oneStopCloseSend('+id+')">تأكيد العودة للخدمة</button></div>'; }
+function oneStopCloseSend(id){ var s=oneFindStop(id)||{}; var e=document.getElementById('oc-e-'+id); var at=oneReadTime('oc-t-'+id, document.getElementById('oc-date-'+id).value); var f=document.getElementById('oc-f-'+id).value.trim();
+  if(!at){ e.innerHTML='<div class="o-err">حدد وقت العودة للخدمة</div>'; return; } if(oneMins(oneNowIso(), at)>5){ e.innerHTML='<div class="o-err">الوقت لا يمكن أن يكون فى المستقبل</div>'; return; } if(s.stop_at && at<=String(s.stop_at).slice(0,16)){ e.innerHTML='<div class="o-err">وقت العودة يجب أن يكون بعد وقت التوقف</div>'; return; } if(f.length<3){ e.innerHTML='<div class="o-err">أدخل الإجراء المتخذ</div>'; return; }
+  e.innerHTML='<div class="o-hint">⏳ جارٍ الحفظ...</div>'; onePostM({type:'stop_close', id:id, return_at:at, found:f, parts:s.parts||''}).then(function(r){ ONE_STOPS_CACHE=null; document.getElementById('osf-'+id).innerHTML='<div class="o-ok">✓ تم تسجيل العودة للخدمة — مدة التوقف '+oneDur(oneMins(s.stop_at, at))+'</div>'+(r.text?oneShareBlock(r.text,'oc-msg-'+id):''); }).catch(function(x){ e.innerHTML='<div class="o-err">'+oneEsc(x.message)+'</div>'; }); }
+function oneStopEdit(id){ var s=oneFindStop(id)||{}; var d=String(s.stop_at||'').slice(0,10)||oneToday(); document.getElementById('osf-'+id).innerHTML='<div class="o-sub"><label class="o-lbl">وصف العطل</label><textarea class="o-in" id="oe-d-'+id+'">'+oneEsc(s.desc||'')+'</textarea><label class="o-lbl">تاريخ التوقف</label><input class="o-in" type="date" id="oe-date-'+id+'" value="'+d+'" max="'+oneToday()+'"><label class="o-lbl">وقت التوقف</label>'+oneTimeHTML('oe-t-'+id, s.stop_at)+'<div id="oe-e-'+id+'"></div><div class="o-row"><button class="o-btn o-blue" onclick="oneStopEditSend('+id+')">حفظ التعديل</button><button class="o-btn o-gray" onclick="document.getElementById(\'osf-'+id+'\').innerHTML=\'\'">إلغاء</button></div></div>'; }
+function oneStopEditSend(id){ var e=document.getElementById('oe-e-'+id); var at=oneReadTime('oe-t-'+id, document.getElementById('oe-date-'+id).value); var d=document.getElementById('oe-d-'+id).value.trim(); if(!d){ e.innerHTML='<div class="o-err">أدخل وصف العطل</div>'; return; } if(!at){ e.innerHTML='<div class="o-err">حدد وقت التوقف</div>'; return; }
+  e.innerHTML='<div class="o-hint">⏳ جارٍ الحفظ...</div>'; onePostM({type:'stop_edit', id:id, code:String(currentStation.code), desc:d, stop_at:at}).then(function(){ ONE_STOPS_CACHE=null; oneStopsRender(true); }).catch(function(x){ e.innerHTML='<div class="o-err">'+oneEsc(x.message)+'</div>'; }); }
+function oneStopDelAsk(id){ var s=oneFindStop(id)||{}; document.getElementById('osf-'+id).innerHTML='<div class="o-sub" style="border-color:#FCA5A5"><div style="font-weight:900;color:#B91C1C;font-size:15px">حذف البلاغ؟</div><div class="o-hint">'+oneEsc(s.ref||'')+' — '+oneEsc(s.desc||'')+'<br>يُحذف البلاغ من القوائم ومن حساب مدد التوقف، ويبقى مسجَّلاً فى الشيت بحالة «محذوف».</div><div class="o-row"><button class="o-btn o-red" onclick="oneStopDelSend('+id+')">نعم، احذف</button><button class="o-btn o-gray" onclick="document.getElementById(\'osf-'+id+'\').innerHTML=\'\'">لا</button></div></div>'; }
+function oneStopDelSend(id){ var box=document.getElementById('os-'+id); onePostM({type:'stop_delete', id:id, code:String(currentStation.code)}).then(function(){ ONE_STOPS_CACHE=null; if(box){ box.style.transition='opacity .25s'; box.style.opacity='0'; setTimeout(function(){ oneStopsRender(true); }, 260); } }).catch(function(x){ var f=document.getElementById('osf-'+id); if(f) f.innerHTML='<div class="o-err">'+oneEsc(x.message)+'</div>'; }); }
+
+// ═══════════ رئيسية المشرف ═══════════
+function oneHubDecorate(){ var hub=document.getElementById('sup-hub'); if(!hub||hub.getAttribute('data-one')) return; hub.setAttribute('data-one','1');
+  var daily=hub.querySelector('[onclick="openSupSection(\'daily\')"]'); if(!daily) return; daily.style.position='relative';
+  var t=daily.querySelector('div'); if(t) t.innerHTML='<span class="one-num">1</span>📋 البيان اليومى'; var d2=daily.querySelectorAll('div')[1]; if(d2) d2.textContent='يُعدّ مرة واحدة فى نهاية اليوم — المبيعات والإيداع والضواغط والقراءات والكهرباء والمياه، والأعطال تُدرج تلقائياً من البلاغات';
+  var bd=document.createElement('span'); bd.className='one-bdg'; bd.id='one-bdg-daily'; bd.style.display='none'; daily.appendChild(bd);
+  var mk=function(html){ var x=document.createElement('div'); x.innerHTML=html; return x.firstChild; };
+  var f=mk('<div onclick="oneFaultOpen()" style="position:relative;background:linear-gradient(135deg,#B91C1C,#F97316);color:#fff;border-radius:14px;padding:18px;margin-bottom:12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)"><div style="font-size:17px;font-weight:800"><span class="one-num">2</span>🚨 بلاغ عطل</div><div style="font-size:12px;opacity:.9;margin-top:4px">يُسجَّل وقت حدوث العطل — ضاغط أو هوز — مع رسالة واتساب جاهزة لإدارة الصيانة</div></div>');
+  var s=mk('<div onclick="oneStopsOpen()" style="position:relative;background:linear-gradient(135deg,#C2410C,#F59E0B);color:#fff;border-radius:14px;padding:18px;margin-bottom:12px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)"><span class="one-bdg" id="one-bdg-stops" style="display:none;color:#B91C1C"></span><div style="font-size:17px;font-weight:800"><span class="one-num">3</span>⏱ التوقفات</div><div style="font-size:12px;opacity:.9;margin-top:4px">التوقفات الجارية · تسجيل العودة للخدمة · التعديل · الحذف</div></div>');
+  daily.parentNode.insertBefore(s, daily.nextSibling); daily.parentNode.insertBefore(f, daily.nextSibling);
+  var strip=mk('<div id="one-strip"><div id="one-st-daily" style="background:#FEF3C7;border-color:#F59E0B;color:#92400E">📋 بيان اليوم: …</div><div id="one-st-stops" style="background:#F1F5F9;border-color:#94A3B8;color:#475569">⏱ التوقفات: …</div></div>');
+  hub.insertBefore(strip, hub.firstChild); oneHubRefresh(); }
+function oneHubRefresh(){ var st=currentStation; if(!st||!document.getElementById('one-strip')) return; var today=oneToday();
+  oneApiS({action:'verify', date:today, code:st.code}).then(function(v){ var e=document.getElementById('one-st-daily'), b=document.getElementById('one-bdg-daily'); if(!e) return; if(v&&v.found){ e.textContent='📋 بيان اليوم: تم الإرسال ✓'; e.style.cssText='background:#DCFCE7;border-color:#16A34A;color:#166534'; if(b){ b.style.display='inline-block'; b.style.color='#166534'; b.textContent='تم الإرسال'; } } else { e.textContent='📋 بيان اليوم: لم يُرسل'; e.style.cssText='background:#FEF3C7;border-color:#F59E0B;color:#92400E'; if(b){ b.style.display='inline-block'; b.style.color='#B45309'; b.textContent='لم يُرسل'; } } }).catch(function(){});
+  oneLoadStops(true).then(function(l){ var n=l.filter(function(s){ return s.status!=='closed'; }).length; var e=document.getElementById('one-st-stops'), b=document.getElementById('one-bdg-stops'); if(e){ e.textContent='⏱ توقفات جارية: '+n; e.style.cssText= n?'background:#FEE2E2;border-color:#DC2626;color:#B91C1C':'background:#DCFCE7;border-color:#16A34A;color:#166534'; } if(b){ b.style.display=n?'inline-block':'none'; b.textContent=n+' جارية'; } }).catch(function(){}); }
+
+// ═══════════ 📋 البيان اليومى على خطوات ═══════════
+var ONE_STEPS=[{k:1,l:'المبيعات والإيداع'},{k:2,l:'الضواغط'},{k:3,l:'القراءات'},{k:4,l:'الكهرباء والمياه'},{k:5,l:'الأعطال'},{k:6,l:'الإرسال'}], ONE_STEP=1, ONE_VISITED={};
+function oneStepsInit(){ var tab=document.getElementById('tab-daily'); if(!tab||tab.getAttribute('data-steps')) return; var main=document.getElementById('daily-main'), rd=document.getElementById('daily-readings'); if(!main||!rd) return; tab.setAttribute('data-steps','1');
+  var steps={}; var wrap=document.createElement('div'); wrap.id='one-steps'; ONE_STEPS.forEach(function(s){ var d=document.createElement('div'); d.className='one-step'; d.id='one-step-'+s.k; steps[s.k]=d; wrap.appendChild(d); });
+  var card=function(id){ var e=document.getElementById(id); return e? e.closest('.section-card') : null; };
+  var faultsCard=card('faults-container'), safetyCard=card('f-safety-date'), notesCard=card('f-notes');
+  var cur=1; Array.prototype.slice.call(main.children).forEach(function(n){
+    if(n.tagName==='BUTTON' && /showDailySub/.test(n.getAttribute('onclick')||'')){ n.style.display='none'; return; }
+    var k=cur; if(n.id==='comp-selector-wrap'||n.id==='comps-container') k=2; else if(n===faultsCard) k=5; else if(n===safetyCard||n===notesCard||n.classList.contains('sec-elec')||n.classList.contains('sec-water')) k=4; else if(n.classList.contains('sec-sales-top')||n.classList.contains('sec-sales')) k=1;
+    if(k===2||k===1) cur=k; steps[k].appendChild(n); });
+  var submit=document.getElementById('submit-btn');
+  Array.prototype.slice.call(rd.children).forEach(function(n){ if(n===submit) return; if(n.tagName==='BUTTON'){ n.style.display='none'; return; } steps[3].appendChild(n); });
+  steps[6].innerHTML='<div class="section-card"><div class="section-head"><div class="dot"></div>مراجعة البيان قبل الإرسال</div><div class="section-body" id="one-review"></div></div>'; if(submit){ submit.textContent='📤 إرسال البيان اليومى'; steps[6].appendChild(submit); }
+  ONE_STEPS.forEach(function(s){ var nav=document.createElement('div'); nav.className='one-nav'; nav.innerHTML=(s.k>1?'<button class="o-btn o-gray" onclick="oneGo('+(s.k-1)+')">→ السابق</button>':'')+(s.k<6?'<button class="o-btn o-blue" onclick="oneGo('+(s.k+1)+')">التالى ← '+ONE_STEPS[s.k].l+'</button>':''); steps[s.k].appendChild(nav); });
+  var bar=document.createElement('div'); bar.id='one-sbar'; bar.innerHTML=ONE_STEPS.map(function(s){ return '<button id="one-sb-'+s.k+'" onclick="oneGo('+s.k+')"><b>'+s.k+'</b>'+s.l+'</button>'; }).join('');
+  main.parentNode.insertBefore(wrap, main); main.style.display='none'; rd.style.display='none';
+  var vs=document.getElementById('validation-summary'); if(vs) vs.parentNode.insertBefore(bar, vs); else wrap.parentNode.insertBefore(bar, wrap);
+  var dsub=document.getElementById('dsub-main'); if(dsub&&dsub.parentNode) dsub.parentNode.style.display='none';
+  // أزرار إضافة التوقف اليدوى → بلاغ عطل
+  var addC=document.querySelector('.btn-add-fault.v233-add-c'), addH=document.querySelector('.btn-add-fault.v233-add-h');
+  if(addC){ addC.textContent='🚨 بلاغ عطل ضاغط (يُضاف هنا تلقائياً)'; addC.setAttribute('onclick','oneFaultOpen({equip:\'c1\'})'); }
+  if(addH){ addH.textContent='🚨 بلاغ عطل هوز (يُضاف هنا تلقائياً)'; addH.setAttribute('onclick','oneFaultOpen({equip:\'hose\'})'); }
+  var fc=document.getElementById('faults-container'); if(fc){ var info=document.createElement('div'); info.id='one-faults-info'; info.className='o-ok'; info.style.marginBottom='10px'; info.textContent='الأعطال والتوقفات تُدرج تلقائياً من بلاغات اليوم — التعديل يتم من «⏱ التوقفات».'; fc.parentNode.insertBefore(info, fc); }
+  oneGo(1); }
+function oneGo(k){ ONE_VISITED[ONE_STEP]=1; ONE_STEP=k; ONE_STEPS.forEach(function(s){ var d=document.getElementById('one-step-'+s.k); if(d) d.classList.toggle('on', s.k===k); var b=document.getElementById('one-sb-'+s.k); if(b){ b.classList.toggle('on', s.k===k); var er=d&&d.querySelector('.form-group.error, input.serr'); b.classList.toggle('er', !!er && s.k!==k); b.classList.toggle('ok', !er && !!ONE_VISITED[s.k] && s.k!==k); } });
+  if(k===6) oneReview(); var bar=document.getElementById('one-sbar'); if(bar){ try{ bar.scrollIntoView({block:'start'}); }catch(e){} } else window.scrollTo({top:0}); }
+function oneReview(){ var r=document.getElementById('one-review'); if(!r||!currentStation) return; var st=currentStation; var g=function(id){ var e=document.getElementById(id); return e?e.value:''; }; var act=(typeof activeComps!=='undefined'?activeComps:[0]);
+  var hrs=act.map(function(i){ var th=getH(i,'th'), tf=getH(i,'tf'); return 'ضاغط '+(i+1)+': كلية '+(th?th.toFixed(2):'—')+' س · فعلية '+(tf?tf.toFixed(2):'—')+' س'; }).join('<br>');
+  var nf=document.querySelectorAll('#faults-container .fault-row').length, nh=document.querySelectorAll('[id^="hose-num-"]').length;
+  r.innerHTML='<div class="o-hint" style="color:#0D2B4E;font-size:13.5px;line-height:2">المحطة: <b>'+oneEsc(st.name)+'</b><br>تاريخ البيان: <b>'+oneLtr(oneDmy(g('f-date')))+'</b><br>إجمالى المبيعات: <b>'+oneLtr(g('f-sales')||'—')+'</b> م³<br>'+hrs+'<br>الأعطال: <b>'+nf+'</b> · الهوزات المتوقفة: <b>'+nh+'</b></div><div class="o-warn">🔒 الإيداع وسعر المتر والبونات وسمارت غ وسمارت ك تُكتب فى تقرير الواتساب فقط ولا تُرسل للسيرفر.</div>'; }
+// الخانات الناقصة اللى التحقق القديم بيعدّها من غير ما يعلّم عليها → نعلّم عليها عشان الخطوة توصل لها
+if(typeof iVal==='function'){ var _oneIv=iVal; iVal=function(id){ var r=_oneIv(id); if(r){ var el=document.getElementById(id); var g=el&&el.closest('.form-group'); if(g) g.classList.add('error'); else if(el) el.classList.add('serr'); } return r; }; }
+// القراءات القديمة كانت تابة لوحدها: أى استدعاء ليها يروح للخطوة
+window.showDailySub=function(w){ if(document.getElementById('one-steps')) oneGo(w==='read'?3:1); };
+// بعد الضغط على إرسال: لو فيه خانات ناقصة نروح لأول خطوة فيها
+(function(){ if(typeof submitForm!=='function') return; var _sf=submitForm; submitForm=function(){ var r=_sf.apply(this, arguments); setTimeout(function(){ var vs=document.getElementById('validation-summary'); var er=document.querySelector('#one-steps .form-group.error, #one-steps input.serr'); if(er && vs && vs.innerHTML.trim()){ var st=er.closest('.one-step'); if(st){ var k=+st.id.replace('one-step-',''); oneGo(k); setTimeout(function(){ try{ er.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} }, 250); } } }, 350); return r; }; })();
+
+// الأعطال فى البيان: من بلاغات السيرفر لنفس اليوم
+function oneSetV(id, val, fire){ var el=document.getElementById(id); if(!el||val==null) return; if(el.tagName==='SELECT'){ var has=Array.prototype.some.call(el.options,function(o){ return o.value===String(val); }); if(!has){ var op=document.createElement('option'); op.value=val; op.text=val; el.appendChild(op); } } el.value=val; if(fire!==false){ try{ el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){} } }
+function oneT(iso){ if(!iso||String(iso).length<16) return null; var H=+String(iso).slice(11,13), M=+String(iso).slice(14,16); return {h:H%12||12, m:M, a:H>=12?'pm':'am'}; }
+var ONE_DS_BUSY=false;
+function oneDailyStops(){ var st=currentStation; if(!st||ONE_DS_BUSY) return; var date=(document.getElementById('f-date')||{}).value||oneToday(); ONE_DS_BUSY=true;
+  oneLoadStops(true).then(function(all){ ONE_DS_BUSY=false; var D=date;
+    var list=all.filter(function(s){ var a=String(s.stop_at||'').slice(0,10), b=String(s.return_at||'').slice(0,10); if(!a||a>D) return false; if(s.status!=='closed') return true; return a===D || b===D || (a<D && b>D); });
+    var fc=document.getElementById('faults-container'), hc=document.getElementById('hoses-container'); if(fc) fc.innerHTML=''; if(hc) hc.innerHTML='';
+    var nowIso=oneNowIso(); var endOf=function(){ return D===oneToday()? nowIso : D+'T23:59'; };
+    list.forEach(function(s){
+      var sDay=String(s.stop_at).slice(0,10), rDay=String(s.return_at||'').slice(0,10); var to= (s.status==='closed' && rDay===D) ? s.return_at : endOf();
+      if(s.equip==='hose'){ addHose(); var id=hoseCount; oneSetV('hose-num-'+id, String(+s.equip_no||''), false); var de=document.getElementById('hose-date-'+id); if(de){ de.value=sDay; de.setAttribute('data-v233auto','0'); }
+        var f=oneT(s.stop_at); if(f){ oneSetV('hose-fh-'+id, f.h, false); oneSetV('hose-fm-'+id, f.m, false); oneSetV('hose-fa-'+id, f.a, false); }
+        if(s.status==='closed' && rDay===D){ var bk=document.getElementById('hose-back-'+id); if(bk&&!bk.classList.contains('on')){ bk.classList.add('on'); var rw=document.getElementById('hose-retw-'+id); if(rw) rw.style.display='block'; } var t=oneT(s.return_at); if(t){ oneSetV('hose-th-'+id, t.h, false); oneSetV('hose-tm-'+id, t.m, false); oneSetV('hose-ta-'+id, t.a, false); } }
+        oneSetV('hose-reason-'+id, (s.ref?s.ref+' — ':'')+[s.reason,s.desc].filter(Boolean).join(' — ')+(s.status==='waiting'?' — منتظر قطع غيار':''), false); try{ v233HoseDur(id); }catch(e){}
+        var row=document.getElementById('hose-row-'+id); if(row){ row.classList.add('one-ro'); var tg=document.createElement('span'); tg.className='one-ro-tag'; tg.textContent='من البلاغ '+(s.ref||('#'+s.id)); row.insertBefore(tg, row.children[1]||null); }
+        return; }
+      addFault(); var id2=faultCount; var ext=!!s.external;
+      oneSetV('ft-type-'+id2, ext?'all':('c'+(s.equip==='c2'?1:0)), false); try{ updateFT(id2); }catch(e){}
+      var rs= ext ? (/كهرب/.test((s.reason||'')+(s.desc||''))?'انقطاع الكهرباء':(/بنزين/.test(s.reason||'')?'تفريغ بنزين':(/الشارع/.test(s.reason||'')?'غلق الشارع الرئيسى':(/حفر/.test(s.reason||'')?'حفر أمام المحطة':'انقطاع الكهرباء')))) : (/صيانة مجدولة/.test(s.reason||'')?'صيانة دورية':'عطل');
+      oneSetV('ft-stop-reason-'+id2, rs, false); try{ updateStopReason(id2); }catch(e){}
+      oneSetV('ft-reason-'+id2, (s.ref?s.ref+' — ':'')+[s.reason,s.desc].filter(Boolean).join(' — '), false);
+      var fd=document.getElementById('ft-fdate-'+id2); if(fd){ fd.value=sDay<D?sDay:D; fd.setAttribute('data-v233auto','0'); }
+      var f2=oneT(s.stop_at), t2=oneT(to);
+      if(f2){ oneSetV('ft-fh-'+id2, f2.h, false); oneSetV('ft-fm-'+id2, f2.m, false); oneSetV('ft-fa-'+id2, f2.a, false); }
+      if(t2){ oneSetV('ft-th-'+id2, t2.h, false); oneSetV('ft-tm-'+id2, t2.m, false); oneSetV('ft-ta-'+id2, t2.a, false); }
+      try{ calcFD(id2); }catch(e){}
+      if(!ext){ if(s.status==='closed'){ try{ setRepairStatus(id2,'fixed'); }catch(e){} var mt=[]; if(s.found) mt.push('الإجراء: '+s.found); if(s.parts) mt.push('القطع: '+s.parts); if(s.closed_by) mt.push('الفنى: '+s.closed_by); oneSetV('ft-maint-'+id2, mt.join(' · ')||'تم الإصلاح', false);
+          if(f2){ oneSetV('ft-rh1-'+id2, f2.h, false); oneSetV('ft-rm1-'+id2, f2.m, false); oneSetV('ft-ra1-'+id2, f2.a, false); } if(t2){ oneSetV('ft-rh2-'+id2, t2.h, false); oneSetV('ft-rm2-'+id2, t2.m, false); oneSetV('ft-ra2-'+id2, t2.a, false); } try{ calcRepairDur(id2); }catch(e){} }
+        else { try{ setRepairStatus(id2,'ongoing'); }catch(e){} var pl=[]; try{ pl=JSON.parse(s.wait_parts||'[]'); }catch(e){} oneSetV('ft-maint-'+id2, s.status==='waiting' ? ('منتظر قطع غيار'+(pl.length?': '+pl.map(function(p){ return p.name+' × '+(p.qty||1); }).join('، '):(s.waiting_note?': '+s.waiting_note:''))) : 'قيد الإصلاح', false); } }
+      var card=document.getElementById('fault-'+id2); if(card){ card.classList.add('one-ro'); var tg2=document.createElement('span'); tg2.className='one-ro-tag'; tg2.textContent='من البلاغ '+(s.ref||('#'+s.id))+(s.status==='closed'?' — عاد للخدمة':' — جارٍ'); card.insertBefore(tg2, card.children[1]||null); }
+    });
+    try{ updateTotalDT(); }catch(e){} try{ v233HoseRenum(); }catch(e){}
+    var info=document.getElementById('one-faults-info'); if(info) info.textContent= list.length ? ('تم إدراج '+list.length+' '+(list.length===1?'بلاغ':'بلاغات')+' من بلاغات يوم '+oneDmy(D)+' تلقائياً — التعديل يتم من «⏱ التوقفات».') : ('لا توجد بلاغات أعطال ليوم '+oneDmy(D)+' — لو حدث عطل سجّله من زر «🚨 بلاغ عطل».');
+  }).catch(function(e){ ONE_DS_BUSY=false; var info=document.getElementById('one-faults-info'); if(info){ info.className='o-err'; info.textContent='تعذّر تحميل البلاغات: '+e.message; } }); }
+document.addEventListener('change', function(e){ if(e.target&&e.target.id==='f-date' && document.getElementById('one-steps')) setTimeout(oneDailyStops, 60); });
+
+// بيانات الصيانة من البيان اليومى (عشان إنذارات وصيانات فريق الصيانة تفضل شغالة)
+function oneMaintDaily(){ var st=currentStation; var act=(typeof activeComps!=='undefined'?activeComps:[0]); var num=function(id){ var e=document.getElementById(id); if(!e||e.value==='') return null; var x=parseFloat(String(e.value).replace(/,/g,'')); return isNaN(x)?null:x; }; var val=function(id){ var e=document.getElementById(id); return e?e.value:''; };
+  var mode=function(t){ return t==='صيانة دورية'?'change':(t==='عطل'?'fault':'top'); };
+  var d={ active:act.map(function(i){ return 'c'+(i+1); }), sales:num('f-sales'), hours:{}, trips:{}, readings:{}, oils:[], elec:{a:{kwh_ind:num('f-kwh-ind'), kwh_com:num('f-kwh-com'), kvarh:num('f-kvarh')}}, hoses:{stopped:[]}, maint:{}, notes:{}, source:'البيان اليومى' };
+  if(st.meters2) d.elec.b={kwh_ind:num('f-kwh-ind-b'), kwh_com:num('f-kwh-com-b'), kvarh:num('f-kvarh-b')};
+  d.meter_inner=!!(document.getElementById('meter-inner')||{}).checked; if(d.meter_inner) d.elec={a:{}};
+  (st.comps||[]).forEach(function(c, i){ var k='c'+(i+1); var on=act.indexOf(i)>=0;
+    d.hours[k]={ th:on?getH(i,'th'):null, tf:on?getH(i,'tf'):null, meter:num('maint-cur-'+i), mode:'hm' }; d.trips[k]=on?(num('sx-'+i+'-ss')||0):0;
+    if(on){ try{ var r=collectStageReadings(i); var o={pres:r.pres,temp:r.temp,oil:r.oil,water:r.water,other:r.other}; if(Object.keys(r.pres).length||Object.keys(r.temp).length) d.readings[k]=o; }catch(e){} }
+    if(val('oil-type-'+i)||num('oil-bal-'+i)!=null) d.oils.push({unit:k, kind:'comp', type:val('oil-type-'+i), cons:num('oil-cons-'+i)||0, mode:mode(val('oil-cons-type-'+i)), balance:num('oil-bal-'+i)});
+    if(val('oil2-type-'+i)||num('oil2-bal-'+i)!=null) d.oils.push({unit:k, kind:'comp2', type:val('oil2-type-'+i), cons:num('oil2-cons-'+i)||0, mode:'top', balance:num('oil2-bal-'+i)});
+    if(c.motor==='gas' && (val('goil-type-'+i)||num('goil-bal-'+i)!=null)) d.oils.push({unit:k, kind:'engine', type:val('goil-type-'+i), cons:num('goil-cons-'+i)||0, mode:mode(val('goil-cons-type-'+i)), balance:num('goil-bal-'+i)});
+    var m={}; if(val('maint-date-'+i)) m.periodic={ label_idx:val('maint-last-'+i)===''?null:+val('maint-last-'+i), date:val('maint-date-'+i), hours_at:num('maint-hrs-'+i) };
+    if(c.motor==='elec' && val('lube-date-'+i)) m.lube={ date:val('lube-date-'+i), hours_at:num('lube-hrs-'+i) };
+    if(c.motor==='gas' && val('gm-date-'+i)) m.engine={ label_idx:val('gm-last-'+i)===''?null:+val('gm-last-'+i), date:val('gm-date-'+i), hours_at:num('gm-hrs-'+i), cur:num('gm-cur-'+i) };
+    d.maint[k]=m; });
+  if(val('f-safety-date')) d.maint.safety={ date:val('f-safety-date') };
+  document.querySelectorAll('[id^="hose-num-"]').forEach(function(e){ var n=parseInt(e.value,10); if(n>0 && d.hoses.stopped.indexOf(n)<0) d.hoses.stopped.push(n); });
+  var notes=val('f-notes'); if(notes) d.notes.station=notes.split('\n').filter(Boolean);
+  return d; }
+
+// ═══════════ ⚙️ المعايرة الموحّدة ═══════════
+var ONE_C={ code:null, data:null, tab:'psv', edit:false, imgs:[], keep:[] };
+function oneCStatus(u){ if(u.status==='none') return '<span class="o-pill" style="background:#F1F5F9;color:#475569">غير مسجلة</span>'; if(u.status==='exp') return '<span class="o-pill p-ss">منتهية منذ '+Math.abs(u.rem)+' يوم</span>'; if(u.status==='soon') return '<span class="o-pill p-run">تنتهى خلال '+u.rem+' يوم</span>'; return '<span class="o-pill p-cl">سارية'+(u.rem!=null?' — متبقٍّ '+u.rem+' يوم':'')+'</span>'; }
+function oneFirstImg(img){ return String(img||'').split(' | ').filter(Boolean)[0]||''; }
+function oneImgSrc(u){ var m=String(u||'').match(/[-\w]{25,}/); return m? 'https://drive.google.com/thumbnail?id='+m[0]+'&sz=w400' : u; }
+function oneCalibStation(code, edit, fromAll){ ONE_C.code=String(code); ONE_C.edit=!!edit; var nm=(STATIONS[code]||{}).name||code; oneOv('⚙️ المعايرة وشهاداتها', nm, '<div class="o-card" style="text-align:center">⏳ جارٍ التحميل...</div>', fromAll?function(){ oneOv('⚙️ المعايرة — كل المحطات','منطقة القناة وسيناء',''); oneCalibAllRender(); }:null); oneCalibLoad(); }
+function oneCalibLoad(){ oneApiS({action:'calib2', code:ONE_C.code}).then(function(d){ ONE_C.data=d; if(!d.items.some(function(i){ return i.k===ONE_C.tab; })) ONE_C.tab=d.items[0].k; oneCalibRender(); }).catch(function(e){ var ob=document.getElementById('one-ob'); if(ob) ob.innerHTML='<div class="o-err">تعذّر التحميل: '+oneEsc(e.message)+'</div>'; }); }
+function oneCalibRender(){ var d=ONE_C.data, ob=document.getElementById('one-ob'); if(!d||!ob) return; var cnt={ok:0,soon:0,exp:0,none:0}; d.items.forEach(function(it){ it.units.forEach(function(u){ cnt[u.status]=(cnt[u.status]||0)+1; }); });
+  var h='<div class="o-sum"><div class="s-ok"><b>'+cnt.ok+'</b>سارية</div><div class="s-soon"><b>'+cnt.soon+'</b>تنتهى خلال '+d.soon+' يوم</div><div class="s-exp"><b>'+cnt.exp+'</b>منتهية</div><div class="s-none"><b>'+cnt.none+'</b>غير مسجلة</div></div>';
+  h+='<div class="o-tabs">'+d.items.map(function(it){ var bad=it.units.filter(function(u){ return u.status==='exp'||u.status==='soon'; }).length; return '<button class="'+(ONE_C.tab===it.k?'on':'')+'" onclick="ONE_C.tab=\''+it.k+'\';oneCalibRender()">'+oneEsc(it.l)+'<i>'+it.units.length+' معدة'+(it.m===60?' · كل 5 سنوات':' · سنوياً')+(bad?' · ⚠ '+bad:'')+'</i></button>'; }).join('')+'</div>';
+  var it=d.items.filter(function(x){ return x.k===ONE_C.tab; })[0]; var groups={};
+  it.units.forEach(function(u, ix){ var g=(it.k==='psv'||it.k==='gauge')&&/— ضاغط \d/.test(u.label) ? u.label.replace(/^.*— /,'') : ''; (groups[g]=groups[g]||[]).push({u:u, ix:ix}); });
+  Object.keys(groups).forEach(function(g){ if(g){ var ci=+g.replace(/\D/g,'')-1; var c=d.comps[ci]; h+='<div style="font-weight:900;margin:8px 2px 6px;color:#334155">'+oneEsc(g)+(c?' — '+oneEsc(c.name+' '+c.model)+' ('+c.stages+' مراحل)':'')+'</div>'; }
+    h+=groups[g].map(function(o){ var u=o.u, c=u.cert; var im=c&&oneFirstImg(c.img); return '<div class="o-unit '+u.status+'" onclick="oneCalibUnit('+o.ix+')">'+(im?'<img class="o-th" src="'+oneEsc(oneImgSrc(im))+'" loading="lazy">':'<span class="o-th"></span>')+'<div class="nm">'+oneLtr(u.label.replace(/ — ضاغط \d$/,''))+'<div class="dt">'+(c?('تاريخ المعايرة '+oneLtr(oneDmy(c.issued))+' · الانتهاء '+oneLtr(oneDmy(u.due))):'لا توجد شهادة مسجلة')+'</div></div>'+oneCStatus(u)+'</div>'; }).join(''); });
+  if(!it.units.length) h+='<div class="o-card o-hint">لا توجد معدات مسجلة من هذا النوع بالمحطة.</div>';
+  if(ONE_C.edit) h+='<button class="o-btn o-teal" onclick="oneCalibAddUnit()">➕ إضافة معدة '+oneEsc(it.l)+'</button>';
+  h+='<div class="o-hint" style="margin-top:10px">'+(ONE_C.edit?'اضغط على المعدة لتسجيل شهادة المعايرة أو تجديدها. تواريخ المعايرة والانتهاء تُدخل من الشهادة.':'عرض فقط — المشرف هو من يسجّل الشهادات لمحطته.')+'</div>';
+  ob.innerHTML=h; }
+function oneCalibAddUnit(){ var d=ONE_C.data; var k=ONE_C.tab; if(k==='psv'){ alert('صمامات الضواغط تُحدَّد تلقائياً من موديل الضاغط وعدد مراحله.\nلإضافة Filter أو Blow Down أو Scrubber لضاغط تواصل مع المسؤول.'); return; }
+  if(!confirm('إضافة معدة '+(d.items.filter(function(i){ return i.k===k; })[0].l)+' للمحطة؟')) return; var counts={}; counts[k]=(d.equip.counts[k]||0)+1;
+  onePostS({type:'calib2_equip', code:ONE_C.code, counts:counts}).then(function(j){ if(j&&j.ok) oneCalibLoad(); else alert('تعذّر الحفظ: '+((j&&j.error)||'')); }).catch(function(e){ alert('تعذّر الحفظ: '+e.message); }); }
+function oneCalibUnit(ix){ var d=ONE_C.data; var it=d.items.filter(function(x){ return x.k===ONE_C.tab; })[0]; var u=it.units[ix]; var c=u.cert; ONE_C.cur={it:it, u:u}; ONE_C.imgs=[]; ONE_C.keep=[];
+  var photos=c?String(c.img||'').split(' | ').filter(Boolean):[];
+  var h='<div class="o-card"><h3>'+oneLtr(u.label)+' '+oneCStatus(u)+'</h3>';
+  if(c) h+='<div class="o-hint" style="color:#0D2B4E">الشهادة الحالية: تاريخ المعايرة <b>'+oneLtr(oneDmy(c.issued))+'</b> · الانتهاء <b>'+oneLtr(oneDmy(u.due))+'</b>'+(c.cert_no?' · رقم الشهادة '+oneLtr(c.cert_no):'')+(c.serial?' · Serial No '+oneLtr(c.serial):'')+(c.setpress!=null?' · ضغط الضبط '+oneLtr(c.setpress+' '+(c.unit||'')):'')+(u.history>1?'<br>عدد الشهادات المسجلة لهذه المعدة: '+u.history:'')+'</div><div class="o-photos">'+photos.map(function(p){ return '<a href="'+oneEsc(p)+'" target="_blank"><img src="'+oneEsc(oneImgSrc(p))+'" loading="lazy"></a>'; }).join('')+'</div>';
+  else h+='<div class="o-hint">لا توجد شهادة مسجلة لهذه المعدة.</div>';
+  h+='</div>';
+  if(ONE_C.edit){ var isP=(it.k==='psv'||it.k==='psvbank'||it.k==='gauge');
+    h+='<div class="o-card" style="border:2px solid #0F766E"><h3>'+(c?'تجديد / تسجيل شهادة جديدة':'تسجيل شهادة المعايرة')+'</h3>'+
+      '<div class="o-row"><div><label class="o-lbl">تاريخ المعايرة</label><input class="o-in" type="date" id="oc2-iss" max="'+oneToday()+'" onchange="oneCalibDue()"></div><div><label class="o-lbl">تاريخ الانتهاء</label><input class="o-in" type="date" id="oc2-due"></div></div>'+
+      '<div class="o-hint">يُقترح تاريخ الانتهاء تلقائياً ('+(it.m===60?'5 سنوات':'سنة')+' من تاريخ المعايرة) — عدّله طبقاً للشهادة.</div>'+
+      '<div class="o-row"><div><label class="o-lbl">رقم الشهادة</label><input class="o-in" type="text" id="oc2-no" dir="ltr"></div><div><label class="o-lbl">Serial No</label><input class="o-in" type="text" id="oc2-ser" dir="ltr" value="'+oneEsc(c?c.serial:'')+'"></div></div>'+
+      (isP?'<div class="o-row"><div><label class="o-lbl">ضغط الضبط</label><input class="o-in" type="number" inputmode="decimal" id="oc2-sp" value="'+oneEsc(c&&c.setpress!=null?c.setpress:'')+'"></div><div><label class="o-lbl">الوحدة</label><select class="o-in" id="oc2-un"><option>bar</option><option'+(c&&c.unit==='PSI'?' selected':'')+'>PSI</option></select></div></div>':'')+
+      '<label class="o-lbl">صور الشهادة</label><div class="o-photos" id="oc2-ph"></div><input type="file" accept="image/*" id="oc2-file" multiple style="display:none" onchange="oneCalibFiles(this)">'+
+      '<div id="oc2-err"></div><button class="o-btn o-teal" id="oc2-save" onclick="oneCalibSave()">💾 حفظ الشهادة</button></div>'; }
+  oneOv('⚙️ '+it.l, d.name, h, function(){ oneOvRestoreCalib(); }); if(ONE_C.edit) onePhotosRender(); }
+function oneOvRestoreCalib(){ oneOv('⚙️ المعايرة وشهاداتها', ONE_C.data.name, ''); oneCalibRender(); }
+function oneCalibDue(){ var iss=document.getElementById('oc2-iss').value; if(!iss) return; var p=iss.split('-'); var m=ONE_C.cur.it.m; var d=new Date(+p[0], +p[1]-1+m, +p[2]); document.getElementById('oc2-due').value=d.getFullYear()+'-'+onePad(d.getMonth()+1)+'-'+onePad(d.getDate()); }
+function onePhotosRender(){ var box=document.getElementById('oc2-ph'); if(!box) return; box.innerHTML=ONE_C.imgs.map(function(src,i){ return '<span class="ph"><img src="'+src+'"><button onclick="ONE_C.imgs.splice('+i+',1);onePhotosRender()">✕</button></span>'; }).join('')+'<span class="o-add" onclick="document.getElementById(\'oc2-file\').click()">📷</span>'; }
+function oneCalibFiles(inp){ var fs=Array.prototype.slice.call(inp.files||[]); inp.value=''; fs.forEach(function(f){ var r=new FileReader(); r.onload=function(){ var im=new Image(); im.onload=function(){ var k=Math.min(1, 1600/Math.max(im.width, im.height)); var c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); ONE_C.imgs.push(c.toDataURL('image/jpeg',0.82)); onePhotosRender(); }; im.onerror=function(){ ONE_C.imgs.push(r.result); onePhotosRender(); }; im.src=r.result; }; r.readAsDataURL(f); }); }
+function oneCalibSave(){ var e=document.getElementById('oc2-err'); var it=ONE_C.cur.it, u=ONE_C.cur.u; var iss=document.getElementById('oc2-iss').value, due=document.getElementById('oc2-due').value;
+  if(!iss){ e.innerHTML='<div class="o-err">أدخل تاريخ المعايرة من الشهادة</div>'; return; } if(!due){ e.innerHTML='<div class="o-err">أدخل تاريخ الانتهاء</div>'; return; } if(due<=iss){ e.innerHTML='<div class="o-err">تاريخ الانتهاء يجب أن يكون بعد تاريخ المعايرة</div>'; return; }
+  if(!ONE_C.imgs.length && !confirm('لم يتم إرفاق صورة الشهادة. الحفظ بدون صورة؟')) return;
+  var sp=document.getElementById('oc2-sp'), un=document.getElementById('oc2-un');
+  var p={ type:'calib2_save', code:ONE_C.code, name:ONE_C.data.name, item:it.k, label:u.label, issued:iss, due:due, cert_no:document.getElementById('oc2-no').value.trim(), serial:document.getElementById('oc2-ser').value.trim(), setpress:sp?sp.value:'', unit:un?un.value:'', images:ONE_C.imgs, keepUrls:[] };
+  if(u.adopt) p.adopt=u.adopt;
+  var b=document.getElementById('oc2-save'); b.disabled=true; b.textContent='⏳ جارٍ الحفظ ورفع الصور...';
+  onePostS(p).then(function(j){ if(j&&j.ok){ e.innerHTML='<div class="o-ok">✓ تم حفظ الشهادة — تنتهى '+oneLtr(oneDmy(j.due))+'</div>'; setTimeout(function(){ oneApiS({action:'calib2', code:ONE_C.code}).then(function(d){ ONE_C.data=d; ONE_OV_STACK.pop(); oneOvRestoreCalib(); }); }, 900); } else { b.disabled=false; b.textContent='💾 حفظ الشهادة'; e.innerHTML='<div class="o-err">تعذّر الحفظ: '+oneEsc((j&&j.error)||'')+'</div>'; } }).catch(function(x){ b.disabled=false; b.textContent='💾 حفظ الشهادة'; e.innerHTML='<div class="o-err">تعذّر الإرسال: '+oneEsc(x.message)+'</div>'; }); }
+
+// كل المحطات (الصيانة والمسؤول)
+var ONE_CA={ data:null, f:'exp', code:'', item:'', gov:'' };
+function oneCalibAll(){ oneOv('⚙️ المعايرة — كل المحطات', 'منطقة القناة وسيناء', '<div class="o-card" style="text-align:center">⏳ جارٍ التحميل...</div>'); oneApiS({action:'calib2All'}).then(function(d){ ONE_CA.data=d; oneCalibAllRender(); }).catch(function(e){ var ob=document.getElementById('one-ob'); if(ob) ob.innerHTML='<div class="o-err">تعذّر التحميل: '+oneEsc(e.message)+'</div>'; }); }
+function oneCalibAllRows(){ var d=ONE_CA.data; return d.rows.filter(function(r){ return (!ONE_CA.code||r.code===ONE_CA.code)&&(!ONE_CA.item||r.item===ONE_CA.item)&&(!ONE_CA.gov||r.gov===ONE_CA.gov)&&(ONE_CA.f==='all'||r.status===ONE_CA.f); }).sort(function(a,b){ return (a.rem==null?99999:a.rem)-(b.rem==null?99999:b.rem); }); }
+function oneCalibAllRender(){ var d=ONE_CA.data, ob=document.getElementById('one-ob'); if(!d||!ob) return; var base=d.rows.filter(function(r){ return (!ONE_CA.code||r.code===ONE_CA.code)&&(!ONE_CA.item||r.item===ONE_CA.item)&&(!ONE_CA.gov||r.gov===ONE_CA.gov); }); var cnt={ok:0,soon:0,exp:0,none:0}; base.forEach(function(r){ cnt[r.status]++; });
+  var govs={}; d.stations.forEach(function(s){ govs[s.gov]=1; });
+  var h='<div class="o-sum"><div class="s-exp" onclick="ONE_CA.f=\'exp\';oneCalibAllRender()"><b>'+cnt.exp+'</b>منتهية</div><div class="s-soon" onclick="ONE_CA.f=\'soon\';oneCalibAllRender()"><b>'+cnt.soon+'</b>خلال '+d.soon+' يوم</div><div class="s-none" onclick="ONE_CA.f=\'none\';oneCalibAllRender()"><b>'+cnt.none+'</b>غير مسجلة</div><div class="s-ok" onclick="ONE_CA.f=\'ok\';oneCalibAllRender()"><b>'+cnt.ok+'</b>سارية</div></div>';
+  h+='<div class="o-chips" style="margin-bottom:8px">'+[['exp','🔴 المنتهية'],['soon','🟠 تنتهى خلال '+d.soon+' يوم'],['none','⚪ غير مسجلة'],['ok','🟢 سارية'],['all','الكل']].map(function(x){ return '<button class="o-chip'+(ONE_CA.f===x[0]?' on':'')+'" onclick="ONE_CA.f=\''+x[0]+'\';oneCalibAllRender()">'+x[1]+'</button>'; }).join('')+'</div>';
+  h+='<div class="o-row" style="margin-bottom:6px"><select class="o-sel" onchange="ONE_CA.code=this.value;oneCalibAllRender()"><option value="">كل المحطات</option>'+d.stations.map(function(s){ return '<option value="'+s.code+'"'+(ONE_CA.code===String(s.code)?' selected':'')+'>'+oneEsc(s.name)+'</option>'; }).join('')+'</select><select class="o-sel" onchange="ONE_CA.item=this.value;oneCalibAllRender()"><option value="">كل الأنواع</option>'+d.items.map(function(i){ return '<option value="'+i.k+'"'+(ONE_CA.item===i.k?' selected':'')+'>'+oneEsc(i.l)+'</option>'; }).join('')+'</select></div>';
+  h+='<select class="o-sel" style="margin-bottom:10px" onchange="ONE_CA.gov=this.value;oneCalibAllRender()"><option value="">كل المحافظات</option>'+Object.keys(govs).map(function(g){ return '<option'+(ONE_CA.gov===g?' selected':'')+'>'+oneEsc(g)+'</option>'; }).join('')+'</select>';
+  var rows=oneCalibAllRows();
+  h+='<div class="o-row" style="margin-bottom:10px"><button class="o-btn o-grn" style="margin:0;font-size:14px" onclick="oneCalibAllCopy()">📋 نسخ القائمة</button><button class="o-btn o-gray" style="margin:0;font-size:14px" onclick="oneCalibAllCsv()">⬇ Excel</button></div>';
+  h+= rows.length ? '<div style="border-radius:12px;overflow:hidden;border:1.5px solid #CBD5E1"><table class="o-tbl"><tr><th>المحطة</th><th>المعدة</th><th>الانتهاء</th><th>📷</th></tr>'+rows.slice(0,400).map(function(r){ var im=oneFirstImg(r.img); return '<tr class="'+r.status+'"><td class="n" onclick="oneCalibStation(\''+r.code+'\', false, true)">'+oneEsc(r.name)+'</td><td>'+oneLtr(r.unit)+'<div style="font-size:11px;color:#64748B">'+oneEsc(r.itemL)+'</div></td><td class="d">'+(r.due?oneLtr(oneDmy(r.due))+'<div style="font-size:11px">'+(r.status==='exp'?'منتهية منذ '+Math.abs(r.rem)+' يوم':(r.status==='soon'?'متبقٍّ '+r.rem+' يوم':''))+'</div>':'غير مسجلة')+'</td><td>'+(im?'<a href="'+oneEsc(im)+'" target="_blank">🖼</a>':'—')+'</td></tr>'; }).join('')+'</table></div>'+(rows.length>400?'<div class="o-hint">يُعرض أول 400 — استخدم الفلاتر.</div>':'') : '<div class="o-card o-ok" style="text-align:center">لا توجد معدات بهذا الفلتر ✓</div>';
+  h+='<div class="o-hint" style="margin-top:8px">اضغط على اسم المحطة لعرض كل معداتها وصور الشهادات.</div>';
+  ob.innerHTML=h; }
+function oneCalibAllText(){ var rows=oneCalibAllRows(); var lbl={exp:'منتهية',soon:'تنتهى قريباً',none:'غير مسجلة',ok:'سارية',all:'الكل'}[ONE_CA.f]; var t='⚙️ المعايرة — '+lbl+' ('+rows.length+')\n'; var by={}; rows.forEach(function(r){ (by[r.name]=by[r.name]||[]).push(r); }); Object.keys(by).forEach(function(n){ t+='\n📍 '+n+'\n'; by[n].forEach(function(r){ t+='• '+r.unit+' ('+r.itemL+')'+(r.due?' — الانتهاء '+oneDmy(r.due):' — غير مسجلة')+'\n'; }); }); return t; }
+function oneCalibAllCopy(){ var id='oca-tmp'; var d=document.getElementById(id); if(!d){ d=document.createElement('div'); d.id=id; d.style.display='none'; document.body.appendChild(d); } d.textContent=oneCalibAllText(); oneCopy(id, null); alert('تم نسخ القائمة'); }
+function oneCalibAllCsv(){ var rows=oneCalibAllRows(); var q=function(x){ return '"'+String(x==null?'':x).replace(/"/g,'""')+'"'; }; var lines=[['المحطة','المحافظة','النوع','المعدة','تاريخ المعايرة','تاريخ الانتهاء','الحالة','المتبقى (يوم)','رقم الشهادة','Serial No','صورة الشهادة'].map(q).join(',')];
+  var st={exp:'منتهية',soon:'تنتهى قريباً',none:'غير مسجلة',ok:'سارية'}; rows.forEach(function(r){ lines.push([r.name,r.gov,r.itemL,r.unit,oneDmy(r.issued),oneDmy(r.due),st[r.status],r.rem==null?'':r.rem,r.cert_no,r.serial,oneFirstImg(r.img)].map(q).join(',')); });
+  var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='المعايرة_'+oneDmy(oneToday())+'.csv'; document.body.appendChild(a); a.click(); a.remove(); }
+// إعداد معدات كل محطة (المسؤول)
+var ONE_EQ={ code:'' };
+function oneEquipCfg(){ var opts=Object.keys(STATIONS).map(function(c){ return {c:c, n:STATIONS[c].name}; }).sort(function(a,b){ return a.n.localeCompare(b.n,'ar'); });
+  oneOv('🛠 إعداد معدات المعايرة', 'لكل محطة — مرة واحدة', '<div class="o-card"><label class="o-lbl">المحطة</label><select class="o-sel" id="oeq-st" onchange="oneEquipLoad(this.value)"><option value="">— اختر المحطة —</option>'+opts.map(function(o){ return '<option value="'+o.c+'">'+oneEsc(o.n)+'</option>'; }).join('')+'</select></div><div id="oeq-body"></div>'); }
+function oneEquipLoad(code){ ONE_EQ.code=code; var b=document.getElementById('oeq-body'); if(!code){ b.innerHTML=''; return; } b.innerHTML='<div class="o-card" style="text-align:center">⏳</div>'; oneApiS({action:'calib2', code:code}).then(function(d){ ONE_EQ.data=d; var ex=d.equip.extras||{};
+  var h='<div class="o-card"><h3>PSV الضواغط (تُحدَّد تلقائياً من الموديل)</h3>'+d.comps.map(function(c){ var on=ex[c.key]||[]; return '<div style="font-weight:900;margin-top:8px">ضاغط '+c.key.replace('c','')+' — '+oneEsc(c.name+' '+c.model)+'</div><div class="o-hint">Inlet + '+c.stages+' مراحل</div><div class="o-chips" data-c="'+c.key+'">'+Object.keys(d.extrasDef).map(function(k){ return '<button class="o-chip'+(on.indexOf(k)>=0?' on':'')+'" data-k="'+k+'" onclick="this.classList.toggle(\'on\')">+ '+oneEsc(d.extrasDef[k])+'</button>'; }).join('')+'</div>'; }).join('')+'</div>';
+  var cn=d.equip.counts; var f=function(k,l){ return '<div><label class="o-lbl">'+l+'</label><input class="o-in" type="number" inputmode="numeric" min="0" max="60" id="oeq-'+k+'" value="'+(cn[k]||0)+'"></div>'; };
+  h+='<div class="o-card"><h3>عدد المعدات بالمحطة</h3><div class="o-row">'+f('psvbank','PSV البنكات')+f('gasdet','Gas Detectors')+'</div><div class="o-row">'+f('tank','Storage Tanks')+f('gauge','Pressure Gauges')+'</div><div class="o-row">'+f('blowdown','Blow Down Tank')+f('earth','Earth Tester')+'</div><div id="oeq-err"></div><button class="o-btn o-teal" onclick="oneEquipSave()">💾 حفظ</button></div>';
+  b.innerHTML=h; }).catch(function(e){ b.innerHTML='<div class="o-err">'+oneEsc(e.message)+'</div>'; }); }
+function oneEquipSave(){ var d=ONE_EQ.data; var counts={}; ['psvbank','gasdet','tank','gauge','blowdown','earth'].forEach(function(k){ counts[k]=parseInt(document.getElementById('oeq-'+k).value,10)||0; }); var extras={}; document.querySelectorAll('#oeq-body .o-chips[data-c]').forEach(function(box){ extras[box.getAttribute('data-c')]=Array.prototype.slice.call(box.querySelectorAll('.o-chip.on')).map(function(b){ return b.getAttribute('data-k'); }); });
+  var e=document.getElementById('oeq-err'); e.innerHTML='<div class="o-hint">⏳ جارٍ الحفظ...</div>'; onePostS({type:'calib2_equip', code:ONE_EQ.code, counts:counts, extras:extras}).then(function(j){ e.innerHTML= j&&j.ok?'<div class="o-ok">✓ تم الحفظ</div>':'<div class="o-err">تعذّر الحفظ</div>'; }).catch(function(x){ e.innerHTML='<div class="o-err">'+oneEsc(x.message)+'</div>'; }); }
+
+// ── التوصيل بالبرنامج القديم ──
+(function(){
+  if(typeof loadForm==='function'){ var _lf=loadForm; loadForm=function(){ var r=_lf.apply(this, arguments); setTimeout(function(){ try{ oneHubDecorate(); oneHubRefresh(); }catch(e){ console.warn(e); } }, 120); return r; }; }
+  if(typeof backToHub==='function'){ var _bh=backToHub; backToHub=function(){ var r=_bh.apply(this, arguments); try{ oneHubRefresh(); }catch(e){} return r; }; }
+  if(typeof openSupSection==='function'){ var _os=openSupSection; openSupSection=function(tab){ if(tab==='calib'){ if(currentStation) oneCalibStation(currentStation.code, true); return; } var r=_os.apply(this, arguments); if(tab==='daily'){ try{ var fdt=document.getElementById('f-date'); if(fdt&&!fdt.value){ fdt.value=oneToday(); try{ fdt.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){} } oneStepsInit(); oneGo(1); oneDailyStops(); }catch(e){ console.warn(e); } } return r; }; }
+  if(typeof openMgrSection==='function'){ var _om=openMgrSection; openMgrSection=function(tab){ if(tab==='calib'){ oneCalibAll(); return; } if(tab==='calibcfg'){ oneEquipCfg(); return; } return _om.apply(this, arguments); }; }
+  if(typeof showMaintPanel==='function'){ var _sm=showMaintPanel; showMaintPanel=function(){ var r=_sm.apply(this, arguments); try{ var sc=document.getElementById('maint-screen'); if(sc&&!document.getElementById('one-maint-calib')){ var a=sc.querySelector('a[href="./maint/"]'); var b=document.createElement('div'); b.id='one-maint-calib'; b.innerHTML='<div onclick="oneCalibAll()" style="cursor:pointer;background:linear-gradient(135deg,#475569,#64748B);color:#fff;border-radius:14px;padding:16px 18px;margin:0 0 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)"><div style="font-size:17px;font-weight:800">⚙️ المعايرة — كل المحطات</div><div style="font-size:12px;opacity:.9;margin-top:4px">المنتهية · التى تنتهى خلال 30 يوم · غير المسجلة · صور الشهادات</div></div>'; if(a&&a.parentNode) a.parentNode.insertBefore(b, a.nextSibling); else sc.querySelector('.container').appendChild(b); } }catch(e){} return r; }; }
+  // كارت المعايرة فى رئيسية المشرف: الوصف الجديد
+  document.addEventListener('DOMContentLoaded', function(){ try{ var c=document.querySelector('#sup-hub [onclick="openSupSection(\'calib\')"]'); if(c){ var ds=c.querySelectorAll('div'); if(ds[1]) ds[1].textContent='PSV الضواغط · PSV البنكات · Gas Detectors · Storage Tanks · Pressure Gauges · Blow Down Tank · Earth Tester'; } var m=document.querySelector('[onclick="openMgrSection(\'calibcfg\')"]'); if(m){ var t=m.querySelectorAll('div'); if(t[0]) t[0].textContent='🛠 إعداد معدات المعايرة'; if(t[1]) t[1].textContent='عدد المعدات لكل محطة + الصمامات الإضافية للضواغط'; } }catch(e){} });
+  // فتح المعايرة لكل المحطات مباشرة من برنامج الصيانة (../?calib=all)
+  window.addEventListener('load', function(){ try{ if(/[?&]calib=all/.test(location.search)) setTimeout(oneCalibAll, 300); }catch(e){} });
+})();
 
 
 </script>
