@@ -1109,7 +1109,7 @@ td.mg-fz2{position:sticky;right:48px;background:#F4F8FC;font-weight:700;text-ali
       <div style="font-size:14px;font-weight:700;color:#B8D4E8">منطقة القناة وسيناء</div>
       <div style="display:flex;align-items:center;gap:8px">
         <span id="d-cap-credit" dir="rtl" style="display:inline-block;direction:rtl;unicode-bidi:isolate;background:#fff;color:#0D2B4E;font-size:16px;font-weight:800;padding:8px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.2)">تصميم وتنفيذ : مهندس / محمـد أبـو النجـا</span>
-        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V234</span>
+        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V235</span>
       </div>
     </div>
   </div>
@@ -1742,7 +1742,7 @@ loadTariffSettings();
 // تسخين السيرفر مبكراً (يقلل بطء أول تحميل — cold start)
 try{ fetch(APPS_SCRIPT_URL+'?action=ping').catch(()=>{}); }catch(e){}
 // ══════════ التحديث التلقائى: النسخ القديمة عند المشرفين تُحدَّث نفسها ══════════
-const APP_BUILD = 234; // ← يرتفع مع كل إصدار جديد من الواجهة
+const APP_BUILD = 235; // ← يرتفع مع كل إصدار جديد من الواجهة
 function pushAppVer(){ // المسؤول (على أحدث نسخة دائماً) يرفع رقم الإصدار على السيرفر تلقائياً
   try{ fetch(APPS_SCRIPT_URL+'?action=setappver&v='+APP_BUILD).catch(()=>{}); }catch(e){}
 }
@@ -4080,12 +4080,12 @@ async function submitForm(){
       .then(v=>{
         if(_verifyDone)return;
         if(v&&v.found){ _ok(); }                 // وصل — نجاح فورى مؤكد
-        else if(attempt<12){ setTimeout(()=>_pollVerify(attempt+1), 1000); } // لسه بيكتب/السيرفر بطىء، نعيد لـ12 ثانية
-        else { _fail('⚠️ لم يتأكد وصول البيان بعد 12 ثانية. غالباً لم يصل — تأكد من الإنترنت وأعد الإرسال، وراجع شاشة المسؤول للتأكد.'); }
+        else if(attempt<30){ if(attempt>8&&sendBtn) sendBtn.textContent='⏳ السيرفر يؤكد الاستلام... لا تضغط مرة أخرى'; setTimeout(()=>_pollVerify(attempt+1), 1000); }
+        else { _fail('⚠️ لم يتأكد وصول البيان بعد 30 ثانية. غالباً لم يصل — تأكد من الإنترنت وأعد الإرسال، وراجع شاشة المسؤول للتأكد.'); }
       })
       .catch(()=>{
         if(_verifyDone)return;
-        if(attempt<12){ setTimeout(()=>_pollVerify(attempt+1), 1000); }
+        if(attempt<30){ setTimeout(()=>_pollVerify(attempt+1), 1000); }
         else { _fail('⚠️ تعذّر تأكيد وصول البيان. راجع شاشة المسؤول: لو المحطة مش موجودة، أعد الإرسال.'); }
       });
   }
@@ -4095,7 +4095,7 @@ async function submitForm(){
     body: JSON.stringify(oneStripMoney(payload))
   }).then(()=>{
     if(sendBtn)sendBtn.textContent='⏳ جارى التأكد...';
-    showSendBanner('sending','جارى تأكيد وصول البيان... (قد يستغرق حتى 12 ثانية)');
+    showSendBanner('sending','جارى تأكيد وصول البيان... (قد يستغرق حتى 30 ثانية — لا تضغط إرسال مرة أخرى)');
     setTimeout(()=>_pollVerify(1), 800);
   }).catch(()=>_fail('فشل الاتصال بالسيرفر — تأكد من الإنترنت وأعد المحاولة. (لم يُحفظ شىء)'));
   const hasGasMotor=activeComps.some(i=>st.comps[i]?.motor==='gas');
@@ -8880,11 +8880,19 @@ function oneSupName(){ try{ return localStorage.getItem('one_sup_name')||''; }ca
 function oneSetSupName(n){ try{ if(n) localStorage.setItem('one_sup_name', n); }catch(e){} }
 function oneApiM(params){ var q=Object.keys(params).map(function(k){ return k+'='+encodeURIComponent(params[k]); }).join('&'); return fetch(APPS_SCRIPT_URL+'?app=m&'+q).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.error) throw new Error(j.error); return j; }); }
 function onePostM(body){ body.by=body.by||oneSupName()||''; return fetch(APPS_SCRIPT_URL+'?app=m',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }).then(function(j){ if(j&&j.error) throw new Error(j.error); return j; }); }
-function oneApiS(params){ var q=Object.keys(params).map(function(k){ return k+'='+encodeURIComponent(params[k]); }).join('&'); return fetch(APPS_SCRIPT_URL+'?app=st&'+q).then(function(r){ return r.json(); }); }
-function onePostS(body){ return fetch(APPS_SCRIPT_URL+'?app=st',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
+var ONE_SRV_OLD='كود السيرفر المنشور إصدار قديم لا يدعم هذه الشاشة — يلزم تحديث النشر: إدارة عمليات النشر ← تعديل ← إصدار جديد. (أبلغ المسئول)';
+function oneJson(r){ return r.text().then(function(tx){ try{ return JSON.parse(tx); }catch(e){ if(/Stations API OK/.test(tx)) throw new Error(ONE_SRV_OLD); throw new Error('رد غير متوقع من السيرفر — أعد المحاولة'); } }); }
+function oneApiS(params){ var q=Object.keys(params).map(function(k){ return k+'='+encodeURIComponent(params[k]); }).join('&'); return fetch(APPS_SCRIPT_URL+'?app=st&'+q).then(oneJson); }
+function onePostS(body){ return fetch(APPS_SCRIPT_URL+'?app=st',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(oneJson); }
 function oneTimeHTML(pre, iso){ var H=null, M=''; if(iso&&String(iso).length>=16){ H=+String(iso).slice(11,13); M=String(+String(iso).slice(14,16)); } var h=H==null?'':String(H%12||12); var pm=H!=null&&H>=12;
-  return '<div class="o-time"><input class="o-in" type="number" inputmode="numeric" min="1" max="12" id="'+pre+'-h" value="'+h+'"><b>:</b><input class="o-in" type="number" inputmode="numeric" min="0" max="59" id="'+pre+'-m" value="'+M+'"><select class="o-in" id="'+pre+'-a"><option value="am"'+(pm?'':' selected')+'>صباحاً</option><option value="pm"'+(pm?' selected':'')+'>مساءً</option></select></div><div class="o-hint" style="text-align:center">الساعة يساراً · الدقيقة يميناً</div>'; }
+  return '<div class="o-time"><input class="o-in" type="number" inputmode="numeric" min="1" max="12" id="'+pre+'-h" value="'+h+'"><b>:</b><input class="o-in" type="number" inputmode="numeric" min="0" max="59" oninput="if(+this.value>59)this.value=59" id="'+pre+'-m" value="'+M+'"><select class="o-in" id="'+pre+'-a"><option value="am"'+(pm?'':' selected')+'>صباحاً</option><option value="pm"'+(pm?' selected':'')+'>مساءً</option></select></div><div class="o-hint" style="text-align:center">الساعة يساراً · الدقيقة يميناً</div>'; }
 function oneReadTime(pre, date){ var h=document.getElementById(pre+'-h').value, m=document.getElementById(pre+'-m').value, a=document.getElementById(pre+'-a').value; if(h===''||!date) return ''; var H=(parseInt(h,10)||0)%12; if(a==='pm') H+=12; var M=parseInt(m||'0',10)||0; if(M>59) M=59; return date+'T'+onePad(H)+':'+onePad(M); }
+// خانة الساعة (1–12): لو المشرف كتب 730 أو 0730 فى خانة الساعة → 7 : 30 تلقائياً، ورقم مكتمل ينقل للدقائق
+function oneTimeSplit(h){ var box=h.parentNode; if(!box) return; var ins=box.querySelectorAll('input'); var m=ins[1]; if(!m||m===h) return; var v=String(h.value).replace(/\D/g,''); if(!v) return;
+  if(v.length>=3){ var hh=+v.slice(0,v.length-2), mm=v.slice(-2); if(hh>=1&&hh<=12&&+mm<=59){ h.value=hh; m.value=mm; m.focus(); return; } if(+v.slice(0,2)>=1&&+v.slice(0,2)<=12){ h.value=+v.slice(0,2); m.value=String(Math.min(59,+v.slice(2,4))); m.focus(); return; } }
+  if(v.length===2){ if(+v>=1&&+v<=12){ h.value=+v; m.focus(); return; } if(+v>12){ h.value=v.charAt(0); m.value=v.charAt(1); m.focus(); return; } }
+  if(v.length===1&&+v>=2) m.focus(); }
+document.addEventListener('input', function(e){ var t=e.target; if(t&&t.tagName==='INPUT'&&t.getAttribute('max')==='12'&&t.parentNode&&/(dual-input|o-time)/.test(t.parentNode.className||'')) oneTimeSplit(t); }, true);
 function oneNowIso(){ var t=new Date(); return oneToday()+'T'+onePad(t.getHours())+':'+onePad(t.getMinutes()); }
 function oneShareBlock(text, id){ id=id||('m'+Date.now()); return '<div class="o-msg" id="'+id+'">'+oneEsc(text)+'</div><div class="o-row"><button class="o-btn o-grn" onclick="oneCopy(\''+id+'\',this)">📋 نسخ الرسالة</button><button class="o-btn o-wa" onclick="oneShare(\''+id+'\')">📤 إرسال على الواتساب</button></div>'; }
 function oneCopy(id, btn){ var t=(document.getElementById(id)||{}).textContent||''; var done=function(){ if(btn){ var o=btn.textContent; btn.textContent='✅ تم النسخ'; setTimeout(function(){ btn.textContent=o; },2000); } };
