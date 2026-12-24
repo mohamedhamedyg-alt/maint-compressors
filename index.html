@@ -1109,7 +1109,7 @@ td.mg-fz2{position:sticky;right:48px;background:#F4F8FC;font-weight:700;text-ali
       <div style="font-size:14px;font-weight:700;color:#B8D4E8">منطقة القناة وسيناء</div>
       <div style="display:flex;align-items:center;gap:8px">
         <span id="d-cap-credit" dir="rtl" style="display:inline-block;direction:rtl;unicode-bidi:isolate;background:#fff;color:#0D2B4E;font-size:16px;font-weight:800;padding:8px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.2)">تصميم وتنفيذ : مهندس / محمـد أبـو النجـا</span>
-        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V239</span>
+        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V240</span>
       </div>
     </div>
   </div>
@@ -1744,7 +1744,7 @@ loadTariffSettings();
 // تسخين السيرفر مبكراً (يقلل بطء أول تحميل — cold start)
 try{ fetch(APPS_SCRIPT_URL+'?action=ping').catch(()=>{}); }catch(e){}
 // ══════════ التحديث التلقائى: النسخ القديمة عند المشرفين تُحدَّث نفسها ══════════
-const APP_BUILD = 239; // ← يرتفع مع كل إصدار جديد من الواجهة
+const APP_BUILD = 240; // ← يرتفع مع كل إصدار جديد من الواجهة
 function pushAppVer(){ // المسؤول (على أحدث نسخة دائماً) يرفع رقم الإصدار على السيرفر تلقائياً
   try{ fetch(APPS_SCRIPT_URL+'?action=setappver&v='+APP_BUILD).catch(()=>{}); }catch(e){}
 }
@@ -8908,12 +8908,12 @@ var ONE_OV_STACK=[];
 function oneOv(title, sub, html, onBack){
   var ov=document.getElementById('one-ov'); if(!ov){ ov=document.createElement('div'); ov.id='one-ov'; document.body.appendChild(ov); }
   ov.innerHTML='<div class="oh"><div class="tt"><b>'+oneEsc(title)+'</b><div>'+oneEsc(sub||'')+'</div></div><button class="bk" onclick="oneOvBack()">⬅ رجوع</button></div><div class="ob" id="one-ob">'+html+'</div>';
-  if(ov.style.display!=='block'){ ov.style.display='block'; document.body.style.overflow='hidden'; ONE_OV_STACK=[]; try{ history.pushState({oneOv:1}, ''); }catch(e){} }
+  if(ov.style.display!=='block'){ ov.style.display='block'; document.body.style.overflow='hidden'; ONE_OV_STACK=[]; }
   ov.scrollTop=0; if(onBack) ONE_OV_STACK.push(onBack);
 }
 function oneOvBack(){ if(ONE_OV_STACK.length){ var cb=ONE_OV_STACK.pop(); cb(); return; } oneOvClose(); }
-function oneOvClose(fromPop){ var ov=document.getElementById('one-ov'); if(!ov||ov.style.display!=='block') return; ov.style.display='none'; ov.innerHTML=''; document.body.style.overflow=''; ONE_OV_STACK=[]; if(!fromPop){ try{ if(history.state&&history.state.oneOv) history.back(); }catch(e){} } try{ oneAfterOv(); }catch(e){} }
-window.addEventListener('popstate', function(){ var ov=document.getElementById('one-ov'); if(ov&&ov.style.display==='block') oneOvClose(true); });
+function oneOvClose(fromPop){ var ov=document.getElementById('one-ov'); if(!ov||ov.style.display!=='block') return; ov.style.display='none'; ov.innerHTML=''; document.body.style.overflow=''; ONE_OV_STACK=[]; try{ oneAfterOv(); }catch(e){} }
+
 function oneAfterOv(){ try{ oneHubRefresh(); }catch(e){} var tab=document.getElementById('tab-daily'); if(tab&&tab.classList.contains('active')&&document.getElementById('sup-tabs-area')&&document.getElementById('sup-tabs-area').style.display!=='none'){ try{ oneDailyStops(); }catch(e){} } }
 
 // ═══════════ 🚨 بلاغ عطل ═══════════
@@ -9685,6 +9685,32 @@ function jrFbTest(){ var e=document.getElementById('jset-e3'); var who=jrPushId(
   var _ur=jrUsageRender; jrUsageRender=function(){ _ur(); var pn={}; (JR.pushn||[]).forEach(function(x){ pn[x.kind+':'+x.id]=1; }); var r=JR.use; if(!r||!r.stations) return; var ob=document.getElementById('one-ob');
     var names={}; (r.stations||[]).forEach(function(s){ names[s.name]=pn['st:'+s.code]; }); (r.team||[]).forEach(function(t){ names[t.name]=pn['tm:'+t.no]; });
     ob.querySelectorAll('.jr-u .nm').forEach(function(el){ var nm=(el.firstChild&&el.firstChild.textContent||'').trim(); if(nm in names) el.insertAdjacentHTML('beforeend', '<small>'+(names[nm]?'🔔 الإشعارات مفعّلة':'🔕 الإشعارات غير مفعّلة')+'</small>'); }); }; })();
+
+// ═══════════ زرار الرجوع (الموبايل/المتصفح): يرجع خطوة خطوة لآخر شاشة، وفى الآخر يطلب تأكيد الخروج — لكل الأدوار ═══════════
+(function(){ var EXIT=false;
+  var css=document.createElement('style'); css.textContent='#jr-exit{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:none;align-items:flex-end;justify-content:center}#jr-exit.on{display:flex}#jr-exit .bx{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px 22px;font-family:Cairo,sans-serif;text-align:center}#jr-exit .q{font-size:18px;font-weight:900;color:#0D2B4E;margin-bottom:14px}#jr-exit .rw{display:flex;gap:10px}#jr-exit button{flex:1;border:none;border-radius:12px;padding:12px;font-family:Cairo,sans-serif;font-weight:900;font-size:16px;cursor:pointer}#jr-exit .y{background:linear-gradient(180deg,#EF4444,#B91C1C);color:#fff}#jr-exit .n{background:#E2E8F0;color:#334155}#jr-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;border-radius:12px;padding:10px 16px;font-family:Cairo,sans-serif;font-weight:800;z-index:100001;display:none}';
+  document.head.appendChild(css);
+  var dlg=document.createElement('div'); dlg.id='jr-exit'; dlg.innerHTML='<div class="bx"><div class="q" id="jr-exit-q"></div><div class="rw"><button class="y" id="jr-exit-y">نعم، خروج</button><button class="n" id="jr-exit-n">لا، البقاء</button></div></div>'; (document.body||document.documentElement).appendChild(dlg);
+  var toast=document.createElement('div'); toast.id='jr-toast'; (document.body||document.documentElement).appendChild(toast);
+  function vis(id){ var e=document.getElementById(id); return !!(e && e.style.display!=='none' && e.offsetParent!==null); }
+  function trap(){ try{ history.pushState({oneTrap:1}, ''); }catch(e){} }
+  function ask(q, yes){ document.getElementById('jr-exit-q').textContent=q; dlg.classList.add('on'); document.getElementById('jr-exit-y').onclick=function(){ dlg.classList.remove('on'); yes(); }; document.getElementById('jr-exit-n').onclick=function(){ dlg.classList.remove('on'); }; }
+  function toLogin(){ try{ jrSetMe(null); }catch(e){} try{ var ov=document.getElementById('one-ov'); if(ov&&ov.style.display==='block') oneOvClose(); }catch(e){} if(typeof resetToLogin==='function') resetToLogin(); else location.reload(); }
+  function onBack(){
+    if(dlg.classList.contains('on')){ dlg.classList.remove('on'); return; }
+    var ban=document.getElementById('jr-ban'); if(ban&&ban.classList.contains('on')){ ban.classList.remove('on'); return; }
+    var ov=document.getElementById('one-ov'); if(ov&&ov.style.display==='block'){ oneOvBack(); return; }
+    var mods=Array.prototype.slice.call(document.querySelectorAll('[id$="-modal"]')).filter(function(x){ return getComputedStyle(x).display!=='none' && x.offsetParent!==null; }); if(mods.length){ mods[mods.length-1].style.display='none'; return; }
+    if(vis('dashboard-screen')){ if(typeof dashboardBackToHub==='function') dashboardBackToHub(); return; }
+    if(vis('form-screen')){ var area=document.getElementById('sup-tabs-area'); if(area && area.style.display!=='none' && area.offsetParent!==null){ if(document.getElementById('one-steps') && vis('one-steps') && typeof ONE_STEP!=='undefined' && ONE_STEP>1){ oneGo(ONE_STEP-1); return; } backToHub(); return; } ask('تسجيل الخروج من المحطة؟', toLogin); return; }
+    if(vis('mgr-screen')){ var ma=document.getElementById('mgr-sections-area'); if(ma && ma.style.display!=='none'){ mgrBackToHub(); return; } ask('الخروج من شاشة المسئول؟', toLogin); return; }
+    if(vis('maint-screen')){ ask('الخروج من صفحة الصيانة؟', toLogin); return; }
+    if(vis('convert-screen')){ toLogin(); return; }
+    ask('الخروج من البرنامج؟', function(){ EXIT=true; try{ window.close(); }catch(e){} try{ history.back(); }catch(e){} toast.textContent='اضغط رجوع مرة أخرى للخروج'; toast.style.display='block'; setTimeout(function(){ toast.style.display='none'; EXIT=false; trap(); }, 2500); });
+  }
+  window.addEventListener('popstate', function(){ if(EXIT) return; try{ onBack(); }catch(e){ console.warn(e); } trap(); });
+  try{ history.replaceState({oneBase:1}, ''); }catch(e){} trap();
+})();
 
 
 </script>
