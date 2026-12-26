@@ -1109,7 +1109,7 @@ td.mg-fz2{position:sticky;right:48px;background:#F4F8FC;font-weight:700;text-ali
       <div style="font-size:14px;font-weight:700;color:#B8D4E8">منطقة القناة وسيناء</div>
       <div style="display:flex;align-items:center;gap:8px">
         <span id="d-cap-credit" dir="rtl" style="display:inline-block;direction:rtl;unicode-bidi:isolate;background:#fff;color:#0D2B4E;font-size:16px;font-weight:800;padding:8px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.2)">تصميم وتنفيذ : مهندس / محمـد أبـو النجـا</span>
-        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V248</span>
+        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V249</span>
       </div>
     </div>
   </div>
@@ -1744,7 +1744,7 @@ loadTariffSettings();
 // تسخين السيرفر مبكراً (يقلل بطء أول تحميل — cold start)
 try{ fetch(APPS_SCRIPT_URL+'?action=ping').catch(()=>{}); }catch(e){}
 // ══════════ التحديث التلقائى: النسخ القديمة عند المشرفين تُحدَّث نفسها ══════════
-const APP_BUILD = 248; // ← يرتفع مع كل إصدار جديد من الواجهة
+const APP_BUILD = 249; // ← يرتفع مع كل إصدار جديد من الواجهة
 function pushAppVer(){ // المسؤول (على أحدث نسخة دائماً) يرفع رقم الإصدار على السيرفر تلقائياً
   try{ fetch(APPS_SCRIPT_URL+'?action=setappver&v='+APP_BUILD).catch(()=>{}); }catch(e){}
 }
@@ -9629,7 +9629,7 @@ function jrTick(){ if(document.hidden) return; var m=jrMe(); var ov=document.get
       if(JR.seen){ var fresh=L.nw.filter(function(s){ return JR.seen.indexOf(String(s.id))<0; }); if(fresh.length){ var s=fresh[0]; jrBanner('🔴 بلاغ جديد — '+(jrStName(s))+' · '+(s.equip_label||''), function(){ JR.sub='new'; oneMaintHub('faults'); }); } }
       JR.seen=ids; var sig=L.all.map(function(s){ return s.id+':'+jrStage(s)+':'+jrNotesN(s); }).join(','); var changed=sig!==JR.sig; JR.sig=sig; if(!changed) return;
       var busy=document.querySelector('[id^="omf-"] .o-sub, [id^="omf-"] .o-msg, [id^="omf-"] .o-hint, [id^="odu-"] .o-sub, details.jr-more[open]') || (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
-      if(busy) return; if(ovOpen && ONE_M.tab && /البلاغات|الإنذارات|الصيانات|قطع الغيار/.test((document.querySelector('#one-ov .oh .tt b')||{}).textContent||'')) oneMRender(); else if(jrVis('maint-screen') && !ovOpen){ if(typeof jrHubRender==='function') jrHubRender(1); } }).catch(function(){}); return; }
+      if(busy) return; if(ovOpen && JR.pg){ if(typeof jrPgShow==='function') jrPgShow(JR.pg, 1); return; } if(ovOpen && ONE_M.tab && /البلاغات|الإنذارات|الصيانات|قطع الغيار/.test((document.querySelector('#one-ov .oh .tt b')||{}).textContent||'')) oneMRender(); else if(jrVis('maint-screen') && !ovOpen){ if(typeof jrHubRender==='function') jrHubRender(1); } }).catch(function(){}); return; }
   var st=(typeof currentStation!=='undefined')?currentStation:null; if(!m && st && jrVis('sup-hub')){ oneApiM({action:'pconfirm', code:st.code}).then(function(r){ var ids=((r&&r.list)||[]).map(function(s){ return String(s.id); }); jrBadge(ids.length);
       if(JR.seenC){ var f=ids.filter(function(x){ return JR.seenC.indexOf(x)<0; }); if(f.length) jrBanner('✔️ مطلوب تأكيد عودة التشغيل', function(){ var b=document.getElementById('jr-sconf'); if(b) b.scrollIntoView({behavior:'smooth'}); }); }
       var ch=JR.seenC===null || ids.join(',')!==JR.seenC.join(','); JR.seenC=ids; if(ch && !document.querySelector('#jr-sconf input')) jrSupConfirm(); }).catch(function(){}); } }
@@ -10238,16 +10238,18 @@ oneMTilesHTML=function(p){ var m=jrMe(); var L=jrLists(p); var c=oneMCounts(p); 
   var ttl=m? (m.title|| (oneEsc(m.level||'')+(m.dept?' · '+oneEsc(m.dept):'')+(m.owner?' · كل المنطقة':' · '+oneEsc((m.cover||[]).join(' · '))))) : 'عرض فقط';
   var h=m? '<div class="jidb">'+(m.owner?'':'<button onclick="jrCodeOpen()" title="تغيير كود الدخول">🔑</button>')+'<div class="nm">👤 '+oneEsc(m.name)+'<small>'+ttl+'</small></div>'+jrBell()+'<button onclick="jrLogoutAsk()">🔒</button></div>' : '';
   if(m && !m.owner) h+='<div class="jseg"><button class="'+(JR.scope!=='all'?'on':'')+'" onclick="JR.scope=\'mine\';jrHubRender(1)">📍 منطقتى</button><button class="'+(JR.scope==='all'?'on':'')+'" onclick="JR.scope=\'all\';jrHubRender(1)">🗺 كل المنطقة</button></div>';
-  var openF='jrOpenFaults()';
-  h+=jrSecH('⚡ الشغل')+'<div class="k3g">'+(stopped.length?jrK3({ic:'⛔', n:stopped.length, t:'محطات متوقفة بالكامل', c:'red', w:1, fn:'jrHubStopped()'}):'')+
-    jrK3({ic:'🧰', n:mine.length+L.nw.length, t:(m&&!m.owner?'البلاغات':'البلاغات المفتوحة'), c:'blu', keep:1, go:(m&&!m.owner&&mine.length?mine.length+' معاك':''), fn:openF})+
+  var comps=jrFList('comp'), hoses=jrFList('hose'), myL=(m&&!m.owner)? jrFList('mine') : []; var fullN=jrUniq(comps.filter(function(s){ return s.station_stopped; }).map(function(s){ return {id:s.code}; })).length;
+  var K=function(o, sub){ var x=jrK3(o); return sub? x.replace('<div class="t">'+o.t+'</div>','<div class="t">'+o.t+'</div><div class="s">'+sub+'</div>') : x; };
+  h+=jrSecH('⚡ الأعطال')+'<div class="k3g">'+(myL.length?K({ic:'🧰', n:myL.length, t:'بلاغاتى', c:'blu', w:1, fn:'jrPgOpen({k:\'flist\', kind:\'mine\'})'}, 'البلاغات اللى معاك'):'')+
+    K({ic:'⚙️', n:comps.length, t:'ضواغط متوقفة', c:'red', fn:'jrPgOpen({k:\'flist\', kind:\'comp\'})'}, fullN?'منها '+fullN+' محطة متوقفة بالكامل':'')+
+    K({ic:'⛽', n:hoses.length, t:'هوزات متوقفة', c:'ind', fn:'jrPgOpen({k:\'flist\', kind:\'hose\'})'})+
     jrK3({ic:'🔔', n:al, t:'الإنذارات', c:'amb', fn:'oneMaintHub(\'alerts\')'})+jrK3({ic:'📦', n:parts, t:'قطع غيار منتظرة', c:'org', fn:'oneMaintHub(\'parts\')'})+'</div>';
   var nP=jrDueOf(p,'periodic').length, nL=jrDueOf(p,'lube').length, nS=jrDueOf(p,'safety').length, nC=jrC2Exp();
   if(nC==null) jrC2Load().then(function(){ if(document.getElementById('one-mhub-inline')) jrHubRender(1); });
   var dk=function(k){ return 'jrDuePage(\''+k+'\')'; };
   h+=jrSecH('🗓 المتأخر')+'<div class="k3g">'+jrK3({ic:'🛠', n:nP, t:'صيانات دورية متأخرة', c:'nav', fn:dk('periodic')})+jrK3({ic:'🛢', n:nL, t:'تشحيم متأخر', c:'ind', fn:dk('lube')})+jrK3({ic:'🦺', n:nS, t:'فحص معدات الأمان متأخر', c:'tel', fn:dk('safety')})+jrK3({ic:'🧪', n:(nC==null?'…':nC), t:'معايرات متأخرة', c:'sl', fn:'ONE_CA.f=\'exp\';oneCalibAll()'})+'</div>';
   h+='<div id="jr-hl"></div>';
-  var tools=[jrK3({ic:'🛠', t:'كل الصيانات', c:'grn', go:'', fn:'jrDuePage(\'\')'}), jrK3({ic:'🧪', t:'المعايرة — كل المحطات', c:'pur', go:'', fn:'ONE_CA.f=\'all\';oneCalibAll()'}), jrK3({ic:'📋', t:'كل البلاغات', c:'org', go:'', fn:'JR.sub=\'all\';oneMaintHub(\'faults\')'})];
+  var tools=[jrK3({ic:'🛠', t:'كل الصيانات', c:'grn', go:'', fn:'jrDuePage(\'\')'}), jrK3({ic:'🧪', t:'المعايرة — كل المحطات', c:'pur', go:'', fn:'ONE_CA.f=\'all\';oneCalibAll()'}), ];
   if(!m||m.owner||jrIsAsg()) tools.push(jrK3({ic:'📈', t:'تقييم أداء الصيانة', c:'blu', go:'', fn:'jrKpiOpen()'}));
   if(m&&m.owner) tools.push(jrK3({ic:'⚙️', t:'الإعدادات', c:'sl', go:'', fn:'jrSettingsSheet()'}));
   h+=jrSecH('🧭 أدوات')+'<div class="k3g c3">'+tools.join('')+'</div>';
@@ -10268,7 +10270,7 @@ function jrMgrHubDraw(){ var hub=document.getElementById('mgr-hub'); if(!hub) re
     K({ic:'📊', t:'أداء المحطات اليومى', c:'nav', go:(sent==null?'…':sent+'/'+tot), keep:1, fn:'openMgrSection(\'perf\')'}, 'المرسلة · تحقيق خطة اليوم · الكفاءة')+
     K({ic:'⚙️', n:comps?comps.length:null, t:'ضواغط متوقفة', c:'red', keep:1, go:'', fn:'jrStopSheet(\'comp\')'}, full?'منها '+full+' محطة متوقفة بالكامل':'')+
     K({ic:'⛽', n:hoses?hoses.length:null, t:'هوزات متوقفة', c:'ind', go:'', fn:'jrStopSheet(\'hose\')'})+
-    K({ic:'🚨', n:op?op.length:null, t:'بلاغات مفتوحة', c:'org', go:'', fn:'JR.sub=\'all\';ONE_M.region=\'\';oneMaintHub(\'faults\')'}, nNew?nNew+' لم تُستلم':'')+
+    ''+
     K({ic:'📈', t:'منحنى المبيعات', c:'pur', go:'', fn:'openMgrSection(\'sales\')'}, 'مقابل الخطة — المنطقة أو محطة')+
     K({ic:'⚡', t:'محاضر التضامن', c:'blu', go:'', fn:'openMgrSection(\'tadamon\')'})+
     K({ic:'🔔', n:al, t:'الإنذارات', c:'amb', go:'', fn:'oneMaintHub(\'alerts\')'}, 'تشغيل · أداء · كهرباء · صيانة')+
@@ -10409,6 +10411,100 @@ function jrDuePage(k){ JR.dueKind=k||''; var p=ONE_M.pack||{}; var q={}; for(var
 (function(){ var _ds=oneMDoneSend; oneMDoneSend=function(id, i){ var r=_ds.apply(this, arguments); var t=0; var chk=function(){ var b=document.getElementById(id); if(b && /تم التسجيل/.test(b.textContent)){ b.innerHTML='<div class="o-ok">✔ تم التنفيذ — اتسجّل</div>'; var btn=b.previousElementSibling&&b.previousElementSibling.querySelector('button'); if(btn) btn.remove(); ONE_M.pack=null; return; } if(++t<40) setTimeout(chk, 300); }; setTimeout(chk, 300); return r; }; })();
 // «فتح البلاغ» من أى صفحة: الرجوع يرجع للصفحة اللى كنت فيها
 jrOpenStop=function(id){ var sv=jrOvSnap(); JR.sub='all'; ONE_M.region=''; oneMaintHub('faults'); if(sv) ONE_OV_STACK.push(function(){ jrOvRestore(sv); }); var tries=0; var go=function(){ var el=document.getElementById('om-'+id); if(el){ el.scrollIntoView({behavior:'smooth', block:'center'}); el.classList.add('jr-hl'); } else if(++tries<20) setTimeout(go, 400); }; setTimeout(go, 600); };
+
+// ═══════════ V249: كارت ← ملخص ← تفاصيل الحالة · من غير تكرار ═══════════
+(function(){ var l=document.getElementById('jr-remember'); if(l) l.innerHTML='<input type="checkbox" id="jr-rem-cb" checked> 🔐 حفظ بيانات الدخول'; })();
+(function(){ var css=document.createElement('style'); css.textContent=`
+.jsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}.jsum div{background:#fff;border-radius:12px;padding:8px 4px;text-align:center;font-weight:900;font-size:12px;color:#475569;box-shadow:0 3px 0 #E2E8F0;line-height:1.4}.jsum b{display:block;font-size:20px;color:#0D2B4E;direction:ltr}
+.jgh2{display:flex;justify-content:space-between;font-size:13.5px;font-weight:900;color:#0D2B4E;margin:12px 2px 6px}
+.jrow{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:7px;box-shadow:0 3px 0 #E2E8F0;border-right:5px solid var(--c,#DC2626);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.jrow:active{transform:translateY(2px)}
+.jrow .m{flex:1;min-width:0}.jrow .m b{display:block;font-size:15px;color:#0D2B4E;line-height:1.5}.jrow .m span{font-size:12.5px;font-weight:800;color:#475569;line-height:1.6}
+.jrow .r{text-align:left;font-size:11.5px;font-weight:900;white-space:nowrap;color:#64748B}.jrow .r i{display:block;font-style:normal;color:#94A3B8;font-size:20px;text-align:left;line-height:1}
+.jp{border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:900;display:inline-block;margin-bottom:2px}.jp.r{background:#FEE2E2;color:#B91C1C}.jp.a{background:#FEF3C7;color:#92400E}.jp.b{background:#DBEAFE;color:#1E3A8A}.jp.g{background:#DCFCE7;color:#166534}
+.jmore{display:flex;align-items:center;justify-content:space-between;background:#fff;border:2px dashed #CBD5E1;border-radius:14px;padding:10px 12px;margin:6px 0;font-weight:900;color:#334155;cursor:pointer}
+@media(min-width:1000px){ #one-ov .ob:has(.jrow){max-width:min(1100px,94vw)} }
+`; document.head.appendChild(css); })();
+// ── نظام الصفحات: كل صفحة لها «مواصفة» — الرجوع يرجّع الصفحة اللى قبلها محدّثة ──
+JR.pg=null; JR.inPg=false;
+(function(){ var _ov=oneOv; oneOv=function(){ if(!JR.inPg) JR.pg=null; JR.oldPg=false; return _ov.apply(this, arguments); };
+  var _oc=oneOvClose; oneOvClose=function(){ JR.pg=null; return _oc.apply(this, arguments); };
+  var _mh=oneMaintHub; oneMaintHub=function(tab){ var r=_mh.apply(this, arguments); JR.oldPg=true; return r; }; })();
+function jrPgOpen(spec){ var open=jrOvOpen(); var prev=open?JR.pg:null; var sv=(open&&!prev)?jrOvSnap():null; jrPgShow(spec); if(prev) ONE_OV_STACK.push(function(){ jrPgShow(prev); }); else if(sv) ONE_OV_STACK.push(function(){ jrOvRestore(sv); }); }
+function jrPgShow(spec, quiet){ var R=JR_PAGES[spec.k]; if(!R) return; var t=R.title(spec), s=R.sub?R.sub(spec):''; var draw=function(html){ JR.inPg=true; var y=quiet&&jrOvOpen()?document.getElementById('one-ov').scrollTop:0; try{ oneOv(t, s, html); } finally{ JR.inPg=false; } JR.pg=spec; if(y) document.getElementById('one-ov').scrollTop=y; };
+  if(!quiet) draw('<div class="o-card" style="text-align:center">⏳ جارٍ التحميل...</div>');
+  R.load(spec).then(function(){ if(!jrOvOpen() || (JR.pg && JR.pg!==spec && JSON.stringify(JR.pg)!==JSON.stringify(spec))) return; draw(R.html(spec)); var t2=R.title(spec), s2=R.sub?R.sub(spec):''; var b=document.querySelector('#one-ov .oh .tt b'), d=document.querySelector('#one-ov .oh .tt div'); if(b) b.textContent=t2; if(d) d.textContent=s2; }).catch(function(e){ draw('<div class="o-err">تعذّر التحميل: '+oneEsc(e&&e.message||e)+'</div>'); }); }
+function jrPgRender(){ if(JR.pg && jrOvOpen()) jrPgShow(JR.pg, 1); }
+function jrPackLoad(force){ if(ONE_M.pack && !force) return Promise.resolve(ONE_M.pack); return oneMLoad(); }
+function jrAllStops(){ var p=ONE_M.pack||{}; return jrUniq((p.openStops||[]).concat(p.pendingConfirm||[])); }
+function jrFindStop(id){ return jrAllStops().filter(function(s){ return +s.id===+id; })[0]||null; }
+function jrRowStop(s){ var g=jrStage(s), L=JR_STG[g]; var c=g==='new'?'#DC2626':(g==='parts'||g==='ongoing'?'#F59E0B':(g==='confirm'?'#16A34A':'#2563EB')); var cls=g==='new'?'r':(g==='parts'||g==='ongoing'?'a':(g==='confirm'?'g':'b'));
+  return '<div class="jrow" style="--c:'+c+'" onclick="jrPgOpen({k:\'stop\', id:'+s.id+'})"><div class="m"><b>🏭 '+oneEsc(jrStName(s))+'</b><span>'+oneEsc(s.equip_label||'')+(s.desc?' · '+oneEsc(s.desc):'')+(s.ack_by?' · 👷 '+oneEsc(s.ack_by):'')+'</span></div><div class="r"><span class="jp '+cls+'">'+L[0]+'</span><br>منذ '+oneDur(oneMins(s.stop_at))+'<i>‹</i></div></div>'; }
+function jrByGov(list, rowFn){ var by={}; list.forEach(function(x){ var g=jrGov(x)||'—'; (by[g]=by[g]||[]).push(x); }); return JR_GOVS.concat(['—']).filter(function(g){ return by[g]; }).map(function(g){ return '<div class="jgh2"><span>'+oneEsc(g)+'</span><span>'+by[g].length+'</span></div>'+by[g].map(rowFn).join(''); }).join(''); }
+function jrFList(kind){ var m=jrMe(); return jrAllStops().filter(function(s){ var g=jrStage(s); if(g==='closed') return false; if(kind==='mine') return m && String(s.ack_no)===String(m.no); if(!jrInScope(s)) return false; if(g==='confirm') return false; return kind==='hose'? s.equip==='hose' : s.equip!=='hose'; }).sort(function(a,b){ return String(a.stop_at).localeCompare(String(b.stop_at)); }); }
+var JR_PAGES={
+  flist:{ title:function(sp){ return {comp:'⚙️ ضواغط متوقفة', hose:'⛽ هوزات متوقفة', mine:'🧰 بلاغاتى'}[sp.kind]; }, sub:function(sp){ return 'ملخص — اضغط على الحالة للتفاصيل'; }, load:function(){ return jrPackLoad(); },
+    html:function(sp){ var L=jrFList(sp.kind); if(!L.length) return '<div class="o-card o-ok" style="text-align:center">لا يوجد ✓</div>';
+      var nw=L.filter(function(s){ return jrStage(s)==='new'; }).length, full=jrUniq(L.filter(function(s){ return s.station_stopped; }).map(function(s){ return {id:s.code}; })).length;
+      var h='<div class="jsum"><div><b>'+L.length+'</b>'+(sp.kind==='mine'?'معاك':'متوقفة')+'</div><div><b>'+nw+'</b>لم تُستلم</div><div><b>'+(sp.kind==='comp'?full:jrUniq(L.map(function(s){ return {id:s.code}; })).length)+'</b>'+(sp.kind==='comp'?'محطة متوقفة بالكامل':'محطة')+'</div></div>';
+      if(sp.kind==='comp'){ var F=L.filter(function(s){ return s.station_stopped; }), P=L.filter(function(s){ return !s.station_stopped; }); if(F.length) h+='<div class="jgh2" style="color:#B91C1C"><span>⛔ محطات متوقفة بالكامل</span><span>'+F.length+'</span></div>'+F.map(jrRowStop).join(''); if(P.length) h+='<div class="jgh2"><span>⚙️ ضاغط متوقف والمحطة شغالة</span><span>'+P.length+'</span></div>'+P.map(jrRowStop).join(''); return h; }
+      return h+jrByGov(L, jrRowStop); } },
+  stop:{ title:function(sp){ var s=jrFindStop(sp.id); return s? '🏭 '+jrStName(s) : 'تفاصيل البلاغ'; }, sub:function(sp){ var s=jrFindStop(sp.id); return s? (s.equip_label||'')+' — تفاصيل البلاغ' : ''; }, load:function(sp){ return jrPackLoad(!jrFindStop(sp.id)); },
+    html:function(sp){ var s=jrFindStop(sp.id); if(!s) return '<div class="o-card o-ok" style="text-align:center">البلاغ ده اتقفل أو اتحذف ✓</div>'; return jrCard(s); } },
+  due:{ title:function(sp){ return JR_DUE_T[sp.kind||'']; }, sub:function(sp){ return (JR.scope==='all'||!jrMe()||jrMe().owner?'كل المنطقة':'منطقتى')+' — اضغط على البند للتفاصيل'; }, load:function(){ return jrPackLoad(); }, html:function(sp){ return jrDueSum(sp); } },
+  dueItem:{ title:function(sp){ var x=ONE_M.dueList&&ONE_M.dueList[sp.i]; return x? '🏭 '+(x.station||oneMStName(x.code)) : 'الصيانة'; }, sub:function(sp){ var x=ONE_M.dueList&&ONE_M.dueList[sp.i]; return x? (x.kind_l||'')+' — تفاصيل' : ''; }, load:function(){ return Promise.resolve(); }, html:function(sp){ return jrDueItem(sp.i); } },
+  sup:{ title:function(){ return '⏱ أعطال المحطة'; }, sub:function(){ return (currentStation||{}).name||''; }, load:function(){ return oneLoadStops(true); }, html:function(){ return jrSupSum('run'); } },
+  supHist:{ title:function(sp){ return sp.tab==='cl'?'✓ المغلقة اليوم':'📅 آخر 30 يوم'; }, sub:function(){ return (currentStation||{}).name||''; }, load:function(){ return oneLoadStops(); }, html:function(sp){ return jrSupSum(sp.tab); } },
+  supStop:{ title:function(sp){ var s=oneFindStop(sp.id); return s? '⏱ '+(s.equip_label||'') : 'تفاصيل البلاغ'; }, sub:function(){ return (currentStation||{}).name||''; }, load:function(sp){ return oneLoadStops(!oneFindStop(sp.id)); },
+    html:function(sp){ var s=oneFindStop(sp.id); if(!s) return '<div class="o-card o-ok" style="text-align:center">✓ البلاغ ده اتحذف</div>'; return oneStopCard(s); } }
+};
+// ── الصيانات: ملخص ← تفاصيل البند ──
+function jrDueRows(k){ var p=ONE_M.pack||{}; var all=jrDueList(p); var kf=function(d){ return !k || (k==='periodic'? (d.kind==='periodic'||d.kind==='engine') : d.kind===k); }; return all.filter(kf); }
+function jrDueRank(x){ return x.err?0:(x.level==='late'?1:(x.level==='soon'?2:3)); }
+function jrDueRowHTML(x){ var i=ONE_M.dueList.indexOf(x); var r=jrDueRank(x); var rem=x.err?'مراجعة العداد':(x.unknown?'بدون نقطة بداية':(x.remaining<0?'متأخرة '+Math.abs(x.remaining)+' '+x.unit:'باقى '+x.remaining+' '+x.unit));
+  return '<div class="jrow" style="--c:'+(r<=1?'#DC2626':(r===2?'#F59E0B':'#94A3B8'))+'" onclick="jrPgOpen({k:\'dueItem\', i:'+i+'})"><div class="m"><b>🏭 '+oneEsc(x.station||oneMStName(x.code))+'</b><span>'+(x.comp?'ضاغط '+oneEsc(String(x.comp).replace('c',''))+' · ':'')+oneEsc(x.kind_l||'')+(x.next?' — '+oneEsc(x.next):'')+'</span></div><div class="r"><span class="jp '+(r<=1?'r':(r===2?'a':'b'))+'">'+oneEsc(rem)+'</span><i>‹</i></div></div>'; }
+function jrDueSum(sp){ var k=sp.kind||'', all=jrDueRows(k); ONE_M.dueList=all.slice();
+  var hot=all.filter(function(x){ return jrDueRank(x)<=1; }).sort(function(a,b){ return jrDueRank(a)-jrDueRank(b) || (a.remaining||0)-(b.remaining||0); });
+  if(sp.part==='soon') hot=all.filter(function(x){ return jrDueRank(x)===2; }); if(sp.part==='ok') hot=all.filter(function(x){ return jrDueRank(x)===3 && !x.unknown; }); if(sp.part==='unk') hot=all.filter(function(x){ return x.unknown&&!x.err; });
+  var maxL=Math.max.apply(null, [0].concat(all.filter(function(x){ return x.remaining<0; }).map(function(x){ return -x.remaining; })));
+  var h= sp.part? '' : '<div class="jsum"><div><b>'+all.filter(function(x){ return jrDueRank(x)<=1; }).length+'</b>متأخرة</div><div><b>'+jrUniq(all.filter(function(x){ return jrDueRank(x)<=1; }).map(function(x){ return {id:x.code}; })).length+'</b>محطة</div><div><b>'+(maxL||'—')+'</b>أقصى تأخير</div></div>';
+  h+= hot.length? jrByGov(hot, jrDueRowHTML) : '<div class="o-card o-ok" style="text-align:center">لا يوجد ✓</div>';
+  if(!sp.part){ var nS=all.filter(function(x){ return jrDueRank(x)===2; }).length, nO=all.filter(function(x){ return jrDueRank(x)===3 && !x.unknown; }).length, nU=all.filter(function(x){ return x.unknown&&!x.err; }).length;
+    if(nS) h+='<div class="jmore" onclick="jrPgOpen({k:\'due\', kind:\''+k+'\', part:\'soon\'})"><span>🟠 قريبة الاستحقاق ('+nS+')</span><span>‹</span></div>';
+    if(nO) h+='<div class="jmore" onclick="jrPgOpen({k:\'due\', kind:\''+k+'\', part:\'ok\'})"><span>🟢 باقى البنود ('+nO+')</span><span>‹</span></div>';
+    if(nU) h+='<div class="jmore" onclick="jrPgOpen({k:\'due\', kind:\''+k+'\', part:\'unk\'})"><span>⚪ بدون نقطة بداية ('+nU+')</span><span>‹</span></div>'; }
+  return h; }
+function jrDueItem(i){ var x=ONE_M.dueList&&ONE_M.dueList[i]; if(!x) return '<div class="o-card o-hint">البند غير موجود</div>'; var lv=x.err?oneLvl('err'):oneLvl(x.level); var rem=x.err?'مراجعة العداد':(x.unknown?'بدون نقطة بداية':(x.remaining<0?'متأخرة '+Math.abs(x.remaining)+' '+x.unit:'باقى '+x.remaining+' '+x.unit));
+  var h='<div class="o-stop" style="border-color:#DC2626"><div class="jr-stn">🏭 '+oneEsc(x.station||oneMStName(x.code))+'</div><div class="eq">'+(x.comp?'ضاغط '+oneEsc(String(x.comp).replace('c',''))+' '+oneEsc(x.model||'')+' · ':'')+oneEsc(x.kind_l||'')+'</div>'+(x.next?'<div class="ds">الصيانة المطلوبة: '+oneEsc(x.next)+'</div>':'')+'<div class="jr-tl"><span class="o-pill '+lv[0]+'" style="margin:0">'+oneEsc(rem)+'</span>'+(x.expected&&x.expected!=='متأخرة'?' · متوقعة '+oneLtr(oneDmy(x.expected)):'')+'</div>'+(x.err?'<div class="o-err">'+oneEsc(x.err)+'</div>':'')+(x.warn?'<div class="o-warn">'+oneEsc(x.warn)+'</div>':'')+'</div>';
+  h+='<div id="odu-'+i+'"></div>'; setTimeout(function(){ var b=document.getElementById('odu-'+i); if(b && !b.innerHTML) oneMDoneForm('odu-'+i, i); }, 30); return h; }
+// ── المشرف: أعطال المحطة ملخص ← تفاصيل ──
+function jrSupRow(s){ var js=JR.jstart||'9999', J=String(s.report_at||'')>=js; var g= s.status==='closed'? (J && s.confirm_state!=='ok'?'confirm':'closed') : (s.status==='waiting'?((s.waiting_reason==='قطع غيار'||onePartsOf(s).length)?'parts':'ongoing'):(s.arrive_at?'onsite':(s.ack_no?'ack':'new'))); var L=JR_STG[g];
+  var cls=g==='new'?'r':(g==='parts'||g==='ongoing'?'a':(g==='confirm'||g==='closed'?'g':'b'));
+  return '<div class="jrow" style="--c:'+(g==='new'?'#DC2626':(cls==='a'?'#F59E0B':(cls==='g'?'#16A34A':'#2563EB')))+'" onclick="jrPgOpen({k:\'supStop\', id:'+s.id+'})"><div class="m"><b>'+oneEsc(s.equip_label||'')+'</b><span>'+oneEsc([s.reason,s.desc].filter(Boolean).join(' — '))+(s.ack_by?' · 👷 '+oneEsc(s.ack_by):'')+'</span></div><div class="r"><span class="jp '+cls+'">'+L[0]+'</span><br>'+(s.status==='closed'?oneDur(oneMins(s.stop_at, s.return_at)):'منذ '+oneDur(oneMins(s.stop_at)))+'<i>‹</i></div></div>'; }
+function jrSupSum(tab){ var all=(ONE_STOPS_CACHE&&ONE_STOPS_CACHE.list)||[]; var today=oneToday();
+  var run=all.filter(function(s){ return s.status!=='closed'; }), cl=all.filter(function(s){ return s.status==='closed' && String(s.return_at||'').slice(0,10)===today; }), m30=all.filter(function(s){ return oneMins(s.stop_at)<=43200; }).slice().reverse();
+  var h='';
+  if(tab==='run'){ h+='<div class="jsum"><div><b>'+run.length+'</b>جارية</div><div><b>'+run.filter(function(s){ return !s.ack_no; }).length+'</b>لم تُستلم</div><div><b>'+cl.length+'</b>عادت اليوم</div></div>';
+    h+= run.length? run.map(jrSupRow).join('') : '<div class="o-card o-ok" style="text-align:center">لا توجد أعطال جارية ✓</div>';
+    h+='<div class="jmore" onclick="jrPgOpen({k:\'supHist\', tab:\'cl\'})"><span>✓ المغلقة اليوم ('+cl.length+')</span><span>‹</span></div><div class="jmore" onclick="jrPgOpen({k:\'supHist\', tab:\'all\'})"><span>📅 آخر 30 يوم</span><span>‹</span></div>';
+    h+='<button class="o-btn o-red" onclick="oneFaultOpen({fromStops:1})">🚨 بلاغ عطل جديد</button>'; return h; }
+  var L=tab==='cl'?cl:m30; return L.length? L.map(jrSupRow).join('') : '<div class="o-card o-ok" style="text-align:center">لا يوجد</div>'; }
+oneStopsOpen=function(){ var st=currentStation; if(!st) return; jrMetaStart().then(function(){ if(JR.pg && JR.pg.k==='sup') return jrPgShow(JR.pg, 1); jrPgShow({k:'sup'}); }); };
+oneStopsRender=function(force){ ONE_STOPS_CACHE=null; if(JR.pg && /^sup/.test(JR.pg.k)) jrPgShow(JR.pg, 1); else jrPgOpen({k:'sup'}); };
+// تحديث الصفحة المفتوحة بعد أى حفظ
+jrRefresh=function(){ ONE_STOPS_CACHE=null; var ovOpen=jrOvOpen(); return oneMLoad().then(function(p){ if(ovOpen && JR.pg) jrPgShow(JR.pg, 1); else if(ovOpen && JR.oldPg) oneMRender(); else jrHubRender(1); }); };
+// «فتح البلاغ» من أى مكان ورابط الإشعار: صفحة البلاغ ده لوحده
+jrOpenStop=function(id){ jrPgOpen({k:'stop', id:+id}); };
+jrDeepLink=function(){ var id=null; try{ id=sessionStorage.getItem('jr_stop'); }catch(e){} if(!id || !jrMe()) return; try{ sessionStorage.removeItem('jr_stop'); }catch(e){} jrPackLoad(true).then(function(){ jrPgOpen({k:'stop', id:+id}); }); };
+// تحديثات البلاغ: الرجوع للصفحة اللى اتفتحت منها
+jrNotes=function(id, ctx){ var spec=JR.pg; JR.nctx=ctx; JR.nid=id; var fromOv=jrOvOpen(); oneOv('💬 تحديثات البلاغ', '', '<div class="o-card" style="text-align:center">⏳</div>', fromOv? function(){ if(spec) jrPgShow(spec); else if(ctx==='st') oneStopsOpen(); else oneOvClose(); } : null); jrNotesLoad(); };
+// صفحات الإنذارات وقطع الغيار من غير التابات المكررة
+(function(){ var _mr=oneMRender; oneMRender=function(){ if(!JR.oldPg) return; var p=ONE_M.pack, ob=document.getElementById('one-ob'); if(!p||!ob) return; if(ONE_M.tab==='alerts'){ ob.innerHTML=oneMAlerts(p); return; } if(ONE_M.tab==='parts'){ ob.innerHTML=oneMParts(p); return; } if(ONE_M.tab==='due'){ ob.innerHTML=jrDueSum({kind:''}); return; } return _mr.apply(this, arguments); }; })();
+// كروت الرئيسية: ضواغط · هوزات · بلاغاتى — من غير «البلاغات المفتوحة» و«المحطات المتوقفة بالكامل» ككروت لوحدها
+jrHubStopped=function(){ jrPgOpen({k:'flist', kind:'comp'}); };
+jrStopSheet=function(kind){ jrPgOpen({k:'flist', kind:kind==='hose'?'hose':'comp'}); };
+jrDuePage=function(k){ jrPgOpen({k:'due', kind:k||''}); };
+oneMDelSend=function(id){ var box=document.getElementById('om-'+id); onePostM({type:'stop_delete', id:id, by:oneTechName()}).then(function(){ ONE_STOPS_CACHE=null; if(ONE_M.pack){ ONE_M.pack.openStops=(ONE_M.pack.openStops||[]).filter(function(s){ return +s.id!==+id; }); ONE_M.pack.pendingConfirm=(ONE_M.pack.pendingConfirm||[]).filter(function(s){ return +s.id!==+id; }); } if(box){ box.style.transition='opacity .25s'; box.style.opacity='0'; } setTimeout(function(){ if(JR.pg) jrPgShow(JR.pg, 1); else oneMRender(); }, 260); }).catch(function(x){ var f=document.getElementById('omf-'+id); if(f) f.innerHTML='<div class="o-err">'+oneEsc(x.message)+'</div>'; }); };
 
 
 </script>
