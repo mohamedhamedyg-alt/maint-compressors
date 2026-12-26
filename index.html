@@ -1109,7 +1109,7 @@ td.mg-fz2{position:sticky;right:48px;background:#F4F8FC;font-weight:700;text-ali
       <div style="font-size:14px;font-weight:700;color:#B8D4E8">منطقة القناة وسيناء</div>
       <div style="display:flex;align-items:center;gap:8px">
         <span id="d-cap-credit" dir="rtl" style="display:inline-block;direction:rtl;unicode-bidi:isolate;background:#fff;color:#0D2B4E;font-size:16px;font-weight:800;padding:8px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.2)">تصميم وتنفيذ : مهندس / محمـد أبـو النجـا</span>
-        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V257</span>
+        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V258</span>
       </div>
     </div>
   </div>
@@ -1744,7 +1744,7 @@ loadTariffSettings();
 // تسخين السيرفر مبكراً (يقلل بطء أول تحميل — cold start)
 try{ fetch(APPS_SCRIPT_URL+'?action=ping').catch(()=>{}); }catch(e){}
 // ══════════ التحديث التلقائى: النسخ القديمة عند المشرفين تُحدَّث نفسها ══════════
-const APP_BUILD = 257; // ← يرتفع مع كل إصدار جديد من الواجهة
+const APP_BUILD = 258; // ← يرتفع مع كل إصدار جديد من الواجهة
 function pushAppVer(){ // المسؤول (على أحدث نسخة دائماً) يرفع رقم الإصدار على السيرفر تلقائياً
   try{ fetch(APPS_SCRIPT_URL+'?action=setappver&v='+APP_BUILD).catch(()=>{}); }catch(e){}
 }
@@ -10909,6 +10909,55 @@ JR_PAGES.skpi={ title:function(){ return '🧑‍✈️ مؤشرات أداء ا
   box.insertBefore(d, sec); }; })();
 // صفحة الصيانة (أدوات): كارت مؤشرات أداء المعدات
 (function(){ var _t=oneMTilesHTML; oneMTilesHTML=function(p){ var h=_t.apply(this, arguments); var card=jrK3({ic:'📐', t:'مؤشرات أداء المعدات', c:'nav', go:'', fn:'jrPgOpen({k:\'rel\'})'}); var k=h.indexOf('<div class="k3g c3">', h.indexOf('🧭 أدوات')); if(k<0) return h; return h.slice(0, k+20)+card+h.slice(k+20); }; })();
+
+// ═══════════ V258: المعايرة — كل المحطات: ① نوع المعدة ← ② المحافظة ← ③ الحالة — والقائمة متجمعة بالمحطة ═══════════
+(function(){ var c=document.createElement('style'); c.textContent=`
+.cag{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:4px}@media(min-width:900px){.cag{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cag button{position:relative;border:none;border-radius:16px;padding:12px 12px 10px;text-align:right;font-family:Cairo,sans-serif;color:#fff;background:linear-gradient(160deg,var(--a),var(--b));box-shadow:0 5px 0 var(--c);cursor:pointer;min-height:96px;-webkit-tap-highlight-color:transparent}
+.cag button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--c)}
+.cag .ic{font-size:22px;line-height:1}.cag .t{font-size:15.5px;font-weight:900;line-height:1.35;margin-top:6px}.cag .s{font-size:12.5px;font-weight:800;opacity:.95;margin-top:1px}
+.cag .bd{position:absolute;left:9px;top:9px;background:#fff;color:#B91C1C;border-radius:999px;font-size:12.5px;font-weight:900;padding:1px 9px}.cag .bd.ok{color:#166534}
+.cag button.on{outline:3px solid #0D2B4E;outline-offset:3px}
+.cag .sl{grid-column:1/-1;min-height:74px}@media(min-width:900px){.cag .sl{grid-column:auto;min-height:96px}}
+.cag .all{--a:#64748B;--b:#1E293B;--c:#0F172A}.cag .nav{--a:#2E6BA8;--b:#0D2B4E;--c:#061528}.cag .org{--a:#FB923C;--b:#EA580C;--c:#9A3412}.cag .blu{--a:#3B82F6;--b:#1D4ED8;--c:#1E3A8A}.cag .tel{--a:#2DD4BF;--b:#0F766E;--c:#134E4A}.cag .sl{--a:#94A3B8;--b:#475569;--c:#334155}.cag .pur{--a:#C084FC;--b:#7C3AED;--c:#4C1D95}
+.cal{font-size:13.5px;font-weight:900;color:#64748B;margin:12px 4px 6px}
+.cast{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:10px}@media(min-width:760px){.cast{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.cast button{border:2px solid var(--b);border-radius:14px;background:#fff;padding:7px 4px;font-family:Cairo,sans-serif;text-align:center;cursor:pointer;color:var(--b)}.cast button b{display:block;font-size:23px;font-weight:900;line-height:1.2}.cast button span{font-size:13px;font-weight:900}
+.cast button.on{background:var(--b);color:#fff;box-shadow:0 4px 0 rgba(15,23,42,.25)}
+.catl{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}.catl select{flex:1;min-width:180px;border:1.5px solid #CBD5E1;border-radius:12px;padding:9px 10px;font-family:Cairo,sans-serif;font-weight:800;font-size:15px;background:#fff}.catl button{border:none;border-radius:12px;padding:10px 14px;font-family:Cairo,sans-serif;font-weight:900;font-size:14.5px;cursor:pointer}
+.catl .cp{background:linear-gradient(180deg,#22C55E,#15803D);color:#fff;box-shadow:0 3px 0 #14532D}.catl .xl{background:#E2E8F0;color:#334155;box-shadow:0 3px 0 #CBD5E1}
+.cacr{font-weight:900;font-size:14px;color:#475569;margin:0 4px 8px}.cacr b{color:#0D2B4E}
+.carow .r a{font-size:13px;font-weight:800;color:#1D4ED8;text-decoration:none;display:block;margin-top:3px}
+`; document.head.appendChild(c); })();
+JR.caG=JR.caG||'';
+function jrCaGrp(r){ for(var i=0;i<JR_CG.length;i++){ if(JR_CG[i].items.indexOf(r.item)>=0) return JR_CG[i].k; } return 'other'; }
+var JR_CAG=[{k:'',ic:'🗂',t:'الكل',c:'all'},{k:'bank',ic:'🛢',t:'بنكات الغاز والبلو داون',c:'nav'},{k:'psv',ic:'🔴',t:'PSVs',s:'صمامات الأمان',c:'org'},{k:'gauge',ic:'🎚',t:'Pressure Gauges',s:'مقاييس الضغط',c:'blu'},{k:'gasdet',ic:'📡',t:'Gas Detectors',s:'حساسات تسريب الغاز',c:'tel'},{k:'other',ic:'🧩',t:'أخرى',c:'pur'},{k:'REGION',ic:'📏',t:'أجهزة القياس',s:'للمنطقة — الأرضى ومعايرة الـ Gauges',c:'sl'}];
+(function(){ var _rows=oneCalibAllRows; oneCalibAllRows=function(){ var L=_rows.apply(this, arguments); return JR.caG? L.filter(function(r){ return jrCaGrp(r)===JR.caG; }) : L; }; })();
+function jrCaSet(k, v){ if(k==='g'){ if(v==='REGION'){ oneCalibStation('REGION', true); return; } JR.caG=v; ONE_CA.item=''; } if(k==='gov'){ JR.gov=v||''; ONE_CA.gov=JR.gov; ONE_CA.code=''; } if(k==='f') ONE_CA.f=v; if(k==='code') ONE_CA.code=v; oneCalibAllRender(); }
+oneCalibAllRender=function(){ var d=ONE_CA.data, ob=document.getElementById('one-ob'); if(!d||!ob) return; ONE_CA.gov=JR.gov||''; ONE_CA.item=''; if(!ONE_CA.f) ONE_CA.f='exp';
+  var R=d.rows||[]; var inG=function(r){ return !JR.caG || jrCaGrp(r)===JR.caG; }; var inGov=function(r){ return !ONE_CA.gov || r.gov===ONE_CA.gov; }; var inSt=function(r){ return !ONE_CA.code || String(r.code)===String(ONE_CA.code); };
+  // ① نوع المعدة
+  var h='<div class="cal">① نوع المعدة</div><div class="cag">'+JR_CAG.map(function(g){ if(g.k==='REGION') return '<button class="'+g.c+'" onclick="jrCaSet(\'g\',\'REGION\')"><span class="ic">'+g.ic+'</span><div class="t">'+g.t+'</div><div class="s">'+g.s+'</div></button>';
+    var L=R.filter(function(r){ return (!g.k || jrCaGrp(r)===g.k) && inGov(r); }); var ex=L.filter(function(r){ return r.status==='exp'; }).length;
+    return '<button class="'+g.c+(JR.caG===g.k?' on':'')+'" onclick="jrCaSet(\'g\',\''+g.k+'\')">'+(L.length?'<span class="bd'+(ex?'':' ok')+'">'+(ex? ex+' منتهية' : '✓')+'</span>':'')+'<span class="ic">'+g.ic+'</span><div class="t">'+g.t+'</div><div class="s">'+(g.s? g.s+' · ':'')+L.length+' معدة</div></button>'; }).join('')+'</div>';
+  // ② المحافظة
+  var Lg=R.filter(inG); h+='<div class="cal">② المحافظة</div>'+jrGovTabs(Lg.map(function(r){ return {gov:r.gov}; }), 'jrCaGov');
+  // ③ الحالة
+  var Ls=Lg.filter(inGov).filter(inSt); var cnt={exp:0,soon:0,ok:0,none:0}; Ls.forEach(function(r){ cnt[r.status]=(cnt[r.status]||0)+1; });
+  var ST=[['exp','🔴 منتهية','#DC2626'],['soon','🟠 قريبة ('+(d.soon||30)+' يوم)','#EA580C'],['ok','🟢 سارية','#16A34A'],['none','⚪ غير مسجلة','#64748B'],['all','الكل','#0D2B4E']];
+  h+='<div class="cal">③ الحالة</div><div class="cast">'+ST.map(function(s){ var n=s[0]==='all'? Ls.length : (cnt[s[0]]||0); return '<button class="'+(ONE_CA.f===s[0]?'on':'')+'" style="--b:'+s[2]+'" onclick="jrCaSet(\'f\',\''+s[0]+'\')"><b>'+n+'</b><span>'+s[1]+'</span></button>'; }).join('')+'</div>';
+  // المحطة + نسخ + Excel
+  var sts={}; Lg.filter(inGov).forEach(function(r){ sts[r.code]=r.name; }); var sl=Object.keys(sts).sort(function(a,b){ return String(sts[a]).localeCompare(String(sts[b]),'ar'); });
+  h+='<div class="catl"><select onchange="jrCaSet(\'code\', this.value)"><option value="">'+(ONE_CA.gov?'كل محطات '+oneEsc(ONE_CA.gov):'كل المحطات')+'</option>'+sl.map(function(c){ return '<option value="'+c+'"'+(String(ONE_CA.code)===String(c)?' selected':'')+'>'+oneEsc(sts[c])+'</option>'; }).join('')+'</select><button class="cp" onclick="oneCalibAllCopy()">📋 نسخ القائمة</button><button class="xl" onclick="oneCalibAllCsv()">⬇ Excel</button></div>';
+  var rows=oneCalibAllRows(); var gT=(JR_CAG.filter(function(g){ return g.k===JR.caG; })[0]||JR_CAG[0]).t; var sT=(ST.filter(function(s){ return s[0]===ONE_CA.f; })[0]||ST[4])[1];
+  h+='<div class="cacr">📍 <b>'+oneEsc(gT)+'</b> ← <b>'+oneEsc(ONE_CA.gov||'كل المحافظات')+'</b>'+(ONE_CA.code?' ← <b>'+oneEsc(sts[ONE_CA.code]||'')+'</b>':'')+' ← <b>'+oneEsc(sT)+'</b> — '+rows.length+' معدة</div>';
+  if(!rows.length){ ob.innerHTML=h+'<div class="o-card o-ok" style="text-align:center">لا توجد معدات بهذا الفلتر ✓</div>'; return; }
+  var by={}, ord=[]; rows.slice(0,400).forEach(function(r){ if(!by[r.code]){ by[r.code]=[]; ord.push(r.code); } by[r.code].push(r); });
+  var C={exp:['#DC2626','r'],soon:['#EA580C','a'],ok:['#16A34A','g'],none:['#94A3B8','b']};
+  h+=ord.map(function(code){ var L=by[code]; return '<div class="jgh2"><span>🏭 '+oneEsc(L[0].name)+'</span><span>'+L.length+'</span></div>'+L.map(function(r){ var c=C[r.status]||C.none; var im=oneFirstImg(r.img); var st= r.status==='exp'? 'منتهية منذ '+Math.abs(r.rem)+' يوم' : (r.status==='soon'||r.status==='ok'? (r.rem!=null?'باقى '+r.rem+' يوم':'سارية') : 'غير مسجلة');
+      return '<div class="jrow carow" style="--c:'+c[0]+'" onclick="oneCalibStation(\''+r.code+'\', false, true)"><div class="m"><b dir="ltr" style="text-align:right">'+oneEsc(r.unit)+'</b><span>'+oneEsc(r.itemL||'')+(r.due?' · تنتهى '+oneLtr(oneDmy(r.due)):'')+'</span></div><div class="r"><span class="jp '+c[1]+'">'+st+'</span>'+(im?'<a href="'+oneEsc(im)+'" target="_blank" onclick="event.stopPropagation()">🖼 الشهادة</a>':'')+'</div></div>'; }).join(''); }).join('')+(rows.length>400?'<div class="o-hint">يُعرض أول 400 — استخدم الفلاتر.</div>':'');
+  ob.innerHTML=h; };
+function jrCaGov(g){ jrCaSet('gov', g); }
 
 
 </script>
