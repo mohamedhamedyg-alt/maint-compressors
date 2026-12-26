@@ -1109,7 +1109,7 @@ td.mg-fz2{position:sticky;right:48px;background:#F4F8FC;font-weight:700;text-ali
       <div style="font-size:14px;font-weight:700;color:#B8D4E8">منطقة القناة وسيناء</div>
       <div style="display:flex;align-items:center;gap:8px">
         <span id="d-cap-credit" dir="rtl" style="display:inline-block;direction:rtl;unicode-bidi:isolate;background:#fff;color:#0D2B4E;font-size:16px;font-weight:800;padding:8px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.2)">تصميم وتنفيذ : مهندس / محمـد أبـو النجـا</span>
-        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V249</span>
+        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V250</span>
       </div>
     </div>
   </div>
@@ -1744,7 +1744,7 @@ loadTariffSettings();
 // تسخين السيرفر مبكراً (يقلل بطء أول تحميل — cold start)
 try{ fetch(APPS_SCRIPT_URL+'?action=ping').catch(()=>{}); }catch(e){}
 // ══════════ التحديث التلقائى: النسخ القديمة عند المشرفين تُحدَّث نفسها ══════════
-const APP_BUILD = 249; // ← يرتفع مع كل إصدار جديد من الواجهة
+const APP_BUILD = 250; // ← يرتفع مع كل إصدار جديد من الواجهة
 function pushAppVer(){ // المسؤول (على أحدث نسخة دائماً) يرفع رقم الإصدار على السيرفر تلقائياً
   try{ fetch(APPS_SCRIPT_URL+'?action=setappver&v='+APP_BUILD).catch(()=>{}); }catch(e){}
 }
@@ -9700,7 +9700,11 @@ function jrFbTest(){ var e=document.getElementById('jset-e3'); var who=jrPushId(
   var dlg=document.createElement('div'); dlg.id='jr-exit'; dlg.innerHTML='<div class="bx"><div class="q" id="jr-exit-q"></div><div class="rw"><button class="y" id="jr-exit-y">نعم، خروج</button><button class="n" id="jr-exit-n">لا، البقاء</button></div></div>'; (document.body||document.documentElement).appendChild(dlg);
   var toast=document.createElement('div'); toast.id='jr-toast'; (document.body||document.documentElement).appendChild(toast);
   function vis(id){ var e=document.getElementById(id); return !!(e && e.style.display!=='none' && e.offsetParent!==null); }
-  function trap(){ try{ history.pushState({oneTrap:1}, ''); }catch(e){} }
+  // خطوات الرجوع بتتسجل مع لمسة المستخدم فقط — المتصفح (Chrome على اللاب والموبايل) بيتخطى الخطوات اللى بتتسجل من غير لمسة، فيخرج من البرنامج
+  function jd(){ var s=history.state; return (s && s.jd) || 0; }
+  function topUp(n){ try{ var d=jd(); while(d<n){ d++; history.pushState({oneTrap:1, jd:d}, ''); } }catch(e){} }
+  function trap(){ if(jd()<1) topUp(1); }
+  ['click','keydown','touchend','mousedown','pointerup'].forEach(function(ev){ document.addEventListener(ev, function(){ if(!EXIT) topUp(3); }, true); });
   function ask(q, yes){ document.getElementById('jr-exit-q').textContent=q; dlg.classList.add('on'); document.getElementById('jr-exit-y').onclick=function(){ dlg.classList.remove('on'); yes(); }; document.getElementById('jr-exit-n').onclick=function(){ dlg.classList.remove('on'); }; }
   function toLogin(){ try{ localStorage.removeItem('one_remember'); }catch(e){} try{ jrSetMe(null); }catch(e){} try{ var ov=document.getElementById('one-ov'); if(ov&&ov.style.display==='block') oneOvClose(); }catch(e){} if(typeof resetToLogin==='function') resetToLogin(); else location.reload(); }
   function onBack(){
@@ -9714,10 +9718,10 @@ function jrFbTest(){ var e=document.getElementById('jset-e3'); var who=jrPushId(
     if(vis('maint-screen')){ ask('الخروج من صفحة الصيانة؟', toLogin); return; }
     if(vis('de-screen')){ ask('الخروج من مدخل البيانات؟', toLogin); return; }
     if(vis('convert-screen')){ toLogin(); return; }
-    ask('الخروج من البرنامج؟', function(){ EXIT=true; try{ window.close(); }catch(e){} try{ history.back(); }catch(e){} toast.textContent='اضغط رجوع مرة أخرى للخروج'; toast.style.display='block'; setTimeout(function(){ toast.style.display='none'; EXIT=false; trap(); }, 2500); });
+    ask('الخروج من البرنامج؟', function(){ EXIT=true; try{ window.close(); }catch(e){} try{ history.go(-(jd()+1)); }catch(e){} toast.textContent='اضغط رجوع مرة أخرى للخروج'; toast.style.display='block'; setTimeout(function(){ toast.style.display='none'; EXIT=false; trap(); }, 2500); });
   }
   window.addEventListener('popstate', function(){ if(EXIT) return; try{ onBack(); }catch(e){ console.warn(e); } trap(); });
-  try{ history.replaceState({oneBase:1}, ''); }catch(e){} trap();
+  try{ history.replaceState({oneBase:1, jd:0}, ''); }catch(e){}
 })();
 
 // ═══════════ 🔑 تغيير كود الدخول (فريق الصيانة) ═══════════
@@ -10173,9 +10177,7 @@ function jrBellGo(){ var who=jrPushId(); if(!who) return;
 (function(){ var _pe=jrPushEnable; jrPushEnable=function(){ var r=_pe.apply(this, arguments); var t=0; var chk=function(){ var who=jrPushId(); var ok=false; try{ ok=who&&!!localStorage.getItem('jrpush_'+who.kind+'_'+who.id); }catch(e){} if(ok){ var e=document.getElementById('jr-push-e'); if(e) e.innerHTML='<div class="o-ok">✅ تم تفعيل الإشعارات على هذا الجهاز</div>'; document.querySelectorAll('.jidb .bell').forEach(function(b){ b.classList.add('on'); b.textContent='🔔 مفعّلة ✓'; }); } else if(++t<40) setTimeout(chk, 500); }; setTimeout(chk, 600); return r; }; })();
 
 // ═══════════ زرار الرجوع: خطوة الرجوع تتسجل مع لمسة المستخدم (المتصفح بيتجاهل اللى قبل أول لمسة) ═══════════
-JR.trapNeed=true;
-window.addEventListener('popstate', function(){ JR.trapNeed=true; });
-['click','touchend'].forEach(function(ev){ document.addEventListener(ev, function(){ if(!JR.trapNeed) return; JR.trapNeed=false; try{ history.pushState({oneTrap:1, u:1}, ''); }catch(e){} }, true); });
+// (اتنقلت لزرار الرجوع فى journey.js — خطوات بعمق 3 مع كل لمسة)
 
 // ═══════════ افتكرنى ═══════════
 function jrRemGet(){ try{ return JSON.parse(localStorage.getItem('one_remember')||'null'); }catch(e){ return null; } }
@@ -10505,6 +10507,21 @@ jrHubStopped=function(){ jrPgOpen({k:'flist', kind:'comp'}); };
 jrStopSheet=function(kind){ jrPgOpen({k:'flist', kind:kind==='hose'?'hose':'comp'}); };
 jrDuePage=function(k){ jrPgOpen({k:'due', kind:k||''}); };
 oneMDelSend=function(id){ var box=document.getElementById('om-'+id); onePostM({type:'stop_delete', id:id, by:oneTechName()}).then(function(){ ONE_STOPS_CACHE=null; if(ONE_M.pack){ ONE_M.pack.openStops=(ONE_M.pack.openStops||[]).filter(function(s){ return +s.id!==+id; }); ONE_M.pack.pendingConfirm=(ONE_M.pack.pendingConfirm||[]).filter(function(s){ return +s.id!==+id; }); } if(box){ box.style.transition='opacity .25s'; box.style.opacity='0'; } setTimeout(function(){ if(JR.pg) jrPgShow(JR.pg, 1); else oneMRender(); }, 260); }).catch(function(x){ var f=document.getElementById('omf-'+id); if(f) f.innerHTML='<div class="o-err">'+oneEsc(x.message)+'</div>'; }); };
+
+// ═══════════ V250: خروج حقيقى من كل الشاشات + زرار خروج واضح ═══════════
+(function(){ var c=document.createElement('style'); c.textContent='.jidb button.out,.jidb button[onclick^="jrLogoutAsk"]{background:linear-gradient(180deg,#EF4444,#B91C1C);color:#fff;box-shadow:0 2px 0 #7F1D1D}'; document.head.appendChild(c); })();
+// أى رجوع لشاشة الدخول = يمسح «حفظ بيانات الدخول» (عشان البرنامج ما يدخلش تانى لوحده)
+(function(){ var _rt=resetToLogin; resetToLogin=function(){ try{ localStorage.removeItem('one_remember'); }catch(e){} try{ jrSetMe(null); }catch(e){} return _rt.apply(this, arguments); }; })();
+// الزراير القديمة اللى كانت بتعمل إعادة تحميل بس
+(function(){ var fix=function(){ document.querySelectorAll('button[onclick="location.reload()"]').forEach(function(b){ if(b.closest('#maint-screen')){ b.parentNode.style.display='none'; } else { b.setAttribute('onclick','jrLogoutAsk()'); } });
+  document.querySelectorAll('#mgr-screen button[onclick="resetToLogin()"]').forEach(function(b){ b.setAttribute('onclick','jrLogoutAsk()'); }); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', fix); else fix(); })();
+// بطاقة الهوية فى الصيانة: «🔒 خروج» واضح — وتظهر حتى لو الهوية مش متسجلة
+(function(){ var _t=oneMTilesHTML; oneMTilesHTML=function(p){ var h=_t.apply(this, arguments); h=h.replace('<button onclick="jrLogoutAsk()">🔒</button>','<button class="out" onclick="jrLogoutAsk()">🔒 خروج</button>'); if(h.indexOf('class="jidb"')<0) h=jrOutBar('🔧 الصيانة','منطقة القناة وسيناء')+h; return h; }; })();
+function jrOutBar(t, s){ return '<div class="jidb"><div class="nm">'+t+'<small>'+(s||'')+'</small></div><button class="out" onclick="jrLogoutAsk()">🔒 خروج</button></div>'; }
+// أثناء التحميل أو لو التحميل فشل: زرار الخروج موجود برضه
+(function(){ if(typeof showMaintPanel!=='function') return; var _sm=showMaintPanel; showMaintPanel=function(){ var r=_sm.apply(this, arguments); var box=document.getElementById('one-mhub-inline'); var put=function(){ if(box && box.innerHTML.indexOf('class="jidb"')<0) box.insertAdjacentHTML('afterbegin', jrOutBar('🔧 الصيانة', '⏳ جارٍ التحميل...')); };
+  put(); var n=0, t=setInterval(function(){ if(++n>60) return clearInterval(t); if(box && box.querySelector('.o-err') && box.innerHTML.indexOf('class="jidb"')<0){ put(); clearInterval(t); } }, 500); return r; }; })();
 
 
 </script>
