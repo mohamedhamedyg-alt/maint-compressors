@@ -1109,7 +1109,7 @@ td.mg-fz2{position:sticky;right:48px;background:#F4F8FC;font-weight:700;text-ali
       <div style="font-size:14px;font-weight:700;color:#B8D4E8">منطقة القناة وسيناء</div>
       <div style="display:flex;align-items:center;gap:8px">
         <span id="d-cap-credit" dir="rtl" style="display:inline-block;direction:rtl;unicode-bidi:isolate;background:#fff;color:#0D2B4E;font-size:16px;font-weight:800;padding:8px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.2)">تصميم وتنفيذ : مهندس / محمـد أبـو النجـا</span>
-        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V254</span>
+        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V255</span>
       </div>
     </div>
   </div>
@@ -1744,7 +1744,7 @@ loadTariffSettings();
 // تسخين السيرفر مبكراً (يقلل بطء أول تحميل — cold start)
 try{ fetch(APPS_SCRIPT_URL+'?action=ping').catch(()=>{}); }catch(e){}
 // ══════════ التحديث التلقائى: النسخ القديمة عند المشرفين تُحدَّث نفسها ══════════
-const APP_BUILD = 254; // ← يرتفع مع كل إصدار جديد من الواجهة
+const APP_BUILD = 255; // ← يرتفع مع كل إصدار جديد من الواجهة
 function pushAppVer(){ // المسؤول (على أحدث نسخة دائماً) يرفع رقم الإصدار على السيرفر تلقائياً
   try{ fetch(APPS_SCRIPT_URL+'?action=setappver&v='+APP_BUILD).catch(()=>{}); }catch(e){}
 }
@@ -10647,6 +10647,67 @@ function jrRoEdit(id){ JR.roRet=true; ONE_STOPS_CACHE=null; jrPgOpen({k:'supStop
     var body={type:'stop_edit', id:id, code:String(currentStation.code), desc:d, stop_at:at}; var rd=document.getElementById('oe-rdate-'+id);
     if(rd){ var rt=oneReadTime('oe-r-'+id, rd.value); if(!rt){ e.innerHTML='<div class="o-err">حدد وقت العودة للخدمة</div>'; return; } if(rt<=at){ e.innerHTML='<div class="o-err">وقت العودة لازم يكون بعد وقت التوقف</div>'; return; } if(rt>oneNowIso()){ e.innerHTML='<div class="o-err">وقت العودة ما ينفعش يكون بعد دلوقتى</div>'; return; } body.return_at=rt; }
     e.innerHTML='<div class="o-hint">⏳ جارٍ الحفظ...</div>'; onePostM(body).then(function(){ ONE_STOPS_CACHE=null; oneStopsRender(true); }).catch(function(x){ e.innerHTML='<div class="o-err">'+oneEsc(x.message)+'</div>'; }); }; })();
+
+// ═══════════ V255: الشكل الأكبر — كروت أكبر وخطوط أتقل فى كل الصفحات + سطور الملخصات أوضح + صفحة KPI الجديدة ═══════════
+(function(){ var c=document.createElement('style'); c.textContent=`
+.k3{min-height:138px;padding:14px 13px 12px;border-radius:20px;box-shadow:0 7px 0 var(--c),0 12px 20px rgba(15,23,42,.18)}
+.k3 .ic{font-size:28px}.k3 .n{font-size:38px;line-height:1.05;margin-top:6px}
+.k3 .t{font-size:16.5px;line-height:1.45;margin-top:2px;text-shadow:0 1px 2px rgba(0,0,0,.18)}.k3.z .t{text-shadow:none;color:#475569}
+.k3 .s{font-size:12.5px;font-weight:800;opacity:.96}.k3 .go{font-size:13px;padding:3px 11px}
+.k3.z{color:#475569}.k3g{gap:14px}.k3h{font-size:18.5px;margin:18px 4px 10px}.k3h small{font-size:13.5px;font-weight:800}
+@media(min-width:760px){ .k3{min-height:150px;padding:16px 16px 14px}.k3 .ic{font-size:30px}.k3 .n{font-size:44px}.k3 .t{font-size:18.5px}.k3 .s{font-size:13.5px} }
+.jidb{padding:12px 14px;border-radius:16px;flex-wrap:wrap;row-gap:8px}.jidb .nm{flex:1 1 160px}@media(max-width:520px){.jidb button{font-size:13px!important;padding:7px 9px!important}}.jidb .nm{font-size:19px}.jidb .nm small{font-size:13.5px;color:#475569}.jidb button{font-size:14px;padding:8px 11px;border-radius:11px}
+.jseg button{font-size:15.5px!important;padding:10px!important}
+.jrow{padding:13px 14px;border-radius:16px;margin-bottom:9px;border-right-width:6px;box-shadow:0 4px 0 #E2E8F0}
+.jrow .m b{font-size:18.5px;font-weight:900;line-height:1.45}.jrow .m span{font-size:15px;font-weight:800;color:#334155;line-height:1.6}
+.jrow .r{font-size:13px;color:#475569}.jrow .r i{font-size:28px}.jp{font-size:14px!important;padding:3px 11px!important}
+.jgh2{font-size:17px;margin:14px 4px 8px}.jsum{gap:9px}.jsum div{font-size:14px;font-weight:900;color:#334155;border-radius:16px;padding:11px 4px}.jsum b{font-size:28px}
+.jgt button{font-size:15px;padding:8px 14px}.jgt button b{font-size:13.5px}.jmore{font-size:16px;padding:12px 14px}
+.jkp{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:4px}
+.jkp>div{background:#fff;border-radius:18px;padding:14px 10px;box-shadow:0 5px 0 #CBD5E1,0 8px 16px rgba(15,23,42,.06);border-top:5px solid var(--b);text-align:center;cursor:pointer}
+.jkp b{display:block;font-size:30px;font-weight:900;color:var(--b);line-height:1.15}.jkp span{display:block;font-size:15px;font-weight:900;color:#334155;margin-top:4px}.jkp i{display:block;font-style:normal;font-size:12.5px;font-weight:800;color:#64748B}
+@media(min-width:1000px){ .jkp{grid-template-columns:repeat(6,minmax(0,1fr))} .jkp b{font-size:34px} }
+`; document.head.appendChild(c); })();
+// صفحة KPI: مؤشرات اليوم فوق + الأعطال والإنذارات + المتأخر + المتابعة والتقارير + أقسام المحطات
+jrMgrHubDraw=function(){ var hub=document.getElementById('mgr-hub'); if(!hub) return; hub.classList.add('jrn'); var box=document.getElementById('jr-mhub'); if(!box){ box=document.createElement('div'); box.id='jr-mhub'; hub.insertBefore(box, hub.firstChild); }
+  var hd=document.querySelector('#mgr-screen .mgr-header'); if(hd) hd.style.display='none';
+  var j=window.__lastDay||null, p=JR.mh.pack, S=(j&&j.stations)||null; var sent=S? S.filter(function(s){ return s.sent; }).length : null, tot=S?S.length:null;
+  var op=p? jrUniq(p.openStops):null; var comps=op? op.filter(function(s){ return s.equip!=='hose' && s.status!=='closed'; }):null; var full=op? jrUniq(op.filter(function(s){ return s.station_stopped && s.status!=='closed'; }).map(function(s){ return {id:s.code}; })).length:null; var hosesO=op? op.filter(function(s){ return s.equip==='hose' && s.status!=='closed'; }):null;
+  var al=p? (p.alerts||[]).length:null; var cx=JR.c2? JR.c2.rows.filter(function(r){ return r.status==='exp'; }).length : null;
+  var nP=p?jrDueOf(p,'periodic').length:null, nL=p?jrDueOf(p,'lube').length:null, nS=p?jrDueOf(p,'safety').length:null;
+  var v=function(x){ return x==null?'…':x; };
+  var K=function(o, s){ var html=jrK3(o); return s? html.replace('<div class="t">'+o.t+'</div>','<div class="t">'+o.t+'</div><div class="s">'+s+'</div>') : html; };
+  var T=(j&&j.totals)||{}; var sales=+T.sales||0, plan=+T.dayPlan||0; var hz=S? S.reduce(function(a,s){ return a+(parseInt(s.hoses)||0); },0) : null; var hzSt=S? S.filter(function(s){ return (parseInt(s.hoses)||0)>0; }).length : 0;
+  var dt=String(T.downtime||'—'); var dtH=dt.match(/^(\d+)\s*س/); 
+  var kp=function(col, val, lbl, sub, fn){ return '<div style="--b:'+col+'" onclick="'+(fn||'openMgrSection(\'perf\')')+'"><b style="direction:'+(/[س]/.test(String(val))?'rtl':'ltr')+'">'+val+'</b><span>'+lbl+'</span><i>'+(sub||'&nbsp;')+'</i></div>'; };
+  var h='<div class="jidb"><div class="nm">📊 KPI المنطقة<small>منطقة القناة وسيناء'+(j&&j.date?' · بيان يوم '+oneEsc(oneDmy(j.date)):'')+'</small></div><button onclick="jrMgrRefresh()">↻ تحديث</button><button class="out" onclick="jrLogoutAsk()">🔒 خروج</button></div>';
+  h+=jrSecH('📌 مؤشرات اليوم', j&&j.date?'بيان '+oneEsc(oneDmy(j.date)):'')+'<div class="jkp">'+
+    kp('#059669', S?sent+'/'+tot:'…', 'البيانات المرسلة', S?(tot-sent)+' لم ترسل':'')+
+    kp('#0D2B4E', j?sales.toLocaleString('en-US'):'…', 'المبيعات م³', plan?'الخطة '+plan.toLocaleString('en-US'):'')+
+    kp('#DC2626', (j&&plan)?Math.round(sales/plan*100)+'%':'—', 'تحقيق الخطة', 'اليوم')+
+    kp('#7C3AED', j?oneEsc(T.kwhm3||'—'):'…', 'KWH/م³', 'للمنطقة')+
+    kp('#EA580C', v(hz), 'هوزات متوقفة', hz?'فى '+hzSt+' محطة':'من البيانات')+
+    kp('#B45309', j?(dtH?dtH[1]+' س':oneEsc(dt)):'…', 'ساعات توقف الضواغط', 'كل ضاغط لوحده')+'</div>';
+  h+=jrSecH('⚡ الأعطال والإنذارات')+'<div class="k3g">'+
+    K({ic:'⚙️', n:comps?comps.length:null, t:'ضواغط متوقفة', c:'red', keep:1, go:'', fn:'jrStopSheet(\'comp\')'}, full?'منها '+full+' محطة متوقفة بالكامل':'')+
+    K({ic:'⛽', n:hosesO?hosesO.length:null, t:'هوزات متوقفة', c:'ind', keep:1, go:'', fn:'jrStopSheet(\'hose\')'}, 'بلاغات مفتوحة')+
+    K({ic:'🔔', n:al, t:'الإنذارات', c:'amb', go:'', fn:'oneMaintHub(\'alerts\')'}, 'تشغيل · أداء · كهرباء · صيانة')+
+    K({ic:'📈', t:'تقييم أداء الصيانة', c:'grn', go:'', fn:'jrKpiOpen()'}, 'الاستجابة · الإصلاح · التوقف')+'</div>';
+  var dk=function(k){ return 'jrDuePage(\''+k+'\')'; };
+  h+=jrSecH('🗓 المتأخر')+'<div class="k3g">'+
+    jrK3({ic:'🛠', n:nP, t:'صيانات دورية متأخرة', c:'nav', fn:dk('periodic')})+jrK3({ic:'🛢', n:nL, t:'تشحيم متأخر', c:'ind', fn:dk('lube')})+
+    jrK3({ic:'🦺', n:nS, t:'فحص معدات الأمان متأخر', c:'tel', fn:dk('safety')})+jrK3({ic:'🧪', n:cx, t:'معايرات منتهية', c:'sl', keep:1, fn:'ONE_CA.f=\'exp\';oneCalibAll()'})+'</div>';
+  h+=jrSecH('📊 المتابعة والتقارير')+'<div class="k3g">'+
+    K({ic:'📊', t:'أداء المحطات اليومى', c:'nav', go:(sent==null?'…':sent+'/'+tot), keep:1, fn:'openMgrSection(\'perf\')'}, 'المرسلة · تحقيق الخطة · الكفاءة')+
+    K({ic:'📈', t:'منحنى المبيعات', c:'pur', go:'', fn:'openMgrSection(\'sales\')'}, 'مقابل الخطة — المنطقة أو محطة')+
+    K({ic:'🔧', t:'مقارنة الضواغط', c:'tel', go:'', fn:'openMgrSection(\'comp\')'}, 'نفس الموديل')+
+    K({ic:'🗂', t:'بيان القابضة', c:'pur', go:'', fn:'openMgrSection(\'holding\')'}, 'نصف شهرى')+'</div>';
+  h+=jrSecH('📁 أقسام المحطات')+'<div class="k3g">'+
+    K({ic:'⚡', t:'محاضر التضامن', c:'blu', go:'', fn:'openMgrSection(\'tadamon\')'})+K({ic:'🧯', t:'منظومات الحريق', c:'red', go:'', fn:'openMgrSection(\'fire\')'})+
+    K({ic:'📜', t:'التراخيص والموافقات', c:'tel', go:'', fn:'openMgrSection(\'license\')'})+K({ic:'⚙️', t:'الإعدادات', c:'sl', go:'', fn:'jrMgrSettings()'})+'</div>';
+  box.innerHTML=h; };
+// الشريط الأزرق القديم يرجع جوه الأقسام بس (فيه «آخر تحديث»)
+(function(){ if(typeof openMgrSection!=='function') return; var _o=openMgrSection; openMgrSection=function(){ var hd=document.querySelector('#mgr-screen .mgr-header'); if(hd) hd.style.display=''; return _o.apply(this, arguments); }; })();
 
 
 </script>
