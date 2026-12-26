@@ -1109,7 +1109,7 @@ td.mg-fz2{position:sticky;right:48px;background:#F4F8FC;font-weight:700;text-ali
       <div style="font-size:14px;font-weight:700;color:#B8D4E8">منطقة القناة وسيناء</div>
       <div style="display:flex;align-items:center;gap:8px">
         <span id="d-cap-credit" dir="rtl" style="display:inline-block;direction:rtl;unicode-bidi:isolate;background:#fff;color:#0D2B4E;font-size:16px;font-weight:800;padding:8px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.2)">تصميم وتنفيذ : مهندس / محمـد أبـو النجـا</span>
-        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V251</span>
+        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V252</span>
       </div>
     </div>
   </div>
@@ -1744,7 +1744,7 @@ loadTariffSettings();
 // تسخين السيرفر مبكراً (يقلل بطء أول تحميل — cold start)
 try{ fetch(APPS_SCRIPT_URL+'?action=ping').catch(()=>{}); }catch(e){}
 // ══════════ التحديث التلقائى: النسخ القديمة عند المشرفين تُحدَّث نفسها ══════════
-const APP_BUILD = 251; // ← يرتفع مع كل إصدار جديد من الواجهة
+const APP_BUILD = 252; // ← يرتفع مع كل إصدار جديد من الواجهة
 function pushAppVer(){ // المسؤول (على أحدث نسخة دائماً) يرفع رقم الإصدار على السيرفر تلقائياً
   try{ fetch(APPS_SCRIPT_URL+'?action=setappver&v='+APP_BUILD).catch(()=>{}); }catch(e){}
 }
@@ -10446,9 +10446,9 @@ function jrByGov(list, rowFn){ var by={}; list.forEach(function(x){ var g=jrGov(
 function jrFList(kind){ var m=jrMe(); return jrAllStops().filter(function(s){ var g=jrStage(s); if(g==='closed') return false; if(kind==='mine') return m && String(s.ack_no)===String(m.no); if(!jrInScope(s)) return false; if(g==='confirm') return false; return kind==='hose'? s.equip==='hose' : s.equip!=='hose'; }).sort(function(a,b){ return String(a.stop_at).localeCompare(String(b.stop_at)); }); }
 var JR_PAGES={
   flist:{ title:function(sp){ return {comp:'⚙️ ضواغط متوقفة', hose:'⛽ هوزات متوقفة', mine:'🧰 بلاغاتى'}[sp.kind]; }, sub:function(sp){ return 'ملخص — اضغط على الحالة للتفاصيل'; }, load:function(){ return jrPackLoad(); },
-    html:function(sp){ var L=jrFList(sp.kind); if(!L.length) return '<div class="o-card o-ok" style="text-align:center">لا يوجد ✓</div>';
+    html:function(sp){ var L0=jrFList(sp.kind); if(!L0.length) return '<div class="o-card o-ok" style="text-align:center">لا يوجد ✓</div>'; var tabs=jrGovTabs(L0); var L=jrGovF(L0); if(!L.length) return tabs+'<div class="o-card o-ok" style="text-align:center">لا يوجد فى المحافظة دى ✓</div>';
       var nw=L.filter(function(s){ return jrStage(s)==='new'; }).length, full=jrUniq(L.filter(function(s){ return s.station_stopped; }).map(function(s){ return {id:s.code}; })).length;
-      var h='<div class="jsum"><div><b>'+L.length+'</b>'+(sp.kind==='mine'?'معاك':'متوقفة')+'</div><div><b>'+nw+'</b>لم تُستلم</div><div><b>'+(sp.kind==='comp'?full:jrUniq(L.map(function(s){ return {id:s.code}; })).length)+'</b>'+(sp.kind==='comp'?'محطة متوقفة بالكامل':'محطة')+'</div></div>';
+      var h='<div class="jsum"><div><b>'+L.length+'</b>'+(sp.kind==='mine'?'معاك':'متوقفة')+'</div><div><b>'+nw+'</b>لم تُستلم</div><div><b>'+(sp.kind==='comp'?full:jrUniq(L.map(function(s){ return {id:s.code}; })).length)+'</b>'+(sp.kind==='comp'?'محطة متوقفة بالكامل':'محطة')+'</div></div>'; h=tabs+h;
       if(sp.kind==='comp'){ var F=L.filter(function(s){ return s.station_stopped; }), P=L.filter(function(s){ return !s.station_stopped; }); if(F.length) h+='<div class="jgh2" style="color:#B91C1C"><span>⛔ محطات متوقفة بالكامل</span><span>'+F.length+'</span></div>'+F.map(jrRowStop).join(''); if(P.length) h+='<div class="jgh2"><span>⚙️ ضاغط متوقف والمحطة شغالة</span><span>'+P.length+'</span></div>'+P.map(jrRowStop).join(''); return h; }
       return h+jrByGov(L, jrRowStop); } },
   stop:{ title:function(sp){ var s=jrFindStop(sp.id); return s? '🏭 '+jrStName(s) : 'تفاصيل البلاغ'; }, sub:function(sp){ var s=jrFindStop(sp.id); return s? (s.equip_label||'')+' — تفاصيل البلاغ' : ''; }, load:function(sp){ return jrPackLoad(!jrFindStop(sp.id)); },
@@ -10469,8 +10469,9 @@ function jrDueSum(sp){ var k=sp.kind||'', all=jrDueRows(k); ONE_M.dueList=all.sl
   var hot=all.filter(function(x){ return jrDueRank(x)<=1; }).sort(function(a,b){ return jrDueRank(a)-jrDueRank(b) || (a.remaining||0)-(b.remaining||0); });
   if(sp.part==='soon') hot=all.filter(function(x){ return jrDueRank(x)===2; }); if(sp.part==='ok') hot=all.filter(function(x){ return jrDueRank(x)===3 && !x.unknown; }); if(sp.part==='unk') hot=all.filter(function(x){ return x.unknown&&!x.err; });
   var maxL=Math.max.apply(null, [0].concat(all.filter(function(x){ return x.remaining<0; }).map(function(x){ return -x.remaining; })));
+  var tabs=jrGovTabs(hot); hot=jrGovF(hot); all=jrGovF(all);
   var h= sp.part? '' : '<div class="jsum"><div><b>'+all.filter(function(x){ return jrDueRank(x)<=1; }).length+'</b>متأخرة</div><div><b>'+jrUniq(all.filter(function(x){ return jrDueRank(x)<=1; }).map(function(x){ return {id:x.code}; })).length+'</b>محطة</div><div><b>'+(maxL||'—')+'</b>أقصى تأخير</div></div>';
-  h+= hot.length? jrByGov(hot, jrDueRowHTML) : '<div class="o-card o-ok" style="text-align:center">لا يوجد ✓</div>';
+  h=tabs+h; h+= hot.length? jrByGov(hot, jrDueRowHTML) : '<div class="o-card o-ok" style="text-align:center">لا يوجد ✓</div>';
   if(!sp.part){ var nS=all.filter(function(x){ return jrDueRank(x)===2; }).length, nO=all.filter(function(x){ return jrDueRank(x)===3 && !x.unknown; }).length, nU=all.filter(function(x){ return x.unknown&&!x.err; }).length;
     if(nS) h+='<div class="jmore" onclick="jrPgOpen({k:\'due\', kind:\''+k+'\', part:\'soon\'})"><span>🟠 قريبة الاستحقاق ('+nS+')</span><span>‹</span></div>';
     if(nO) h+='<div class="jmore" onclick="jrPgOpen({k:\'due\', kind:\''+k+'\', part:\'ok\'})"><span>🟢 باقى البنود ('+nO+')</span><span>‹</span></div>';
@@ -10533,9 +10534,10 @@ function jrAlVal(a){ var m=String(a.title||'').match(/(-?\d+(?:\.\d+)?)\s*%/); r
 function jrAlDays(a){ var p=ONE_M.pack||{}; if(!a.since||!p.today) return ''; var n=Math.round((Date.parse(p.today)-Date.parse(String(a.since).slice(0,10)))/864e5); if(isNaN(n)||n<0) return ''; return n===0?'اليوم':(n===1?'منذ يوم':(n===2?'منذ يومين':(n<=10?'منذ '+n+' أيام':'منذ '+n+' يوم'))); }
 function jrAlHi(a){ return a.level==='critical'||a.level==='high'; }
 function jrAlQ(s){ return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
-function jrAlF(g){ if(!JR.pg) return; JR.pg.g=(JR.pg.g===g?'':g); jrPgShow(JR.pg, 1); }
-function jrAlSum(sp){ var al=jrAlAll(); var g=sp.g||'';
+function jrAlF(g){ if(!JR.pg) return; JR.pg.g=g; jrPgShow(JR.pg, 1); }
+function jrAlSum(sp){ var al0=jrAlAll(); var g=sp.g||''; var tabs=jrGovTabs(al0); var al=jrGovF(al0);
   var h='<div class="k3g">'+JR_ALG.map(function(x){ var n=al.filter(function(a){ return jrAlGrp(a)===x.k; }).length; return jrK3({ic:x.ic, n:n, t:x.l, c:x.c, sel:g===x.k, keep:1, go:(g===x.k?'معروضة':(n?'عرض ←':'لا يوجد ✓')), fn:'jrAlF(\''+x.k+'\')'}); }).join('')+'</div>';
+  h=tabs+h; if(g) h+='<div class="jmore" onclick="jrAlF(\'\')"><span>🗂 عرض كل الأنواع ('+al.length+')</span><span>‹</span></div>';
   var secs=JR_ALG.filter(function(x){ return !g || x.k===g; }); var any=false;
   secs.forEach(function(x){ var L=al.filter(function(a){ return jrAlGrp(a)===x.k; }); if(!L.length) return; any=true; var by={}, ord=[]; L.forEach(function(a){ var t=jrAlType(a); if(!by[t]){ by[t]=[]; ord.push(t); } by[t].push(a); });
     ord.sort(function(a,b){ return by[b].length-by[a].length; });
@@ -10546,11 +10548,11 @@ function jrAlSum(sp){ var al=jrAlAll(); var g=sp.g||'';
   return h+'<div class="o-hint" style="margin-top:8px">تُحسب تلقائياً من البيانات اليومية ومقارنة الضواغط المتماثلة (نفس الموديل). بعد «📝 تسجيل المعالجة» الإنذار يختفى، ولو المشكلة رجعت تانى يظهر من جديد.</div>'; }
 function jrAlRow(a){ var v=jrAlVal(a), lv=oneLvl(a.level);
   return '<div class="jrow" style="--c:'+(jrAlHi(a)?'#DC2626':'#F59E0B')+'" onclick="jrPgOpen({k:\'alItem\', key:\''+jrAlQ(a.key||'')+'\'})"><div class="m"><b>🏭 '+oneEsc(jrStName(a))+'</b><span>'+oneEsc(a.title||'')+'</span></div><div class="r">'+(v?'<b style="font-size:15px;color:#B91C1C;direction:ltr;display:inline-block">'+oneEsc(v)+'</b>':'<span class="o-pill '+lv[0]+'" style="margin:0">'+lv[1]+'</span>')+'<br>'+jrAlDays(a)+'<i>‹</i></div></div>'; }
-function jrAlTypeSum(sp){ var L=jrAlAll().filter(function(a){ return jrAlType(a)===sp.t; }); if(!L.length) return '<div class="o-card o-ok" style="text-align:center">لا توجد إنذارات من النوع ده ✓</div>';
+function jrAlTypeSum(sp){ var L0=jrAlAll().filter(function(a){ return jrAlType(a)===sp.t; }); var tabs=jrGovTabs(L0); var L=jrGovF(L0); if(!L.length) return tabs+'<div class="o-card o-ok" style="text-align:center">لا يوجد فى المحافظة دى ✓</div>'; if(!L.length) return '<div class="o-card o-ok" style="text-align:center">لا توجد إنذارات من النوع ده ✓</div>';
   var vals=L.map(function(a){ return parseFloat(jrAlVal(a)); }).filter(function(x){ return !isNaN(x); }); var low=(sp.t==='pf'||sp.t==='eff') && vals.length;
   var h='<div class="jsum"><div><b>'+L.length+'</b>إنذار</div><div><b>'+jrUniq(L.map(function(a){ return {id:a.code}; })).length+'</b>محطة</div>'+(low?'<div><b style="color:#B91C1C;direction:ltr">'+Math.min.apply(null, vals)+'%</b>أقل قراءة</div>':'<div><b>'+L.filter(jrAlHi).length+'</b>عالٍ</div>')+'</div>';
   L.sort(function(a,b){ return (jrAlHi(b)?1:0)-(jrAlHi(a)?1:0) || String(a.since||'').localeCompare(String(b.since||'')); });
-  return h+jrByGov(L, jrAlRow); }
+  return tabs+h+jrByGov(L, jrAlRow); }
 function jrAlFind(key){ return jrAlAll().filter(function(a){ return String(a.key)===String(key); })[0]||null; }
 function jrAlItem(sp){ var a=jrAlFind(sp.key); if(!a) return '<div class="o-card o-ok" style="text-align:center">✔ الإنذار ده اتسجّلت معالجته أو اختفى</div>';
   var lv=oneLvl(a.level), g=JR_ALG.filter(function(x){ return x.k===jrAlGrp(a); })[0];
@@ -10574,6 +10576,29 @@ JR_PAGES.alItem={ title:function(sp){ var a=jrAlFind(sp.key); return a? '🏭 '+
 (function(){ var _am=oneMAlerts; oneMAlerts=function(p){ return _am.apply(this, arguments).split('>📝 تسجيل المعالجة</button>').join('>📝 تسجيل المعالجة</button>'); };
   oneMAlertForm=function(k, key){ document.getElementById(k).innerHTML='<div class="o-sub"><label class="o-lbl">الإجراء المتخذ *</label><input class="o-in" type="text" id="'+k+'-r"><button class="o-btn o-grn" style="font-size:14px;padding:9px" onclick="oneMAlertSend(\''+k+'\',\''+key+'\')">حفظ</button></div>'; };
   var _as=oneMAlertSend; oneMAlertSend=function(k, key){ var i=document.getElementById(k+'-r'); if(!i||!i.value.trim()){ if(i){ i.focus(); i.style.borderColor='#DC2626'; } return; } return _as.apply(this, arguments); }; })();
+
+// ═══════════ V251: لو فيه نسخة أحدث على GitHub — تتحدّث لوحدها عند الفتح، وأثناء الشغل يظهر زرار «🔄 تحديث» ═══════════
+function jrVerCheck(auto){ try{ fetch('./index.html?vc='+Date.now(), {cache:'no-store'}).then(function(r){ return r.text(); }).then(function(t){ var m=t.match(new RegExp('const APP'+'_BUILD = (\\d+);')); var v=m?+m[1]:0; if(!v || typeof APP_BUILD==='undefined' || v<=APP_BUILD) return;
+  if(auto){ var k='jr_vc_'+v; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){} location.replace(location.pathname+'?v='+v); return; }
+  if(document.getElementById('jr-upd')) return; var b=document.createElement('button'); b.id='jr-upd'; b.textContent='🔄 فيه تحديث جديد للبرنامج — اضغط للتحديث'; b.style.cssText='position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:100002;border:none;border-radius:14px;padding:12px 18px;font-family:Cairo,sans-serif;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(180deg,#3B82F6,#1D4ED8);box-shadow:0 5px 0 #1E3A8A;cursor:pointer'; b.onclick=function(){ location.replace(location.pathname+'?v='+v); }; document.body.appendChild(b); }).catch(function(){}); }catch(e){} }
+setTimeout(function(){ if(/github\.io$/.test(location.hostname)) jrVerCheck(true); }, 1500);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden && /github\.io$/.test(location.hostname)) jrVerCheck(false); });
+
+// ═══════════ V252: تابات المحافظات فوق كل ملخص — «الكل» ظاهر، والمحافظة تفلتر اللى تحت (وتفضل مختارة بين الصفحات) ═══════════
+JR.gov=JR.gov||'';
+(function(){ var c=document.createElement('style'); c.textContent='.jgt{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-bottom:4px;scrollbar-width:thin;position:sticky;top:0;z-index:3;background:#F1F5F9}.jgt button{flex:0 0 auto;border:none;border-radius:999px;padding:7px 12px;font-family:Cairo,sans-serif;font-weight:900;font-size:13px;background:#fff;color:#0D2B4E;box-shadow:0 3px 0 #CBD5E1;cursor:pointer;white-space:nowrap}.jgt button b{display:inline-block;min-width:20px;margin-right:4px;border-radius:999px;background:#E2E8F0;color:#334155;padding:0 6px;font-size:12px}.jgt button.on{background:linear-gradient(180deg,#2E6BA8,#0D2B4E);color:#fff;box-shadow:0 3px 0 #061528}.jgt button.on b{background:rgba(255,255,255,.25);color:#fff}.jgt button.z{opacity:.55}'; document.head.appendChild(c); })();
+function jrGovOf(x){ return x.gov||jrGov(x)||'—'; }
+function jrGovF(list){ return JR.gov? list.filter(function(x){ return jrGovOf(x)===JR.gov; }) : list; }
+function jrGovTabs(list, fn){ fn=fn||'jrGovSet'; setTimeout(function(){ var b=document.querySelector('#one-ob .jgt button.on'); if(b && JR.gov) try{ b.scrollIntoView({inline:'center', block:'nearest'}); }catch(e){} }, 60); var cnt={}; list.forEach(function(x){ var g=jrGovOf(x); cnt[g]=(cnt[g]||0)+1; });
+  return '<div class="jgt"><button class="'+(!JR.gov?'on':'')+'" onclick="'+fn+'(\'\')">الكل<b>'+list.length+'</b></button>'+JR_GOVS.map(function(g){ var n=cnt[g]||0, on=JR.gov===g; return '<button class="'+(on?'on':(n?'':'z'))+'" onclick="'+fn+'(\''+g+'\')">'+oneEsc(g)+'<b>'+n+'</b></button>'; }).join('')+'</div>'; }
+function jrGovSet(g){ JR.gov=g||''; if(JR.pg && jrOvOpen()) jrPgShow(JR.pg, 1); }
+// المعايرات (كل المحطات): نفس التابات بدل قائمة المحافظات
+function jrGovSetCa(g){ JR.gov=g||''; ONE_CA.gov=JR.gov; oneCalibAllRender(); }
+(function(){ var _ca=oneCalibAll; oneCalibAll=function(){ ONE_CA.gov=JR.gov||''; return _ca.apply(this, arguments); };
+  var _ar=oneCalibAllRender; oneCalibAllRender=function(){ ONE_CA.gov=JR.gov||''; _ar(); var d=ONE_CA.data, ob=document.getElementById('one-ob'); if(!d||!ob) return;
+    var sel=ob.querySelector('select[onchange^="ONE_CA.gov"]'); if(sel) sel.style.display='none';
+    var base=d.rows.filter(function(r){ return (!ONE_CA.code||r.code===ONE_CA.code)&&(!ONE_CA.item||r.item===ONE_CA.item)&&(ONE_CA.f==='all'||!ONE_CA.f||r.status===ONE_CA.f); });
+    var t=document.createElement('div'); t.innerHTML=jrGovTabs(base, 'jrGovSetCa'); ob.insertBefore(t.firstChild, ob.firstChild); }; })();
 
 
 </script>
