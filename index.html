@@ -1109,7 +1109,7 @@ td.mg-fz2{position:sticky;right:48px;background:#F4F8FC;font-weight:700;text-ali
       <div style="font-size:14px;font-weight:700;color:#B8D4E8">منطقة القناة وسيناء</div>
       <div style="display:flex;align-items:center;gap:8px">
         <span id="d-cap-credit" dir="rtl" style="display:inline-block;direction:rtl;unicode-bidi:isolate;background:#fff;color:#0D2B4E;font-size:16px;font-weight:800;padding:8px 22px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.2)">تصميم وتنفيذ : مهندس / محمـد أبـو النجـا</span>
-        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V260</span>
+        <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.55);direction:ltr;unicode-bidi:isolate;display:inline-block">V261</span>
       </div>
     </div>
   </div>
@@ -1744,7 +1744,7 @@ loadTariffSettings();
 // تسخين السيرفر مبكراً (يقلل بطء أول تحميل — cold start)
 try{ fetch(APPS_SCRIPT_URL+'?action=ping').catch(()=>{}); }catch(e){}
 // ══════════ التحديث التلقائى: النسخ القديمة عند المشرفين تُحدَّث نفسها ══════════
-const APP_BUILD = 260; // ← يرتفع مع كل إصدار جديد من الواجهة
+const APP_BUILD = 261; // ← يرتفع مع كل إصدار جديد من الواجهة
 function pushAppVer(){ // المسؤول (على أحدث نسخة دائماً) يرفع رقم الإصدار على السيرفر تلقائياً
   try{ fetch(APPS_SCRIPT_URL+'?action=setappver&v='+APP_BUILD).catch(()=>{}); }catch(e){}
 }
@@ -11064,6 +11064,65 @@ function jrPlanHtml(){ var I=JR.imp, R=I.rows; var h='<div class="jsum"><div><b>
     h+='<div class="jgh2"><span>'+oneEsc(JR_PLAN_IT[it])+'</span><span>'+L.length+'</span></div>'+L.map(function(x){ return '<div class="jrow" style="--c:'+(x.exp?'#DC2626':(x.soon?'#EA580C':'#16A34A'))+';cursor:default"><div class="m"><b>🏭 '+oneEsc(x.name)+'</b><span dir="auto">'+oneEsc(x.label)+(x.note?' · '+oneEsc(x.note):'')+'</span></div><div class="r"><span class="jp '+(x.exp?'r':(x.soon?'a':'g'))+'">'+(x.exp?'متأخرة':(x.soon?'قريبة':'سارية'))+'</span><br>'+oneLtr(oneDmy(x.due))+'</div></div>'; }).join(''); });
   h+='<div id="jimp-res"></div><button class="o-btn o-teal" id="jimp-save" onclick="jrImpSave()"'+(R.length?'':' disabled')+'>💾 حفظ '+R.length+' معدة</button><button class="o-btn o-gray" onclick="jrImpPick()">📂 ملف تانى</button>';
   return h; }
+
+// ═══════════ V261: الإنذار مستمر ولا خلص — بدأ امتى · كام يوم · اتكرر كام يوم من 30 · آخر بيان + بلاغات قديمة + مطابقة البيان مع البلاغات ═══════════
+JR_ALG[0].re=/^(not_sent|stopped|hoses|old_report)$/; JR_AL_L.old_report='📌 بلاغات قديمة مفتوحة محتاجة تتقفل';
+function jrYest(){ var d=new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+onePad(d.getMonth()+1)+'-'+onePad(d.getDate()); }
+function jrAlStale(a){ return a.last && a.last<jrYest(); }
+function jrAlRun(a){ if(a.kind==='old_report') return 'مفتوح منذ '+oneDur(oneMins(a.since+'T00:00')); if(a.streak) return 'مستمر '+a.streak+' '+(a.streak===1?'يوم':(a.streak===2?'يوم':(a.streak<=10?'أيام':'يوم'))); return jrAlDays(a); }
+jrAlRow=function(a){ var v=jrAlVal(a), lv=oneLvl(a.level);
+  return '<div class="jrow" style="--c:'+(jrAlHi(a)?'#DC2626':'#F59E0B')+'" onclick="jrPgOpen({k:\'alItem\', key:\''+jrAlQ(a.key||'')+'\'})"><div class="m"><b>🏭 '+oneEsc(jrStName(a))+'</b><span>'+oneEsc(jrAlTitle(a))+(a.n30?' · اتكرر '+a.n30+' يوم من 30':'')+(jrAlStale(a)?' · <span style="color:#B45309">⚠️ آخر بيان '+oneLtr(oneDmy(a.last))+'</span>':'')+'</span></div><div class="r">'+(v?'<b style="font-size:15px;color:#B91C1C;direction:ltr;display:inline-block">'+oneEsc(v)+'</b>':'<span class="o-pill '+lv[0]+'" style="margin:0">'+lv[1]+'</span>')+'<br>'+jrAlRun(a)+'<i>‹</i></div></div>'; };
+jrAlItem=function(sp){ var a=jrAlFind(sp.key); if(!a) return '<div class="o-card o-ok" style="text-align:center">✔ الإنذار ده اتسجّلت معالجته أو اختفى (المشكلة خلصت فى آخر بيان)</div>';
+  var lv=oneLvl(a.level), g=JR_ALG.filter(function(x){ return x.k===jrAlGrp(a); })[0]; var v=jrAlVal(a);
+  var h='<div class="o-stop" style="border-color:'+(jrAlHi(a)?'#DC2626':'#F59E0B')+'"><div class="jr-stn">🏭 '+oneEsc(jrStName(a))+'</div><div class="eq">'+(g?g.ic+' ':'')+oneEsc(jrAlTitle(a))+' <span class="o-pill '+lv[0]+'">'+lv[1]+'</span></div>'+(a.detail?'<div class="ds">'+oneEsc(a.detail)+'</div>':'');
+  if(a.kind!=='old_report'){ h+='<div class="jr-tl" style="font-size:15px;line-height:1.9">'+
+      '<b style="color:#B91C1C">● مستمر</b>'+(v||a.last?' — آخر قراءة'+(v?' <b dir="ltr">'+oneEsc(v)+'</b>':'')+(a.last?' فى بيان '+oneLtr(oneDmy(a.last)):''):'')+
+      (a.start?'<br>📅 بدأ من '+oneLtr(oneDmy(a.start))+(a.streak?' — <b>'+a.streak+' يوم متواصل</b>':''):'')+
+      (a.n30?'<br>🔁 اتكرر <b>'+a.n30+' يوم</b> من آخر 30 يوم'+(a.n30>=20?' — مشكلة دايمة':(a.n30<=5?' — بتيجى وتروح':'')):'')+
+      (jrAlStale(a)?'<br><span style="color:#B45309">⚠️ آخر بيان من المحطة '+oneLtr(oneDmy(a.last))+' — الإنذار معتمد عليه لحد ما يتبعت بيان جديد</span>':'')+'</div>'; }
+  else h+='<div class="jr-tl">بلاغ من '+oneLtr(oneDmy(a.since))+'</div>';
+  if(a.kind==='old_report') h+='<button class="o-btn o-blue" onclick="jrPgOpen({k:\'stop\', id:'+(+a.stop_id)+'})">🔎 فتح البلاغ</button></div>';
+  else if(a.level==='watch' || !a.key) h+='<div class="o-hint" style="margin-top:8px">مراقبة فقط — لا يحتاج تسجيل معالجة.</div></div>';
+  else h+='<div id="odu-al"><button class="o-btn o-blue" onclick="jrAlForm()">📝 تسجيل المعالجة</button></div><div class="o-hint" style="margin-top:6px">الإنذار بيختفى لوحده أول ما بيان يتبعت فيه القراءة سليمة.</div></div>';
+  return h; };
+JR_PAGES.alItem.html=jrAlItem;
+// ── مطابقة البيان مع البلاغات (هوزات وضواغط) ──
+function jrRecon(){ var j=jrDayJ(), p=JR.mh.pack||ONE_M.pack; if(!j||!p) return null; var D=String(j.date||'').slice(0,10);
+  var open=jrUniq(p.openStops||[]).filter(function(s){ return s.status!=='closed' && !s.external; }); var closed=(p.closedRecent||[]).filter(function(s){ var a=String(s.stop_at||'').slice(0,10), b=String(s.return_at||'').slice(0,10); return a<=D && b>=D; });
+  var out=[];
+  (j.stations||[]).forEach(function(st){ var code=String(st.code); var oh=open.filter(function(s){ return String(s.code)===code && s.equip==='hose'; }), oc=open.filter(function(s){ return String(s.code)===code && s.equip!=='hose'; });
+    if(!st.sent){ oh.concat(oc).forEach(function(s){ out.push({ code:code, name:st.name, kind:'nosent', eq:s.equip_label||'', s:s }); }); return; }
+    var dn=jrHoseNums(st); var on=oh.map(function(s){ return +s.equip_no; });
+    oh.forEach(function(s){ if(dn.indexOf(+s.equip_no)<0) out.push({ code:code, name:st.name, kind:'open_only', eq:'هوز رقم '+s.equip_no, s:s }); else out.push({ code:code, name:st.name, kind:'ok', eq:'هوز رقم '+s.equip_no, s:s }); });
+    dn.forEach(function(n){ if(on.indexOf(n)<0){ var cl=closed.filter(function(s){ return String(s.code)===code && s.equip==='hose' && +s.equip_no===n; })[0]; out.push({ code:code, name:st.name, kind: cl?'ok':'daily_only', eq:'هوز رقم '+n, s:cl||null }); } });
+    var F=(st.faults||[]).filter(function(f){ return !f.ext; }); var dc=[]; F.forEach(function(f){ var m=String(f.type||'').match(/(\d)/); if(m && dc.indexOf(+m[1])<0) dc.push(+m[1]); });
+    oc.forEach(function(s){ var ci=+String(s.equip).replace(/\D/g,''); out.push({ code:code, name:st.name, kind: dc.indexOf(ci)>=0?'ok':'open_only', eq:s.equip_label||('ضاغط '+ci), s:s }); });
+    dc.forEach(function(ci){ if(oc.some(function(s){ return +String(s.equip).replace(/\D/g,'')===ci; })) return; var cl=closed.filter(function(s){ return String(s.code)===code && +String(s.equip).replace(/\D/g,'')===ci; })[0]; out.push({ code:code, name:st.name, kind: cl?'ok':'daily_only', eq:jrCompNm(code,'c'+ci)||('ضاغط '+ci), s:cl||null }); }); });
+  return out; }
+function jrReconHtml(){ var L0=jrRecon(); if(!L0) return '<div class="o-card o-hint">⏳ افتح «📊 ملخص الأداء اليومى» مرة الأول عشان يتحمّل البيان.</div>';
+  var tabs=jrGovTabs(L0.map(function(x){ return {code:x.code}; })), L=jrGovF(L0); var C=function(k){ return L.filter(function(x){ return x.kind===k; }); };
+  var a=C('open_only'), b=C('daily_only'), c=C('nosent'), ok=C('ok');
+  var h=tabs+'<div class="jsum"><div><b style="color:#B91C1C">'+a.length+'</b>بلاغ مفتوح ومش فى البيان</div><div><b style="color:#B45309">'+b.length+'</b>فى البيان ومالوش بلاغ</div><div><b style="color:#166534">'+ok.length+'</b>متطابق</div></div>';
+  var row=function(x, col, txt){ return '<div class="jrow" style="--c:'+col+'"'+(x.s&&x.s.id?' onclick="jrPgOpen({k:\'stop\', id:'+(+x.s.id)+'})"':' style="cursor:default"')+'><div class="m"><b>🏭 '+oneEsc(x.name)+'</b><span>'+oneEsc(x.eq)+(x.s&&x.s.stop_at?' · بلاغ من '+oneLtr(oneDmy(String(x.s.stop_at).slice(0,10))):'')+(x.s&&x.s.desc?' · '+oneEsc(x.s.desc):'')+'</span></div><div class="r"><span class="jp '+(col==='#DC2626'?'r':(col==='#F59E0B'?'a':(col==='#16A34A'?'g':'b')))+'">'+txt+'</span>'+(x.s&&x.s.id?'<i>‹</i>':'')+'</div></div>'; };
+  if(a.length) h+='<div class="jgh2" style="color:#B91C1C"><span>🔴 بلاغ مفتوح والمعدة مش متوقفة فى البيان — غالباً اتصلحت والبلاغ ما اتقفلش</span><span>'+a.length+'</span></div>'+a.map(function(x){ return row(x,'#DC2626','يتقفل؟'); }).join('');
+  if(b.length) h+='<div class="jgh2" style="color:#B45309"><span>🟠 متوقفة فى البيان ومالهاش بلاغ — محدش بلّغ</span><span>'+b.length+'</span></div>'+b.map(function(x){ return row(x,'#F59E0B','مالوش بلاغ'); }).join('');
+  if(c.length) h+='<div class="jgh2" style="color:#475569"><span>⚪ بلاغات مفتوحة لمحطات ما بعتتش البيان</span><span>'+c.length+'</span></div>'+c.map(function(x){ return row(x,'#94A3B8','لم ترسل'); }).join('');
+  if(ok.length) h+='<details class="jr-more"><summary>✅ متطابق ('+ok.length+')</summary>'+ok.map(function(x){ return row(x,'#16A34A','متطابق'); }).join('')+'</details>';
+  if(!a.length && !b.length && !c.length) h+='<div class="o-card o-ok" style="text-align:center">✔ البيان والبلاغات متطابقين</div>';
+  return h; }
+JR_PAGES.recon={ title:function(){ return '🔎 مطابقة البيان مع البلاغات'; }, sub:function(){ return 'هوزات وضواغط — '+jrDaySub(); }, load:function(){ return (JR.mh.pack? Promise.resolve() : oneMLoad().then(function(pk){ JR.mh.pack=pk; })); }, html:jrReconHtml };
+// صفحة KPI: أسماء أوضح + زرار المطابقة تحت مؤشرات اليوم
+(function(){ var c=document.createElement('style'); c.textContent='.jrcn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:2px dashed #94A3B8;border-radius:16px;background:#fff;padding:12px 14px;margin:4px 0 6px;font-family:Cairo,sans-serif;font-weight:900;font-size:15.5px;color:#0D2B4E;cursor:pointer}.jrcn b{border-radius:999px;padding:2px 10px;font-size:13.5px}.jrcn b.r{background:#FEE2E2;color:#B91C1C}.jrcn b.g{background:#DCFCE7;color:#166534}'; document.head.appendChild(c); })();
+(function(){ var _d=jrMgrHubDraw; jrMgrHubDraw=function(){ _d.apply(this, arguments); var box=document.getElementById('jr-mhub'); if(!box) return; var kp=box.querySelector('.jkp'); if(!kp) return;
+  kp.querySelectorAll('div > span').forEach(function(sp){ if(sp.textContent==='هوزات متوقفة') sp.textContent='هوزات متوقفة — فى البيان'; });
+  box.querySelectorAll('.k3 .t').forEach(function(t){ if(t.textContent==='هوزات متوقفة') t.textContent='بلاغات هوزات مفتوحة'; if(t.textContent==='ضواغط متوقفة') t.textContent='بلاغات ضواغط مفتوحة'; });
+  if(!box.querySelector('.jrcn')){ var R=jrRecon(); var n=R? R.filter(function(x){ return x.kind==='open_only'||x.kind==='daily_only'; }).length : null; kp.insertAdjacentHTML('afterend','<button class="jrcn" onclick="jrPgOpen({k:\'recon\'})"><span>🔎 مطابقة البيان مع البلاغات</span>'+(n==null?'<b class="g">…</b>':(n?'<b class="r">'+n+' فرق</b>':'<b class="g">متطابق ✓</b>'))+'</button>'); } }; })();
+
+// رقم البلاغ: من غير رقم التكرار فى الآخر (…2026-هوز2 بدل …2026-هوز2-1) — التكرار بيظهر فى سطر «🔁 التكرار» والأعطال المتكررة
+function jrRefFix(o, dp){ if(!o || dp>5 || typeof o!=='object') return o; if(Array.isArray(o)){ o.forEach(function(x){ jrRefFix(x, dp+1); }); return o; }
+  if(typeof o.ref==='string' && /20\d\d-[^\s-]+-\d+$/.test(o.ref)){ o.ref0=o.ref; o.ref=o.ref.replace(/(20\d\d-[^\s-]+)-\d+$/,'$1'); }
+  for(var k in o){ if(o.hasOwnProperty(k) && o[k] && typeof o[k]==='object') jrRefFix(o[k], dp+1); } return o; }
+(function(){ var _a=oneApiM, _p=onePostM; oneApiM=function(){ return _a.apply(this, arguments).then(function(j){ return jrRefFix(j, 0); }); }; onePostM=function(){ return _p.apply(this, arguments).then(function(j){ return jrRefFix(j, 0); }); }; })();
 
 
 </script>
